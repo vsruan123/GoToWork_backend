@@ -24,7 +24,7 @@ public class Product
     public int StorekeeperId { get; set; }
 
     public virtual Storekeeper? Storekeeper { get; set; }
-    public virtual ICollection<ProductionProduct> ProductionProducts { get; set; } = new List<ProductionProduct>();
-    public virtual ICollection<ProductMachine> ProductMachines { get; set; } = new List<ProductMachine>();
-    public virtual ICollection<Requirement> Requirements { get; set; } = new List<Requirement>();
+    public virtual List<ProductionProduct> ProductionProducts { get; set; } = new List<ProductionProduct>();
+    public virtual List<ProductMachine> ProductMachines { get; set; } = new List<ProductMachine>();
+    public virtual List<Requirement> Requirements { get; set; } = new List<Requirement>();
 }

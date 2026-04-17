@@ -26,7 +26,7 @@ public class Storekeeper
 
     public bool IsDelete { get; set; }
 
-    public virtual ICollection<Machine> Machines { get; set; } = new List<Machine>();
-    public virtual ICollection<Product> Products { get; set; } = new List<Product>();
-    public virtual ICollection<Requirement> Requirements { get; set; } = new List<Requirement>();
+    public virtual List<Machine> Machines { get; set; } = new List<Machine>();
+    public virtual List<Product> Products { get; set; } = new List<Product>();
+    public virtual List<Requirement> Requirements { get; set; } = new List<Requirement>();
 }

@@ -26,7 +26,7 @@ public class Worker
 
     public bool IsDelete { get; set; }
 
-    public virtual ICollection<StepExecution> StepExecutions { get; set; } = new List<StepExecution>();
-    public virtual ICollection<Workpiece> Workpieces { get; set; } = new List<Workpiece>();
-    public virtual ICollection<Production> Productions { get; set; } = new List<Production>();
+    public virtual List<StepExecution> StepExecutions { get; set; } = new List<StepExecution>();
+    public virtual List<Workpiece> Workpieces { get; set; } = new List<Workpiece>();
+    public virtual List<Production> Productions { get; set; } = new List<Production>();
 }

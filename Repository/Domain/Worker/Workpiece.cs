@@ -18,5 +18,5 @@ public class Workpiece
     public int WorkerId { get; set; }
 
     public virtual Worker? Worker { get; set; }
-    public virtual ICollection<ProductionWorkpiece> ProductionWorkpieces { get; set; } = new List<ProductionWorkpiece>();
+    public virtual List<ProductionWorkpiece> ProductionWorkpieces { get; set; } = new List<ProductionWorkpiece>();
 }

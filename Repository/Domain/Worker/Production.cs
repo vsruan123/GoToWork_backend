@@ -23,8 +23,8 @@ public class Production
     public int WorkerId { get; set; }
 
     public virtual Worker? Worker { get; set; }
-    public virtual ICollection<StepExecution> StepExecutions { get; set; } = new List<StepExecution>();
-    public virtual ICollection<ProductionProduct> ProductionProducts { get; set; } = new List<ProductionProduct>();
-    public virtual ICollection<ProductionWorkpiece> ProductionWorkpieces { get; set; } = new List<ProductionWorkpiece>();
-    public virtual ICollection<MachineProduction> MachineProductions { get; set; } = new List<MachineProduction>();
+    public virtual List<StepExecution> StepExecutions { get; set; } = new List<StepExecution>();
+    public virtual List<ProductionProduct> ProductionProducts { get; set; } = new List<ProductionProduct>();
+    public virtual List<ProductionWorkpiece> ProductionWorkpieces { get; set; } = new List<ProductionWorkpiece>();
+    public virtual List<MachineProduction> MachineProductions { get; set; } = new List<MachineProduction>();
 }

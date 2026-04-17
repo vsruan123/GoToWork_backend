@@ -20,6 +20,6 @@ public class Machine
     public int StorekeeperId { get; set; }
 
     public virtual Storekeeper? Storekeeper { get; set; }
-    public virtual ICollection<ProductMachine> ProductMachines { get; set; } = new List<ProductMachine>();
-    public virtual ICollection<MachineProduction> MachineProductions { get; set; } = new List<MachineProduction>();
+    public virtual List<ProductMachine> ProductMachines { get; set; } = new List<ProductMachine>();
+    public virtual List<MachineProduction> MachineProductions { get; set; } = new List<MachineProduction>();
 }

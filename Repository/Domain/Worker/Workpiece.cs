@@ -6,10 +6,10 @@ namespace Repository.Domain.Worker;
 public class Workpiece
 {
     [Key]
+    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
     public int Id { get; set; }
 
     [Required]
-    [MaxLength(100)]
     public string Name { get; set; } = string.Empty;
 
     public int Material { get; set; }

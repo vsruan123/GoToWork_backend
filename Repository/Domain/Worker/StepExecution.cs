@@ -6,13 +6,12 @@ namespace Repository.Domain.Worker;
 public class StepExecution
 {
     [Key]
+    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
     public int Id { get; set; }
 
     [Required]
-    [MaxLength(200)]
     public string Name { get; set; } = string.Empty;
 
-    [MaxLength(1000)]
     public string Description { get; set; } = string.Empty;
 
     public TimeSpan PlannedDuraion { get; set; }

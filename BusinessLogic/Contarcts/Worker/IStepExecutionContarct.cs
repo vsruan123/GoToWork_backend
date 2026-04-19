@@ -1,4 +1,4 @@
-﻿namespace BusinessLogic.Contarct.Worker;
+﻿namespace BusinessLogic.Contarct;
 
 public interface IStepExecutionContarct
 {

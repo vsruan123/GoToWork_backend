@@ -1,0 +1,217 @@
+﻿openapi: 3.0.0
+info:
+  title: Product
+  description: API for managing products in storekeeper system
+  version: 1.0.0
+
+paths:
+  /api/products:
+    get:
+      summary: Get all products with optional filter
+      operationId: GetProducts
+      parameters:
+        - name: storekeeperId
+          in: query
+          schema:
+            type: integer
+          required: false
+          description: Filter products by storekeeper ID
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ProductResponse'
+        '400':
+          description: Bad request
+        '500':
+          description: Internal server error
+
+  /api/product:
+    post:
+      summary: Create new product
+      operationId: CreateProduct
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateProductRequest'
+      responses:
+        '200':
+          description: Created successfully
+        '400':
+          description: Validation error
+        '409':
+          description: Product name or product number already exists
+        '500':
+          description: Internal server error
+
+  /api/product/{id}:
+    get:
+      summary: Get product by ID
+      operationId: GetProductById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: Product ID
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductResponse'
+        '404':
+          description: Product not found
+        '500':
+          description: Internal server error
+
+    put:
+      summary: Update product
+      operationId: UpdateProduct
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: Product ID
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateProductRequest'
+      responses:
+        '200':
+          description: Updated successfully
+        '400':
+          description: Validation error
+        '404':
+          description: Product not found
+        '409':
+          description: Product name or product number already exists
+        '500':
+          description: Internal server error
+
+    delete:
+      summary: Delete product
+      operationId: DeleteProduct
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: Product ID
+      responses:
+        '200':
+          description: Deleted successfully
+        '404':
+          description: Product not found
+        '500':
+          description: Internal server error
+
+  /api/products/by-name/{name}:
+    get:
+      summary: Get product by name
+      operationId: GetProductByName
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Product name
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductResponse'
+        '404':
+          description: Product not found
+        '500':
+          description: Internal server error
+
+  /api/products/by-number/{productNumber}:
+    get:
+      summary: Get product by product number
+      operationId: GetProductByNumber
+      parameters:
+        - name: productNumber
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Product number
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductResponse'
+        '404':
+          description: Product not found
+        '500':
+          description: Internal server error
+
+components:
+  schemas:
+    CreateProductRequest:
+      type: object
+      required:
+        - name
+        - productNumber
+        - storekeeperId
+      properties:
+        name:
+          type: string
+        productNumber:
+          type: string
+        description:
+          type: string
+        storekeeperId:
+          type: integer
+
+    UpdateProductRequest:
+      type: object
+      required:
+        - id
+        - name
+        - productNumber
+        - storekeeperId
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        productNumber:
+          type: string
+        description:
+          type: string
+        storekeeperId:
+          type: integer
+
+    ProductResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        productNumber:
+          type: string
+        description:
+          type: string
+        storekeeperId:
+          type: integer

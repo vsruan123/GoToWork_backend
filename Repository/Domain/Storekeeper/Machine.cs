@@ -6,10 +6,10 @@ namespace Repository.Domain.Storekeeper;
 public class Machine
 {
     [Key]
+    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
     public int Id { get; set; }
 
     [Required]
-    [MaxLength(100)]
     public string SerialNumber { get; set; } = string.Empty;
 
     public int Status { get; set; }

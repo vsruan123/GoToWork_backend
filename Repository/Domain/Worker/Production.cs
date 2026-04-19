@@ -7,10 +7,10 @@ namespace Repository.Domain.Worker;
 public class Production
 {
     [Key]
+    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
     public int Id { get; set; }
 
     [Required]
-    [MaxLength(50)]
     public string ProductionNumber { get; set; } = string.Empty;
 
     public TimeSpan PlannedDuration { get; set; }

@@ -1,0 +1,23 @@
+﻿using Model.Enum;
+
+namespace BusinessLogic.DTO.StorekeeperDTO;
+
+public class ResponseRequirementDTO
+{
+    public int Id { get; set; }
+    public string Title { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public string TypeExecution { get; set; }
+    public int StorekeeperId { get; set; }
+    public int ProductId { get; set; }
+
+    public ResponseRequirementDTO(RepositoryRequirementDTO requirement)
+    {
+        Id = requirement.Id;
+        Title = requirement.Title;
+        Description = requirement.Description;
+        TypeExecution = requirement.TypeExecution.ToString();
+        StorekeeperId = requirement.StorekeeperId;
+        ProductId = requirement.ProductId;
+    }
+}

@@ -11,8 +11,7 @@ public class WorkpieceValidator : AbstractValidator<Workpiece>
             .GreaterThan(0);
 
         RuleFor(x => x.Name)
-            .NotEmpty().WithMessage("Name is required")
-            .MaximumLength(100).WithMessage("Name must not exceed 100 characters");
+            .NotEmpty().WithMessage("Name is required");
 
         RuleFor(x => x.Material)
             .IsInEnum().WithMessage("Invalid material type");

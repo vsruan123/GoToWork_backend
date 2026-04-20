@@ -1,6 +1,7 @@
 ﻿openapi: 3.0.0
 info:
   title: Requirement
+  description: API for managing requirements in storekeeper system
   version: 1.0.0
 
 paths:
@@ -73,6 +74,27 @@ paths:
         '500':
           description: Internal server error
 
+    put:
+      summary: Update requirement
+      operationId: UpdateRequirement
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateRequirementRequest'
+      responses:
+        '200':
+          description: Updated successfully
+        '400':
+          description: Validation error
+        '404':
+          description: Requirement not found
+        '409':
+          description: Title already exists
+        '500':
+          description: Internal server error
+
   /api/requirement/{id}:
     get:
       summary: Get requirement by ID
@@ -93,34 +115,6 @@ paths:
                 $ref: '#/components/schemas/RequirementResponse'
         '404':
           description: Not found
-        '500':
-          description: Internal server error
-
-    put:
-      summary: Update requirement
-      operationId: UpdateRequirement
-      parameters:
-        - name: id
-          in: path
-          required: true
-          schema:
-            type: integer
-            format: int32
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/UpdateRequirementRequest'
-      responses:
-        '200':
-          description: Updated successfully
-        '400':
-          description: Validation error
-        '404':
-          description: Requirement not found
-        '409':
-          description: Title already exists
         '500':
           description: Internal server error
 

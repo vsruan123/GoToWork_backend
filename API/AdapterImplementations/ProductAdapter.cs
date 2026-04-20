@@ -1,43 +1,119 @@
 ﻿using API.Adapters;
 using API.RequestModels;
 using API.ResponseModels;
+using AutoMapper;
+using BusinessLogic.Contarct;
+using BusinessLogic.DTO.StorekeeperDTO;
 
 namespace API.AdapterImplementations;
 
-public class ProductAdapter : IProductAdapter
+public class ProductAdapter(IProductContract contract, ILogger<ProductAdapter> logger, IMapper mapper) : IProductAdapter
 {
-    public Task<OperationResponse> CreateProductAsync(CreateProductRequest? createProductRequest)
+    private readonly IProductContract _contract = contract;
+    private readonly ILogger<ProductAdapter> _logger = logger;
+    private readonly IMapper _mapper = mapper;
+
+    public async Task<OperationResponse> GetProductsAsync(short? storekeeperId)
     {
-        throw new NotImplementedException();
+        try
+        {
+            _logger.LogInformation("GetProductsAsync");
+            var list = await _contract.GetALLAsync(storekeeperId);
+            return OperationResponse.OK(list.Select(_mapper.Map<ProductResponse>));
+        }
+        catch (Exception ex)
+        {
+            return OperationResponse.BadRequest(ex.Message);
+        }
     }
 
-    public Task<OperationResponse> DeleteProductAsync(short id)
+    public async Task<OperationResponse> GetProductByIdAsync(short id)
     {
-        throw new NotImplementedException();
+        try
+        {
+            _logger.LogInformation("GetProductByIdAsync");
+            var el = await _contract.GetAsync(id: id);
+            return OperationResponse.OK(_mapper.Map<ProductResponse>(el));
+        }
+        catch (Exception ex)
+        {
+            return OperationResponse.BadRequest(ex.Message);
+        }
     }
 
-    public Task<OperationResponse> GetProductByIdAsync(short id)
+    public async Task<OperationResponse> GetProductByNameAsync(string name)
     {
-        throw new NotImplementedException();
+        try
+        {
+            _logger.LogInformation("GetProductByNameAsync");
+            var el = await _contract.GetAsync(name: name);
+            return OperationResponse.OK(_mapper.Map<ProductResponse>(el));
+        }
+        catch (Exception ex)
+        {
+            return OperationResponse.BadRequest(ex.Message);
+        }
     }
 
-    public Task<OperationResponse> GetProductByNameAsync(string name)
+    public async Task<OperationResponse> GetProductByNumberAsync(string productNumber)
     {
-        throw new NotImplementedException();
+        try
+        {
+            _logger.LogInformation("GetProductByNumberAsync");
+            var el = await _contract.GetAsync(productNumber: productNumber);
+            return OperationResponse.OK(_mapper.Map<ProductResponse>(el));
+        }
+        catch (Exception ex)
+        {
+            return OperationResponse.BadRequest(ex.Message);
+        }
     }
 
-    public Task<OperationResponse> GetProductByNumberAsync(string productNumber)
+    public async Task<OperationResponse> CreateProductAsync(CreateProductRequest? createProductRequest)
     {
-        throw new NotImplementedException();
+        if (createProductRequest is null)
+            return OperationResponse.BadRequest("Request cannot be null");
+
+        try
+        {
+            _logger.LogInformation("CreateProductAsync");
+            await _contract.CreateAsync(_mapper.Map<CreateProductDTO>(createProductRequest));
+            return OperationResponse.NoContent();
+        }
+        catch (Exception ex)
+        {
+            return OperationResponse.BadRequest(ex.Message);
+        }
     }
 
-    public Task<OperationResponse> GetProductsAsync(short? storekeeperId)
+    public async Task<OperationResponse> UpdateProductAsync(UpdateProductRequest? updateProductRequest)
     {
-        throw new NotImplementedException();
+        if (updateProductRequest is null)
+            return OperationResponse.BadRequest("Request cannot be null");
+
+        try
+        {
+            _logger.LogInformation("UpdateProductAsync");
+            await _contract.UpdateAsync(_mapper.Map<UpdateProductDTO>(updateProductRequest));
+            return OperationResponse.NoContent();
+        }
+        catch (Exception ex)
+        {
+            return OperationResponse.BadRequest(ex.Message);
+        }
     }
 
-    public Task<OperationResponse> UpdateProductAsync(UpdateProductRequest? updateProductRequest)
+    public async Task<OperationResponse> DeleteProductAsync(short id)
     {
-        throw new NotImplementedException();
+        try
+        {
+            _logger.LogInformation("DeleteRequirementAsync");
+            await _contract.DeleteAsync(id);
+            return OperationResponse.NoContent();
+        }
+        catch (Exception ex)
+        {
+            return OperationResponse.BadRequest(ex.Message);
+        }
     }
 }

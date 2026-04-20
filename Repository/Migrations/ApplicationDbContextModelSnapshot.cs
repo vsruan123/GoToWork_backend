@@ -119,43 +119,6 @@ namespace Repository.Migrations
                     b.ToTable("ProductMachines");
                 });
 
-            modelBuilder.Entity("Repository.Domain.Storekeeper.Requirement", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<int>("ProductId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("StorekeeperId")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("Title")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<int>("TypeExecution")
-                        .HasColumnType("integer");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ProductId");
-
-                    b.HasIndex("StorekeeperId");
-
-                    b.HasIndex("Title")
-                        .IsUnique();
-
-                    b.ToTable("Requirements");
-                });
-
             modelBuilder.Entity("Repository.Domain.Storekeeper.Storekeeper", b =>
                 {
                     b.Property<int>("Id")
@@ -370,6 +333,43 @@ namespace Repository.Migrations
                     b.ToTable("Workpieces");
                 });
 
+            modelBuilder.Entity("Requirement", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("StorekeeperId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("TypeExecution")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.HasIndex("StorekeeperId");
+
+                    b.HasIndex("Title")
+                        .IsUnique();
+
+                    b.ToTable("Requirements");
+                });
+
             modelBuilder.Entity("Repository.Domain.Storekeeper.Machine", b =>
                 {
                     b.HasOne("Repository.Domain.Storekeeper.Storekeeper", "Storekeeper")
@@ -428,25 +428,6 @@ namespace Repository.Migrations
                     b.Navigation("Machine");
 
                     b.Navigation("Product");
-                });
-
-            modelBuilder.Entity("Repository.Domain.Storekeeper.Requirement", b =>
-                {
-                    b.HasOne("Repository.Domain.Storekeeper.Product", "Product")
-                        .WithMany("Requirements")
-                        .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Repository.Domain.Storekeeper.Storekeeper", "Storekeeper")
-                        .WithMany("Requirements")
-                        .HasForeignKey("StorekeeperId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Product");
-
-                    b.Navigation("Storekeeper");
                 });
 
             modelBuilder.Entity("Repository.Domain.Worker.Production", b =>
@@ -526,6 +507,25 @@ namespace Repository.Migrations
                         .IsRequired();
 
                     b.Navigation("Worker");
+                });
+
+            modelBuilder.Entity("Requirement", b =>
+                {
+                    b.HasOne("Repository.Domain.Storekeeper.Product", "Product")
+                        .WithMany("Requirements")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Repository.Domain.Storekeeper.Storekeeper", "Storekeeper")
+                        .WithMany("Requirements")
+                        .HasForeignKey("StorekeeperId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+
+                    b.Navigation("Storekeeper");
                 });
 
             modelBuilder.Entity("Repository.Domain.Storekeeper.Machine", b =>

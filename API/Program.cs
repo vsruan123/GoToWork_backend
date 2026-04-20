@@ -1,5 +1,6 @@
 using API.AdapterImplementations;
 using API.Adapters;
+using API.MapperProfiles;
 using BusinessLogic.Contarct;
 using BusinessLogic.ContractImplementations;
 using Microsoft.EntityFrameworkCore;
@@ -26,7 +27,10 @@ builder.Services.AddSwaggerGen(c => {
 builder.Logging.AddSerilog(new LoggerConfiguration().ReadFrom.Configuration(builder.Configuration).CreateLogger());
 
 builder.Services.AddAutoMapper(cfg => {
-    cfg.AddMaps(typeof(RequirementProfile));
+    cfg.AddMaps(new[] {
+        typeof(RepoRequirementProfile),
+        typeof(ApiRequirementProfile)
+    });
 });
 
 
@@ -35,12 +39,16 @@ var connectionString = builder.Configuration.GetConnectionString("ManualConnecti
 builder.Services.AddTransient(provider => new ApplicationDbContext(connectionString!));
 
 builder.Services.AddTransient<IRequirementAdapter, RequirementAdapter>();
-builder.Services.AddTransient<IRequirementContarct, RequirementContarct>();
+builder.Services.AddTransient<IRequirementContract, RequirementContract>();
 builder.Services.AddTransient<IRequirementRepository, RequirementRepository>();
 
 builder.Services.AddTransient<IProductAdapter, ProductAdapter>();
-//builder.Services.AddTransient<IRequirementContarct, RequirementContarct>();
-//builder.Services.AddTransient<IRequirementContarct, RequirementContarct>();
+builder.Services.AddTransient<IProductContract, ProductContract>();
+builder.Services.AddTransient<IProductRepository, ProductRepository>();
+
+builder.Services.AddTransient<IMachineAdapter, MachineAdapter>();
+builder.Services.AddTransient<IMachineContract, MachineContract>();
+builder.Services.AddTransient<IMachineRepository, MachineRepository>();
 
 
 var app = builder.Build();

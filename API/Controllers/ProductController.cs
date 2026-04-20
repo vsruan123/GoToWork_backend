@@ -28,18 +28,18 @@ public class ProductController(IProductAdapter adapter, ILogger<ProductControlle
 		return (await _adapter.CreateProductAsync(createProductRequest)).GetResponse(Request, Response);
 	}
 
+	[HttpPut]
+	public async Task<IActionResult> UpdateProduct(UpdateProductRequest? updateProductRequest)
+	{
+		_logger.LogInformation("Call method UpdateProduct. Parameters: {updateProductRequest}", updateProductRequest);
+		return (await _adapter.UpdateProductAsync(updateProductRequest)).GetResponse(Request, Response);
+	}
+
 	[HttpGet("{id}")]
 	public async Task<IActionResult> GetProductById(short id)
 	{
 		_logger.LogInformation("Call method GetProductById. Parameters: {id}", id);
 		return (await _adapter.GetProductByIdAsync(id)).GetResponse(Request, Response);
-	}
-
-	[HttpPut("{id}")]
-	public async Task<IActionResult> UpdateProduct(UpdateProductRequest? updateProductRequest)
-	{
-		_logger.LogInformation("Call method UpdateProduct. Parameters: {updateProductRequest}", updateProductRequest);
-		return (await _adapter.UpdateProductAsync(updateProductRequest)).GetResponse(Request, Response);
 	}
 
 	[HttpDelete("{id}")]

@@ -1,5 +1,4 @@
-﻿using Model.Enum;
-using Model.Models.Storekeeper;
+﻿using Model.Models.Storekeeper;
 
 namespace BusinessLogic.DTO.StorekeeperDTO;
 
@@ -11,6 +10,10 @@ public class RepositoryRequirementDTO
     public int TypeExecution { get; set; }
     public int StorekeeperId { get; set; }
     public int ProductId { get; set; }
+
+    public RepositoryRequirementDTO() {
+    
+    }
 
     public RepositoryRequirementDTO(Requirement requirement)
     {

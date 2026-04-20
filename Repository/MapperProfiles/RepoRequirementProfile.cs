@@ -4,9 +4,9 @@ using Repository.Domain.Storekeeper;
 
 namespace Repository.MapperProfiles;
 
-public class RequirementProfile : Profile
+public class RepoRequirementProfile : Profile
 {
-    public RequirementProfile() {
+    public RepoRequirementProfile() {
         CreateMap<RepositoryRequirementDTO, Requirement>();
         CreateMap<Requirement, RepositoryRequirementDTO>();
     }

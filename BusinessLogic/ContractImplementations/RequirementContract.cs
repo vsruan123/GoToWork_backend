@@ -7,10 +7,10 @@ using Repository.Repositories.Storekeeper;
 
 namespace BusinessLogic.ContractImplementations;
 
-public class RequirementContarct(IRequirementRepository repository, ILogger<RequirementContarct> logger) : IRequirementContarct
+public class RequirementContract(IRequirementRepository repository, ILogger<RequirementContract> logger) : IRequirementContract
 {
     private readonly IRequirementRepository _repository = repository;
-    private readonly ILogger<RequirementContarct> _logger = logger;
+    private readonly ILogger<RequirementContract> _logger = logger;
 
     public async Task<List<ResponseRequirementDTO>> GetALLAsync(
         int? storekeeperId = null,
@@ -74,7 +74,7 @@ public class RequirementContarct(IRequirementRepository repository, ILogger<Requ
             throw new NotImplementedException(); //throw ENF; 
 
         var checkTitle = await _repository.GetAsync(title: dto.Title);
-        if (checkTitle is not null)
+        if (checkTitle is not null && checkTitle.Id != dto.Id)
             throw new NotImplementedException(); //throw EAE; 
 
         await _repository.UpdateAsync(new RepositoryRequirementDTO(validation));

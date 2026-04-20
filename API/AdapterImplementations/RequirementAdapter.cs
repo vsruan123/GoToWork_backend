@@ -1,14 +1,59 @@
 ﻿using API.Adapters;
 using API.RequestModels;
 using API.ResponseModels;
+using AutoMapper;
 using BusinessLogic.Contarct;
+using BusinessLogic.DTO.StorekeeperDTO;
 
 namespace API.AdapterImplementations;
 
-public class RequirementAdapter(IRequirementContarct contract, ILogger<RequirementAdapter> logger) : IRequirementAdapter
+public class RequirementAdapter(IRequirementContract contract, ILogger<RequirementAdapter> logger, IMapper mapper) : IRequirementAdapter
 {
-    private readonly IRequirementContarct _contract = contract;
+    private readonly IRequirementContract _contract = contract;
     private readonly ILogger<RequirementAdapter> _logger = logger;
+    private readonly IMapper _mapper = mapper;
+
+    public async Task<OperationResponse> GetRequirementsAsync(int? storekeeperId, int? productId, string? typeExecution, DateTime? startDateAccept, DateTime? endDateAccept)
+    {
+        try
+        {
+            _logger.LogInformation("GetRequirementsAsync");
+            var list = await _contract.GetALLAsync(storekeeperId, productId, typeExecution, startDateAccept, endDateAccept);
+            return OperationResponse.OK(list.Select(_mapper.Map<RequirementResponse>));
+        }
+        catch (Exception ex)
+        {
+            return OperationResponse.BadRequest(ex.Message);
+        }
+    }
+
+    public async Task<OperationResponse> GetRequirementByIdAsync(int id)
+    {
+        try
+        {
+            _logger.LogInformation("GetRequirementByIdAsync");
+            var el = await _contract.GetAsync(id: id);
+            return OperationResponse.OK(_mapper.Map<RequirementResponse>(el));
+        }
+        catch (Exception ex)
+        {
+            return OperationResponse.BadRequest(ex.Message);
+        }
+    }
+
+    public async Task<OperationResponse> GetRequirementByTitleAsync(string title)
+    {
+        try
+        {
+            _logger.LogInformation("GetRequirementByTitleAsync");
+            var el = await _contract.GetAsync(title: title);
+            return OperationResponse.OK(_mapper.Map<RequirementResponse>(el));
+        }
+        catch (Exception ex)
+        {
+            return OperationResponse.BadRequest(ex.Message);
+        }
+    }
 
     public async Task<OperationResponse> CreateRequirementAsync(CreateRequirementRequest? createRequirementRequest)
     {
@@ -18,46 +63,43 @@ public class RequirementAdapter(IRequirementContarct contract, ILogger<Requireme
         try
         {
             _logger.LogInformation("CreateRequirementAsync");
-            return OperationResponse.OK("asd");
+            await _contract.CreateAsync(_mapper.Map<CreateRequirementDTO>(createRequirementRequest));
+            return OperationResponse.NoContent();
         }
         catch (Exception ex)
         {
-            return OperationResponse.OK("asd");
+            return OperationResponse.BadRequest(ex.Message);
         }
     }
 
-    public Task<OperationResponse> DeleteRequirementAsync(int id)
+    public async Task<OperationResponse> UpdateRequirementAsync(UpdateRequirementRequest? updateRequirementRequest)
     {
-        throw new NotImplementedException();
-    }
+        if (updateRequirementRequest is null)
+            return OperationResponse.BadRequest("Request cannot be null");
 
-    public Task<OperationResponse> GetRequirementByIdAsync(int id)
-    {
-        throw new NotImplementedException();
-    }
-
-    public Task<OperationResponse> GetRequirementByTitleAsync(string title)
-    {
-        throw new NotImplementedException();
-    }
-
-    public async Task<OperationResponse> GetRequirementsAsync(int? storekeeperId, int? productId, string? typeExecution, DateTime? startDateAccept, DateTime? endDateAccept)
-    {
-        var list = await _contract.GetALLAsync(storekeeperId, productId, typeExecution, startDateAccept, endDateAccept);
-        var response = list.Select(x => new RequirementResponse
+        try
         {
-            Id = x.Id,
-            Title = x.Title,
-            Description = x.Description,
-            ProductId = x.ProductId,
-            TypeExecution = x.TypeExecution,
-            StorekeeperId = x.StorekeeperId
-        });
-        return OperationResponse.OK(response);
+            _logger.LogInformation("UpdateRequirementAsync");
+            await _contract.UpdateAsync(_mapper.Map<UpdateRequirementDTO>(updateRequirementRequest));
+            return OperationResponse.NoContent();
+        }
+        catch (Exception ex)
+        {
+            return OperationResponse.BadRequest(ex.Message);
+        }
     }
 
-    public Task<OperationResponse> UpdateRequirementAsync(UpdateRequirementRequest? updateRequirementRequest)
+    public async Task<OperationResponse> DeleteRequirementAsync(int id)
     {
-        throw new NotImplementedException();
+        try
+        {
+            _logger.LogInformation("DeleteRequirementAsync");
+            await _contract.DeleteAsync(id);
+            return OperationResponse.NoContent();
+        }
+        catch (Exception ex)
+        {
+            return OperationResponse.BadRequest(ex.Message);
+        }
     }
 }

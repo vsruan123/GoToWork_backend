@@ -6,10 +6,10 @@ using Repository.Repositories.Storekeeper;
 
 namespace BusinessLogic.ContractImplementations;
 
-public class ProductContarct(IProductRepository repository, ILogger<ProductContarct> logger) : IProductContract
+public class ProductContract(IProductRepository repository, ILogger<ProductContract> logger) : IProductContract
 {
     private readonly IProductRepository _repository = repository;
-    private readonly ILogger<ProductContarct> _logger = logger;
+    private readonly ILogger<ProductContract> _logger = logger;
 
     public async Task<List<ResponseProductDTO>> GetALLAsync(int? storekeeperId = null)
     {
@@ -71,7 +71,7 @@ public class ProductContarct(IProductRepository repository, ILogger<ProductConta
             throw new NotImplementedException(); //throw EAE;
 
         var checkProductNumber = await _repository.GetAsync(productNumber: dto.ProductNumber);
-        if (checkProductNumber is not null)
+        if (checkProductNumber is not null && checkProductNumber.Id != dto.Id)
             throw new NotImplementedException(); //throw EAE;
 
         await _repository.UpdateAsync(new RepositoryProductDTO(validation));

@@ -28,18 +28,18 @@ public class RequirementController(IRequirementAdapter adapter, ILogger<Requirem
 		return (await _adapter.CreateRequirementAsync(createRequirementRequest)).GetResponse(Request, Response);
 	}
 
+	[HttpPut]
+	public async Task<IActionResult> UpdateRequirement(UpdateRequirementRequest? updateRequirementRequest)
+	{
+		_logger.LogInformation("Call method UpdateRequirement. Parameters: {updateRequirementRequest}", updateRequirementRequest);
+		return (await _adapter.UpdateRequirementAsync(updateRequirementRequest)).GetResponse(Request, Response);
+	}
+
 	[HttpGet("{id}")]
 	public async Task<IActionResult> GetRequirementById(int id)
 	{
 		_logger.LogInformation("Call method GetRequirementById. Parameters: {id}", id);
 		return (await _adapter.GetRequirementByIdAsync(id)).GetResponse(Request, Response);
-	}
-
-	[HttpPut("{id}")]
-	public async Task<IActionResult> UpdateRequirement(UpdateRequirementRequest? updateRequirementRequest)
-	{
-		_logger.LogInformation("Call method UpdateRequirement. Parameters: {updateRequirementRequest}", updateRequirementRequest);
-		return (await _adapter.UpdateRequirementAsync(updateRequirementRequest)).GetResponse(Request, Response);
 	}
 
 	[HttpDelete("{id}")]

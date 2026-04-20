@@ -2,7 +2,7 @@
 
 namespace BusinessLogic.Contarct;
 
-public interface IStorekeeperContarct
+public interface IStorekeeperContract
 {
     Task<List<ResponseStorekeeperDTO>> GetALLAsync(bool isDelete = false);
     Task<ResponseStorekeeperDTO> GetAsync(int? id = null, string? login = null, string? email = null);

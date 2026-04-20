@@ -50,6 +50,27 @@ paths:
         '500':
           description: Internal server error
 
+    put:
+      summary: Update product
+      operationId: UpdateProduct
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateProductRequest'
+      responses:
+        '200':
+          description: Updated successfully
+        '400':
+          description: Validation error
+        '404':
+          description: Product not found
+        '409':
+          description: Product name or product number already exists
+        '500':
+          description: Internal server error
+
   /api/product/{id}:
     get:
       summary: Get product by ID
@@ -70,34 +91,6 @@ paths:
                 $ref: '#/components/schemas/ProductResponse'
         '404':
           description: Product not found
-        '500':
-          description: Internal server error
-
-    put:
-      summary: Update product
-      operationId: UpdateProduct
-      parameters:
-        - name: id
-          in: path
-          required: true
-          schema:
-            type: integer
-          description: Product ID
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/UpdateProductRequest'
-      responses:
-        '200':
-          description: Updated successfully
-        '400':
-          description: Validation error
-        '404':
-          description: Product not found
-        '409':
-          description: Product name or product number already exists
         '500':
           description: Internal server error
 

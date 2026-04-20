@@ -1,5 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
 using Repository.Domain.Storekeeper;
 using Repository.Domain.Worker;
 
@@ -42,6 +41,14 @@ public class ApplicationDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<Requirement>()
+            .Navigation(p => p.Storekeeper)
+            .AutoInclude();
+
+        modelBuilder.Entity<Requirement>()
+            .Navigation(p => p.Product)
+            .AutoInclude();
 
         modelBuilder.Entity<ProductionProduct>()
             .HasKey(pp => new { pp.ProductionId, pp.ProductId });

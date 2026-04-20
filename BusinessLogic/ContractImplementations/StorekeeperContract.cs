@@ -6,10 +6,10 @@ using Repository.Repositories.Storekeeper;
 
 namespace BusinessLogic.ContractImplementations;
 
-public class StorekeeperContarct(IStorekeeperRepository repository, ILogger<StorekeeperContarct> logger) : IStorekeeperContarct
+public class StorekeeperContract(IStorekeeperRepository repository, ILogger<StorekeeperContract> logger) : IStorekeeperContract
 {
     private readonly IStorekeeperRepository _repository = repository;
-    private readonly ILogger<StorekeeperContarct> _logger = logger;
+    private readonly ILogger<StorekeeperContract> _logger = logger;
 
     public async Task<List<ResponseStorekeeperDTO>> GetALLAsync(bool isDelete = false)
     {
@@ -78,11 +78,11 @@ public class StorekeeperContarct(IStorekeeperRepository repository, ILogger<Stor
             throw new NotImplementedException(); //throw ENF; 
 
         var checkLogin = await _repository.GetAsync(login: dto.Login);
-        if (checkLogin is not null)
+        if (checkLogin is not null && checkLogin.Id != dto.Id)
             throw new NotImplementedException(); //throw EAE; 
 
         var checkEmail = await _repository.GetAsync(email: dto.Email);
-        if (checkEmail is not null)
+        if (checkEmail is not null && checkEmail.Id != dto.Id)
             throw new NotImplementedException(); //throw EAE; 
 
         await _repository.UpdateAsync(new RepositoryStorekeeperDTO(validation));

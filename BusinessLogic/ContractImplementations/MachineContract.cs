@@ -7,9 +7,10 @@ using Repository.Repositories.Storekeeper;
 
 namespace BusinessLogic.ContractImplementations;
 
-public class MachineContract(IMachineRepository repository, ILogger<MachineContract> logger) : IMachineContarct
+public class MachineContract(IMachineRepository repository, /*IProductionContarct productionContract,*/ ILogger<MachineContract> logger) : IMachineContract
 {
     private readonly IMachineRepository _repository = repository;
+    /*private readonly IProductionContarct _productionContract = productionContract;*/
     private readonly ILogger<MachineContract> _logger = logger;
 
     public async Task<List<ResponseMachineDTO>> GetALLAsync(int? storekeeperId = null, string? status = null, string? typeMaterial = null)
@@ -17,7 +18,7 @@ public class MachineContract(IMachineRepository repository, ILogger<MachineContr
         _logger.LogInformation("Call Method GetALLAsync");
         return [.. (await _repository.GetALLAsync(storekeeperId,
             string.IsNullOrEmpty(status) ? null : (int)Enum.Parse<MachineStatus>(status),
-            string.IsNullOrEmpty(typeMaterial) ? null : (int)Enum.Parse<MachineStatus>(typeMaterial)))
+            string.IsNullOrEmpty(typeMaterial) ? null : (int)Enum.Parse<MaterialType>(typeMaterial)))
             .Select(x => new ResponseMachineDTO(x))];
     }
 
@@ -38,10 +39,12 @@ public class MachineContract(IMachineRepository repository, ILogger<MachineContr
         var checkMachine = await _repository.GetAsync(machineId);
         if (checkMachine is null)
             throw new NotImplementedException(); // throw ENF;
-        var checkProduction = await _repository.GetAsync(productionId);
-        if (checkProduction is null)
-            throw new NotImplementedException(); // throw ENF;
+        //var checkProduction = await _productionContract.GetAsync(productionId);
+        //if (checkProduction is null)
+        //    throw new NotImplementedException(); // throw ENF;
+        //var cmp = await _repository.GetAsync
         //await _repository.LinkToProduction(machineId, productionId);
+        //доделать логику
     }
 
     public async Task CreateAsync(CreateMachineDTO dto)
@@ -79,7 +82,7 @@ public class MachineContract(IMachineRepository repository, ILogger<MachineContr
             throw new NotImplementedException(); //throw ENF;
 
         var checkName = await _repository.GetAsync(serialNumber: dto.SerialNumber);
-        if (checkName is not null)
+        if (checkName is not null && checkName.Id != dto.Id)
             throw new NotImplementedException(); //throw EAE;
 
         await _repository.UpdateAsync(new RepositoryMachineDTO(validation));

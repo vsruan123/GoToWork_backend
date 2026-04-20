@@ -10,32 +10,75 @@ public class MachineRepository(ApplicationDbContext context, IMapper mapper) : B
 
     public async Task<List<RepositoryMachineDTO>> GetALLAsync(int? storekeeperId = null, int? status = null, int? typeMaterial = null)
     {
-        return [.. _GetAllAsync((el) =>
-        (storekeeperId.HasValue && storekeeperId == el.StorekeeperId || !storekeeperId.HasValue) &&
-        (status.HasValue && status == el.Status || !status.HasValue) &&
-        (typeMaterial.HasValue && typeMaterial == el.Material || !typeMaterial.HasValue))
-            .Select(_mapper.Map<RepositoryMachineDTO>)];
+        try
+        {
+            return [.. _GetAllAsync((el) =>
+                (storekeeperId.HasValue && storekeeperId == el.StorekeeperId || !storekeeperId.HasValue) &&
+                (status.HasValue && status == el.Status || !status.HasValue) &&
+                (typeMaterial.HasValue && typeMaterial == el.Material || !typeMaterial.HasValue))
+                    .Select(_mapper.Map<RepositoryMachineDTO>)];
+        }
+        catch
+        {
+            _dbContext.ChangeTracker.Clear();
+            throw;
+        }
     }
 
     public async Task<RepositoryMachineDTO> GetAsync(int? id = null, string? serialNumber = null)
     {
-        var el = _GetAsync((el) => (id.HasValue && id == el.Id || !id.HasValue) &&
-        (!string.IsNullOrEmpty(serialNumber) && serialNumber == el.SerialNumber || string.IsNullOrEmpty(serialNumber)));
-        return _mapper.Map<RepositoryMachineDTO>(el);
+        try
+        {
+            var el = _GetAsync((el) => (id.HasValue && id == el.Id || !id.HasValue) &&
+            (!string.IsNullOrEmpty(serialNumber) && serialNumber == el.SerialNumber || string.IsNullOrEmpty(serialNumber)));
+            return _mapper.Map<RepositoryMachineDTO>(el);
+        }
+        catch
+        {
+            _dbContext.ChangeTracker.Clear();
+            throw;
+        }
     }
 
-    public Task CreateAsync(RepositoryMachineDTO dto)
+    public async Task CreateAsync(RepositoryMachineDTO dto)
     {
-        throw new NotImplementedException();
+        try
+        {
+            _AddAsync(_mapper.Map<Machine>(dto));
+        }
+        catch
+        {
+            _dbContext.ChangeTracker.Clear();
+            throw;
+        }
     }
 
-    public Task UpdateAsync(RepositoryMachineDTO dto)
+    public async Task UpdateAsync(RepositoryMachineDTO dto)
     {
-        throw new NotImplementedException();
+        try
+        {
+            var exist = _GetAsync(el => el.Id == dto.Id);
+            _mapper.Map(dto, exist);
+            _UpdateAsync(exist);
+        }
+        catch
+        {
+            _dbContext.ChangeTracker.Clear();
+            throw;
+        }
     }
 
-    public Task DeleteAsync(int id)
+    public async Task DeleteAsync(int id)
     {
-        throw new NotImplementedException();
+        try
+        {
+            var exist = _GetAsync(el => el.Id == id);
+            _DeleteAsync(exist);
+        }
+        catch
+        {
+            _dbContext.ChangeTracker.Clear();
+            throw;
+        }
     }
 }

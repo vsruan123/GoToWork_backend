@@ -7,9 +7,6 @@ public class MachineValidator : AbstractValidator<Machine>
 {
     public MachineValidator()
     {
-        RuleFor(x => x.Id)
-            .GreaterThan(0);
-
         RuleFor(x => x.SerialNumber)
             .NotEmpty().WithMessage("Serial number is required")
             .MaximumLength(10).WithMessage("Serial number must not exceed 10 characters")
@@ -23,5 +20,8 @@ public class MachineValidator : AbstractValidator<Machine>
 
         RuleFor(x => x.StorekeeperId)
             .GreaterThan(0).WithMessage("Storekeeper ID must be greater than 0");
+
+        RuleFor(x => x.Productions)
+            .Must(x => x.All(y => new MachineProductionValidator().Validate(y).IsValid)).WithMessage("MachineProduction is not valid");
     }
 }

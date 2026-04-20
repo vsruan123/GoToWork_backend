@@ -16,7 +16,7 @@ public class ResponseRequirementDTO
         Id = requirement.Id;
         Title = requirement.Title;
         Description = requirement.Description;
-        TypeExecution = requirement.TypeExecution.ToString();
+        TypeExecution = ((TypeExecution)requirement.TypeExecution).ToString();
         StorekeeperId = requirement.StorekeeperId;
         ProductId = requirement.ProductId;
     }

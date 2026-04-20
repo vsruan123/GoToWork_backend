@@ -9,9 +9,9 @@ public interface IRequirementAdapter
 
 	Task<OperationResponse> CreateRequirementAsync(CreateRequirementRequest? createRequirementRequest);
 
-	Task<OperationResponse> GetRequirementByIdAsync(int id);
-
 	Task<OperationResponse> UpdateRequirementAsync(UpdateRequirementRequest? updateRequirementRequest);
+
+	Task<OperationResponse> GetRequirementByIdAsync(int id);
 
 	Task<OperationResponse> DeleteRequirementAsync(int id);
 

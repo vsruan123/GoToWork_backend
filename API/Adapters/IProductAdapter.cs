@@ -9,9 +9,9 @@ public interface IProductAdapter
 
 	Task<OperationResponse> CreateProductAsync(CreateProductRequest? createProductRequest);
 
-	Task<OperationResponse> GetProductByIdAsync(short id);
-
 	Task<OperationResponse> UpdateProductAsync(UpdateProductRequest? updateProductRequest);
+
+	Task<OperationResponse> GetProductByIdAsync(short id);
 
 	Task<OperationResponse> DeleteProductAsync(short id);
 

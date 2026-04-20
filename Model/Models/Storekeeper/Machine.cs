@@ -9,4 +9,5 @@ public class Machine
     public MachineStatus Status { get; set; }
     public MaterialType Material { get; set; }
     public int StorekeeperId { get; set; }
+    public List<MachineProduction> Productions { get; set; } = [];
 }

@@ -1,6 +1,6 @@
 ﻿using BusinessLogic.DTO.ProductDTO;
 
-namespace Repository.Repositories.Storekeeper;
+namespace BusinessLogic.Repositories.Storekeeper;
 
 public interface IProductRepository
 {

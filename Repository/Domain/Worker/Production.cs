@@ -1,8 +1,8 @@
-﻿using Repository.Domain.Storekeeper;
+﻿using BusinessLogic.Domain.Storekeeper;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Repository.Domain.Worker;
+namespace BusinessLogic.Domain.Worker;
 
 public class Production
 {

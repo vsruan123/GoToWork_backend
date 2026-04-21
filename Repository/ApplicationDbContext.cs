@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Repository.Domain.Storekeeper;
-using Repository.Domain.Worker;
+using BusinessLogic.Domain.Storekeeper;
+using BusinessLogic.Domain.Worker;
 
-namespace Repository;
+namespace BusinessLogic;
 
 public class ApplicationDbContext : DbContext
 {

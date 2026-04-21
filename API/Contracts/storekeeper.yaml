@@ -233,10 +233,8 @@ components:
       properties:
         login:
           type: string
-          minLength: 1
         password:
           type: string
-          minLength: 1
     StorekeeperResponse:
       type: object
       properties:

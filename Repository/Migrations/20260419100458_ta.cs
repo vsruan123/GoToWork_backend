@@ -2,7 +2,7 @@
 
 #nullable disable
 
-namespace Repository.Migrations
+namespace BusinessLogic.Migrations
 {
     /// <inheritdoc />
     public partial class ta : Migration

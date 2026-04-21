@@ -4,7 +4,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
-namespace Repository.Migrations
+namespace BusinessLogic.Migrations
 {
     /// <inheritdoc />
     public partial class tet : Migration

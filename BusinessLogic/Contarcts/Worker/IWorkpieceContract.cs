@@ -2,7 +2,7 @@
 
 namespace BusinessLogic.Contarct;
 
-public interface IWorkpieceContarct
+public interface IWorkpieceContract
 {
     Task<List<ResponseWorkpieceDTO>> GetALLAsync(int? workerId = null, string? material = null);
     Task<ResponseWorkpieceDTO> GetAsync(int? id = null, string? name = null);

@@ -1,4 +1,6 @@
-﻿namespace Repository.Repositories.Worker;
+﻿using BusinessLogic.DTO.StepExecutionDTO;
+
+namespace BusinessLogic.Repositories.Worker;
 
 public interface IStepExecutionRepository
 {

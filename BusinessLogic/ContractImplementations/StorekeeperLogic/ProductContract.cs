@@ -2,9 +2,9 @@
 using BusinessLogic.DTO.ProductDTO;
 using Microsoft.Extensions.Logging;
 using Model.Validators.Storekeeper;
-using Repository.Repositories.Storekeeper;
+using BusinessLogic.Repositories.Storekeeper;
 
-namespace BusinessLogic.ContractImplementations;
+namespace BusinessLogic.ContractImplementations.StorekeeperLogic;
 
 public class ProductContract(IProductRepository repository, ILogger<ProductContract> logger) : IProductContract
 {

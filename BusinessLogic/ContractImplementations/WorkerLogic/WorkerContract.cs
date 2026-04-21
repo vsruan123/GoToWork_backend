@@ -1,41 +1,42 @@
 ﻿using BusinessLogic.Contarct;
-using BusinessLogic.DTO.StorekeeperDTO;
+using BusinessLogic.DTO.WorkerDTO;
 using Microsoft.Extensions.Logging;
-using Model.Validators.Storekeeper;
-using Repository.Repositories.Storekeeper;
+using Model.Validators.Worker;
+using BusinessLogic.Repositories.Worker;
 
-namespace BusinessLogic.ContractImplementations;
+namespace BusinessLogic.ContractImplementations.WorkerLogic;
 
-public class StorekeeperContract(IStorekeeperRepository repository, ILogger<StorekeeperContract> logger) : IStorekeeperContract
+public class WorkerContract(IWorkerRepository repository, ILogger<WorkerContract> logger) : IWorkerContract
 {
-    private readonly IStorekeeperRepository _repository = repository;
-    private readonly ILogger<StorekeeperContract> _logger = logger;
+    private readonly IWorkerRepository _repository = repository;
+    private readonly ILogger<WorkerContract> _logger = logger;
 
-    public async Task<List<ResponseStorekeeperDTO>> GetALLAsync(bool isDelete = false)
+
+    public async Task<List<ResponseWorkerDTO>> GetALLAsync(bool isDelete = false)
     {
         _logger.LogInformation("Call Method GetALLAsync");
         return [.. (await _repository.GetALLAsync(isDelete))
-            .Select(x => new ResponseStorekeeperDTO(x))];
+            .Select(x => new ResponseWorkerDTO(x))];
     }
 
-    public async Task<ResponseStorekeeperDTO> GetAsync(int? id = null, string? login = null, string? email = null)
+    public async Task<ResponseWorkerDTO> GetAsync(int? id = null, string? login = null, string? email = null)
     {
         _logger.LogInformation("Call Method GetAsync");
         if (id.HasValue || !string.IsNullOrEmpty(login) || !string.IsNullOrEmpty(email))
         {
             var el = await _repository.GetAsync(id, login, email) ?? throw new NotImplementedException(); // ?? ENF ;
-            return new ResponseStorekeeperDTO(el);
+            return new ResponseWorkerDTO(el);
         }
         throw new NotImplementedException(); //throw NNP; 
     }
 
-    public async Task CreateAsync(CreateStorekeeperDTO dto)
+    public async Task CreateAsync(CreateWorkerDTO dto)
     {
         _logger.LogInformation("Call Method CreateAsync");
         if (dto is null) throw new NotImplementedException(); //throw EN; 
 
-        var validation = dto.ConvertToStorekeeper();
-        StorekeeperValidator validator = new StorekeeperValidator();
+        var validation = dto.ConvertToWorker();
+        WorkerValidator validator = new WorkerValidator();
         var result = validator.Validate(validation);
         if (!result.IsValid)
             throw new NotImplementedException(); //throw ENV; 
@@ -48,7 +49,7 @@ public class StorekeeperContract(IStorekeeperRepository repository, ILogger<Stor
         if (checkEmail is not null)
             throw new NotImplementedException(); //throw EAE;
 
-        await _repository.CreateAsync(new RepositoryStorekeeperDTO(validation));
+        await _repository.CreateAsync(new RepositoryWorkerDTO(validation));
     }
 
     public async Task<bool> LoginAsync(string login, string pass)
@@ -61,14 +62,14 @@ public class StorekeeperContract(IStorekeeperRepository repository, ILogger<Stor
         //throw new NotImplementedException();
     }
 
-    public async Task UpdateAsync(UpdateStorekeeperDTO dto)
+    public async Task UpdateAsync(UpdateWorkerDTO dto)
     {
         _logger.LogInformation("Call Method UpdateAsync");
         if (dto is null)
             throw new NotImplementedException(); //throw EN; 
 
-        var validation = dto.ConvertToStorekeeper();
-        StorekeeperValidator validator = new StorekeeperValidator();
+        var validation = dto.ConvertToWorker();
+        WorkerValidator validator = new WorkerValidator();
         var result = validator.Validate(validation);
         if (!result.IsValid)
             throw new NotImplementedException(); //throw ENV; 
@@ -85,7 +86,7 @@ public class StorekeeperContract(IStorekeeperRepository repository, ILogger<Stor
         if (checkEmail is not null && checkEmail.Id != dto.Id)
             throw new NotImplementedException(); //throw EAE; 
 
-        await _repository.UpdateAsync(new RepositoryStorekeeperDTO(validation));
+        await _repository.UpdateAsync(new RepositoryWorkerDTO(validation));
     }
 
     public async Task DeleteAsync(int id)

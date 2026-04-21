@@ -1,5 +1,4 @@
-﻿
-using BusinessLogic.DTO.MachineDTO;
+﻿using BusinessLogic.DTO.MachineDTO;
 
 namespace BusinessLogic.Contarct;
 

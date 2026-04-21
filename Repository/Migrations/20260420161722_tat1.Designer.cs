@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-using Repository;
+using BusinessLogic;
 
 #nullable disable
 
-namespace Repository.Migrations
+namespace BusinessLogic.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
     [Migration("20260420161722_tat1")]

@@ -1,9 +1,9 @@
 ﻿using AutoMapper;
 using BusinessLogic.DTO.RequirementDTO;
-using Repository.Domain.Storekeeper;
-using Repository.Repositories.Storekeeper;
+using BusinessLogic.Domain.Storekeeper;
+using BusinessLogic.Repositories.Storekeeper;
 
-namespace Repository.RepositoryImplementations;
+namespace BusinessLogic.RepositoryImplementations.StorekeeperRepo;
 
 public class RequirementRepository(ApplicationDbContext context, IMapper mapper) : BaseRepository<Requirement>(context, mapper), IRequirementRepository
 {

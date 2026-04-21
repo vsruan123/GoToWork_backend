@@ -26,7 +26,7 @@ public class RepositoryProductionDTO
         DateStart = production.DateStart;
         DateEnd = production.DateEnd;
         WorkerId = production.WorkerId;
-        Workpieces = production.Workpieces.Select(x => new RepositoryProductionWorkpieceDTO(x));
+        Workpieces = [.. production.Workpieces.Select(x => new RepositoryProductionWorkpieceDTO(x))];
 
     }
 }

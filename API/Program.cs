@@ -2,17 +2,22 @@ using API.AdapterImplementations;
 using API.Adapters;
 using API.MapperProfiles;
 using BusinessLogic.Contarct;
-using BusinessLogic.ContractImplementations;
+using BusinessLogic.ContractImplementations.StorekeeperLogic;
+using BusinessLogic.ContractImplementations.WorkerLogic;
+using DotNetEnv;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.OpenApi.Models;
-using Repository;
-using Repository.MapperProfiles;
-using Repository.Repositories.Storekeeper;
-using Repository.RepositoryImplementations;
+using BusinessLogic;
+using BusinessLogic.MapperProfiles;
+using BusinessLogic.Repositories.Storekeeper;
+using BusinessLogic.Repositories.Worker;
+using BusinessLogic.RepositoryImplementations.StorekeeperRepo;
+using BusinessLogic.RepositoryImplementations.WorkerRepo;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
+
+Env.Load();
 
 // Add services to the container.
 
@@ -35,6 +40,7 @@ builder.Services.AddAutoMapper(cfg => {
 
 
 var connectionString = builder.Configuration.GetConnectionString("ManualConnection");
+Console.WriteLine(connectionString);
 
 builder.Services.AddTransient(provider => new ApplicationDbContext(connectionString!));
 
@@ -53,6 +59,24 @@ builder.Services.AddTransient<IMachineRepository, MachineRepository>();
 builder.Services.AddTransient<IStorekeeperAdapter, StorekeeperAdapter>();
 builder.Services.AddTransient<IStorekeeperContract, StorekeeperContract>();
 builder.Services.AddTransient<IStorekeeperRepository, StorekeeperRepository>();
+
+
+
+builder.Services.AddTransient<IWorkpieceAdapter, WorkpieceAdapter>();
+builder.Services.AddTransient<IWorkpieceContract, WorkpieceContract>();
+builder.Services.AddTransient<IWorkpieceRepository, WorkpieceRepository>();
+
+builder.Services.AddTransient<IProductionAdapter, ProductionAdapter>();
+builder.Services.AddTransient<IProductionContract, ProductionContract>();
+builder.Services.AddTransient<IProductionRepository, ProductionRepository>();
+
+builder.Services.AddTransient<IStepExecutionAdapter, StepExecutionAdapter>();
+builder.Services.AddTransient<IStepExecutionContract, StepExecutionContract>();
+builder.Services.AddTransient<IStepExecutionRepository, StepExecutionRepository>();
+
+builder.Services.AddTransient<IWorkerAdapter, WorkerAdapter>();
+builder.Services.AddTransient<IWorkerContract, WorkerContract>();
+builder.Services.AddTransient<IWorkerRepository, WorkerRepository>();
 
 
 var app = builder.Build();

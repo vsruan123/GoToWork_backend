@@ -20,6 +20,6 @@ public class ResponseProductionDTO
         DateStart = production.DateStart;
         DateEnd = production.DateEnd;
         WorkerId = production.WorkerId;
-        Workpieces = production.Workpieces.Select(x => new ResponseProductionWorkpiecesDTO(x));
+        Workpieces = [.. production.Workpieces.Select(x => new ResponseProductionWorkpieceDTO(x))];
     }
 }

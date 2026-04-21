@@ -1,9 +1,9 @@
 ﻿using AutoMapper;
 using BusinessLogic.DTO.ProductDTO;
-using Repository.Domain.Storekeeper;
-using Repository.Repositories.Storekeeper;
+using BusinessLogic.Domain.Storekeeper;
+using BusinessLogic.Repositories.Storekeeper;
 
-namespace Repository.RepositoryImplementations;
+namespace BusinessLogic.RepositoryImplementations.StorekeeperRepo;
 
 public class ProductRepository(ApplicationDbContext context, IMapper mapper) : BaseRepository<Product>(context, mapper), IProductRepository
 {
@@ -12,7 +12,7 @@ public class ProductRepository(ApplicationDbContext context, IMapper mapper) : B
     {
         try
         {
-            return [.. _GetAllAsync(el => (storekeeperId.HasValue && storekeeperId == el.StorekeeperId || !storekeeperId.HasValue))
+            return [.. _GetAllAsync(el => storekeeperId.HasValue && storekeeperId == el.StorekeeperId || !storekeeperId.HasValue)
                     .Select(_mapper.Map<RepositoryProductDTO>)];
         }
         catch

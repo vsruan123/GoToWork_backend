@@ -3,9 +3,9 @@ using BusinessLogic.DTO.MachineDTO;
 using Microsoft.Extensions.Logging;
 using Model.Enum;
 using Model.Validators.Storekeeper;
-using Repository.Repositories.Storekeeper;
+using BusinessLogic.Repositories.Storekeeper;
 
-namespace BusinessLogic.ContractImplementations;
+namespace BusinessLogic.ContractImplementations.StorekeeperLogic;
 
 public class MachineContract(IMachineRepository repository, /*IProductionContarct productionContract,*/ ILogger<MachineContract> logger) : IMachineContract
 {

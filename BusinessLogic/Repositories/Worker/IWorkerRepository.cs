@@ -1,4 +1,6 @@
-﻿namespace Repository.Repositories.Worker;
+﻿using BusinessLogic.DTO.WorkerDTO;
+
+namespace BusinessLogic.Repositories.Worker;
 
 public interface IWorkerRepository
 {

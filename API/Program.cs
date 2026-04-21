@@ -50,13 +50,17 @@ builder.Services.AddTransient<IMachineAdapter, MachineAdapter>();
 builder.Services.AddTransient<IMachineContract, MachineContract>();
 builder.Services.AddTransient<IMachineRepository, MachineRepository>();
 
+builder.Services.AddTransient<IStorekeeperAdapter, StorekeeperAdapter>();
+builder.Services.AddTransient<IStorekeeperContract, StorekeeperContract>();
+builder.Services.AddTransient<IStorekeeperRepository, StorekeeperRepository>();
+
 
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-    dbContext.Database.EnsureCreated();
+    dbContext.Database.Migrate();
 }
 
 // Configure the HTTP request pipeline.

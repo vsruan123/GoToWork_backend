@@ -8,6 +8,7 @@ public class ResponseRequirementDTO
     public string Title { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
     public string TypeExecution { get; set; }
+    public DateTime DateAccepted { get; set; }
     public int StorekeeperId { get; set; }
     public int ProductId { get; set; }
 
@@ -17,6 +18,7 @@ public class ResponseRequirementDTO
         Title = requirement.Title;
         Description = requirement.Description;
         TypeExecution = ((TypeExecution)requirement.TypeExecution).ToString();
+        DateAccepted = requirement.DateAccepted;
         StorekeeperId = requirement.StorekeeperId;
         ProductId = requirement.ProductId;
     }

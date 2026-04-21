@@ -8,7 +8,7 @@ public class CreateProductDTO
     public string ProductNumber { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
     public int StorekeeperId { get; set; }
-    //public List<CreateMachineProductDTO> Machines { get; set; } = [];
+    public List<CreateProductMachineDTO> Machines { get; set; } = [];
     public Product ConvertToProduct()
     {
         return new Product
@@ -16,7 +16,8 @@ public class CreateProductDTO
             Name = Name,
             ProductNumber = ProductNumber,
             Description = Description,
-            StorekeeperId = StorekeeperId
+            StorekeeperId = StorekeeperId,
+            Machines = [.. Machines.Select(x => x.ConvertToProductMachine())]
         };
     }
 }

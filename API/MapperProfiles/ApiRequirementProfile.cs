@@ -10,7 +10,7 @@ public class ApiRequirementProfile : Profile
     public ApiRequirementProfile()
     {
         CreateMap<ResponseRequirementDTO, RequirementResponse>();
-        CreateMap<CreateRequirementDTO, CreateRequirementRequest>();
-        CreateMap<UpdateRequirementDTO, UpdateRequirementRequest>();
+        CreateMap<CreateRequirementRequest, CreateRequirementDTO>();
+        CreateMap<UpdateRequirementRequest, UpdateRequirementDTO>();
     }
 }

@@ -13,7 +13,7 @@ public class ProductAdapter(IProductContract contract, ILogger<ProductAdapter> l
     private readonly ILogger<ProductAdapter> _logger = logger;
     private readonly IMapper _mapper = mapper;
 
-    public async Task<OperationResponse> GetProductsAsync(short? storekeeperId)
+    public async Task<OperationResponse> GetProductsAsync(int? storekeeperId)
     {
         try
         {
@@ -27,7 +27,7 @@ public class ProductAdapter(IProductContract contract, ILogger<ProductAdapter> l
         }
     }
 
-    public async Task<OperationResponse> GetProductByIdAsync(short id)
+    public async Task<OperationResponse> GetProductByIdAsync(int id)
     {
         try
         {
@@ -103,7 +103,7 @@ public class ProductAdapter(IProductContract contract, ILogger<ProductAdapter> l
         }
     }
 
-    public async Task<OperationResponse> DeleteProductAsync(short id)
+    public async Task<OperationResponse> DeleteProductAsync(int id)
     {
         try
         {

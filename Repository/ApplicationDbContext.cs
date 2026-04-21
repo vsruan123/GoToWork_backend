@@ -50,6 +50,10 @@ public class ApplicationDbContext : DbContext
             .Navigation(p => p.Product)
             .AutoInclude();
 
+        modelBuilder.Entity<Product>()
+            .Navigation(p => p.ProductMachines)
+            .AutoInclude();
+
         modelBuilder.Entity<ProductionProduct>()
             .HasKey(pp => new { pp.ProductionId, pp.ProductId });
 

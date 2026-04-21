@@ -101,6 +101,4 @@ public class StorekeeperContract(IStorekeeperRepository repository, ILogger<Stor
 
         await _repository.DeleteAsync(id);
     }
-
-
 }

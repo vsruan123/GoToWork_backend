@@ -11,12 +11,12 @@ public class RequirementRepository(ApplicationDbContext context, IMapper mapper)
     {
         try
         {
-            return [.. _GetAllAsync((el) =>
-                (storekeeperId.HasValue && storekeeperId == el.StorekeeperId || !storekeeperId.HasValue) &&
-                (productId.HasValue && productId == el.ProductId || !productId.HasValue) &&
-                (typeExecution.HasValue && typeExecution == el.ProductId || !typeExecution.HasValue)// &&
-                //(startDateAccept.HasValue && typeExecution == el.DateAccept || !startDateAccept.HasValue) &&
-                //(endDateAccept.HasValue && endDateAccept == el.DateAccept || !endDateAccept.HasValue)
+            return [.. _GetAllAsync(el =>
+                    (storekeeperId.HasValue && storekeeperId == el.StorekeeperId || !storekeeperId.HasValue) &&
+                    (productId.HasValue && productId == el.ProductId || !productId.HasValue) &&
+                    (typeExecution.HasValue && typeExecution == el.ProductId || !typeExecution.HasValue) &&
+                    (startDateAccept.HasValue && startDateAccept >= el.DateAccepted || !startDateAccept.HasValue) &&
+                    (endDateAccept.HasValue && endDateAccept <= el.DateAccepted || !endDateAccept.HasValue)
                 )
                 .Select(_mapper.Map<RepositoryRequirementDTO>)];
         }
@@ -30,7 +30,7 @@ public class RequirementRepository(ApplicationDbContext context, IMapper mapper)
     {
         try
         {
-            var el = _GetAsync((el) =>
+            var el = _GetAsync(el =>
                     (id.HasValue && id == el.Id || !id.HasValue) &&
                     (!string.IsNullOrEmpty(title) && title == el.Title || string.IsNullOrEmpty(title))
                 );

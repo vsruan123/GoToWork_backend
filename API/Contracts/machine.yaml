@@ -193,25 +193,16 @@ components:
           type: string
           minLength: 1
           maxLength: 100
-          pattern: "^[A-Z0-9-]+$"
-          description: Unique machine serial number
-          example: "MCH-2024-001"
         status:
           type: string
           enum: [Available, Maintenance, Broken, Retired]
-          description: Current machine status
-          example: "Available"
         material:
           type: string
           enum: [Metal, Plastic, Wood, Glass, Rubber, Composite]
-          description: Material type the machine works with
-          example: "Metal"
         storekeeperId:
           type: integer
           format: int32
           minimum: 1
-          description: ID of the responsible storekeeper
-          example: 1
 
     UpdateMachineRequest:
       type: object
@@ -226,31 +217,20 @@ components:
           type: integer
           format: int32
           minimum: 1
-          description: Machine ID
-          example: 1
         serialNumber:
           type: string
           minLength: 1
           maxLength: 100
-          pattern: "^[A-Z0-9-]+$"
-          description: Unique machine serial number
-          example: "MCH-2024-002"
         status:
           type: string
           enum: [Available, Maintenance, Broken, Retired]
-          description: Current machine status
-          example: "Maintenance"
         material:
           type: string
           enum: [Metal, Plastic, Wood, Glass, Rubber, Composite]
-          description: Material type the machine works with
-          example: "Plastic"
         storekeeperId:
           type: integer
           format: int32
           minimum: 1
-          description: ID of the responsible storekeeper
-          example: 1
 
     MachineResponse:
       type: object
@@ -258,24 +238,15 @@ components:
         id:
           type: integer
           format: int32
-          description: Machine ID
-          example: 1
         serialNumber:
           type: string
-          description: Machine serial number
-          example: "MCH-2024-001"
         status:
           type: string
           enum: [Available, Maintenance, Broken, Retired]
-          description: Current machine status
-          example: "Available"
         material:
           type: string
           enum: [Metal, Plastic, Wood, Glass, Rubber, Composite]
-          description: Material type
-          example: "Metal"
         storekeeperId:
           type: integer
           format: int32
-          description: ID of the responsible storekeeper
           example: 1

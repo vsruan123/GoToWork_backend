@@ -23,10 +23,4 @@ public class RepositoryStorekeeperDTO
         Email = storekeeper.Email;
         IsDelete = storekeeper.IsDelete;
     }
-
-    //public RepositoryStorekeeperDTO(Storekeeper storekeeper, int productCount, int machineCount) : this(storekeeper)
-    //{
-    //    ProductCount = productCount;
-    //    MachineCount = machineCount;
-    //}
 }

@@ -67,7 +67,7 @@ public class ProductContract(IProductRepository repository, ILogger<ProductContr
             throw new NotImplementedException(); //throw ENF;
 
         var checkName = await _repository.GetAsync(name: dto.Name);
-        if (checkName is not null)
+        if (checkName is not null && checkName.Id != dto.Id)
             throw new NotImplementedException(); //throw EAE;
 
         var checkProductNumber = await _repository.GetAsync(productNumber: dto.ProductNumber);

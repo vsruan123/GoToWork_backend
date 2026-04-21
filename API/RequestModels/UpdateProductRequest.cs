@@ -2,7 +2,7 @@ namespace API.RequestModels;
 
 public class UpdateProductRequest
 {
-	public short? Id { get; set; }
+	public int Id { get; set; }
 
 	public string? Name { get; set; }
 
@@ -10,5 +10,7 @@ public class UpdateProductRequest
 
 	public string? Description { get; set; }
 
-	public short? StorekeeperId { get; set; }
+	public int StorekeeperId { get; set; }
+
+	public UpdateProductMachineRequest[]? Machines { get; set; } 
 }

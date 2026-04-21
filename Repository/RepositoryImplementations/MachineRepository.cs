@@ -12,7 +12,7 @@ public class MachineRepository(ApplicationDbContext context, IMapper mapper) : B
     {
         try
         {
-            return [.. _GetAllAsync((el) =>
+            return [.. _GetAllAsync(el =>
                 (storekeeperId.HasValue && storekeeperId == el.StorekeeperId || !storekeeperId.HasValue) &&
                 (status.HasValue && status == el.Status || !status.HasValue) &&
                 (typeMaterial.HasValue && typeMaterial == el.Material || !typeMaterial.HasValue))
@@ -29,7 +29,7 @@ public class MachineRepository(ApplicationDbContext context, IMapper mapper) : B
     {
         try
         {
-            var el = _GetAsync((el) => (id.HasValue && id == el.Id || !id.HasValue) &&
+            var el = _GetAsync(el => (id.HasValue && id == el.Id || !id.HasValue) &&
             (!string.IsNullOrEmpty(serialNumber) && serialNumber == el.SerialNumber || string.IsNullOrEmpty(serialNumber)));
             return _mapper.Map<RepositoryMachineDTO>(el);
         }

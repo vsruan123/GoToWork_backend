@@ -5,15 +5,15 @@ namespace API.Adapters;
 
 public interface IProductAdapter
 {
-	Task<OperationResponse> GetProductsAsync(short? storekeeperId);
+	Task<OperationResponse> GetProductsAsync(int? storekeeperId);
 
 	Task<OperationResponse> CreateProductAsync(CreateProductRequest? createProductRequest);
 
 	Task<OperationResponse> UpdateProductAsync(UpdateProductRequest? updateProductRequest);
 
-	Task<OperationResponse> GetProductByIdAsync(short id);
+	Task<OperationResponse> GetProductByIdAsync(int id);
 
-	Task<OperationResponse> DeleteProductAsync(short id);
+	Task<OperationResponse> DeleteProductAsync(int id);
 
 	Task<OperationResponse> GetProductByNameAsync(string name);
 

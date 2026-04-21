@@ -7,7 +7,7 @@ namespace API.Controllers;
 
 [Route("api/[controller]/[action]")]
 [ApiController]
-[Authorize]
+//[Authorize]
 public class ProductController(IProductAdapter adapter, ILogger<ProductController> logger) : ControllerBase
 {
 	private readonly IProductAdapter _adapter = adapter ?? throw new ArgumentNullException(nameof(adapter));
@@ -15,7 +15,7 @@ public class ProductController(IProductAdapter adapter, ILogger<ProductControlle
 	private readonly ILogger<ProductController> _logger = logger ?? throw new ArgumentNullException(nameof(logger));
 
 	[HttpGet]
-	public async Task<IActionResult> GetProducts(short? storekeeperId)
+	public async Task<IActionResult> GetProducts(int? storekeeperId)
 	{
 		_logger.LogInformation("Call method GetProducts. Parameters: {storekeeperId}", storekeeperId);
 		return (await _adapter.GetProductsAsync(storekeeperId)).GetResponse(Request, Response);
@@ -36,14 +36,14 @@ public class ProductController(IProductAdapter adapter, ILogger<ProductControlle
 	}
 
 	[HttpGet("{id}")]
-	public async Task<IActionResult> GetProductById(short id)
+	public async Task<IActionResult> GetProductById(int id)
 	{
 		_logger.LogInformation("Call method GetProductById. Parameters: {id}", id);
 		return (await _adapter.GetProductByIdAsync(id)).GetResponse(Request, Response);
 	}
 
 	[HttpDelete("{id}")]
-	public async Task<IActionResult> DeleteProduct(short id)
+	public async Task<IActionResult> DeleteProduct(int id)
 	{
 		_logger.LogInformation("Call method DeleteProduct. Parameters: {id}", id);
 		return (await _adapter.DeleteProductAsync(id)).GetResponse(Request, Response);

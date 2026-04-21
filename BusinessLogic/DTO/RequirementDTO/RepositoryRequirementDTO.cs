@@ -8,6 +8,7 @@ public class RepositoryRequirementDTO
     public string Title { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
     public int TypeExecution { get; set; }
+    public DateTime DateAccepted { get; set; }
     public int StorekeeperId { get; set; }
     public int ProductId { get; set; }
 
@@ -21,6 +22,7 @@ public class RepositoryRequirementDTO
         Title = requirement.Title;
         Description = requirement.Description;
         TypeExecution = (int)requirement.TypeExecution;
+        DateAccepted = requirement.DateAccepted;
         StorekeeperId = requirement.StorekeeperId;
         ProductId = requirement.ProductId;
     }

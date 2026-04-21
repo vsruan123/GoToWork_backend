@@ -8,5 +8,7 @@ public class CreateProductRequest
 
 	public string? Description { get; set; }
 
-	public short? StorekeeperId { get; set; }
+	public int StorekeeperId { get; set; }
+
+	public CreateProductMachineRequest[]? Machines { get; set; } 
 }

@@ -7,9 +7,6 @@ public class StorekeeperValidator : AbstractValidator<StorekeeperModel>
 {
     public StorekeeperValidator()
     {
-        RuleFor(x => x.Id)
-            .GreaterThan(0);
-
         RuleFor(x => x.FIO)
             .NotEmpty().WithMessage("FIO is required")
             .Matches(@"^[А-Яа-я\s-]+$").WithMessage("FIO can only contain Russian letters, spaces and hyphens");

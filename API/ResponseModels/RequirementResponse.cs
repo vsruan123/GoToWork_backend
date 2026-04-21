@@ -10,6 +10,8 @@ public class RequirementResponse
 
 	public string? TypeExecution { get; set; }
 
+	public DateTime DateAccepted { get; set; }
+
 	public int StorekeeperId { get; set; }
 
 	public int ProductId { get; set; }

@@ -18,6 +18,7 @@ public class CreateRequirementDTO
             Title = Title,
             Description = Description,
             TypeExecution = Enum.Parse<TypeExecution>(TypeExecution),
+            DateAccepted = DateTime.Now,
             StorekeeperId = StorekeeperId,
             ProductId = ProductId
         };

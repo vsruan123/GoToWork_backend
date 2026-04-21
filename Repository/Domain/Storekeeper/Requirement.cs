@@ -15,6 +15,7 @@ public class Requirement
     public string Description { get; set; } = string.Empty;
 
     public int TypeExecution { get; set; }
+    public DateTime DateAccepted { get; set; }
 
     [ForeignKey("Storekeeper")]
     public int StorekeeperId { get; set; }

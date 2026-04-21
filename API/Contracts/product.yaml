@@ -14,6 +14,7 @@ paths:
           in: query
           schema:
             type: integer
+            format: int32
           required: false
           description: Filter products by storekeeper ID
       responses:
@@ -81,6 +82,7 @@ paths:
           required: true
           schema:
             type: integer
+            format: int32
           description: Product ID
       responses:
         '200':
@@ -103,6 +105,7 @@ paths:
           required: true
           schema:
             type: integer
+            format: int32
           description: Product ID
       responses:
         '200':
@@ -166,6 +169,7 @@ components:
         - name
         - productNumber
         - storekeeperId
+        - machines
       properties:
         name:
           type: string
@@ -175,6 +179,20 @@ components:
           type: string
         storekeeperId:
           type: integer
+          format: int32
+        machines:
+          type: array
+          items:
+            $ref: '#/components/schemas/CreateProductMachineRequest'
+
+    CreateProductMachineRequest:
+      type: object
+      required:
+      - machineId
+      properties:
+        machineId:
+          type: integer
+          format: int32
 
     UpdateProductRequest:
       type: object
@@ -186,6 +204,7 @@ components:
       properties:
         id:
           type: integer
+          format: int32
         name:
           type: string
         productNumber:
@@ -194,12 +213,30 @@ components:
           type: string
         storekeeperId:
           type: integer
+          format: int32
+        machines:
+          type: array
+          items:
+            $ref: '#/components/schemas/UpdateProductMachineRequest'
+
+    UpdateProductMachineRequest:
+      type: object
+      required:
+        - machineId
+      properties:
+        productid:
+          type: integer
+          format: int32
+        machineId:
+          type: integer
+          format: int32
 
     ProductResponse:
       type: object
       properties:
         id:
           type: integer
+          format: int32
         name:
           type: string
         productNumber:
@@ -208,3 +245,21 @@ components:
           type: string
         storekeeperId:
           type: integer
+          format: int32
+        machines:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductMachineResponse'
+
+    ProductMachineResponse:
+      type: object
+      required:
+      - productid
+      - machineId
+      properties:
+        productid:
+          type: integer
+          format: int32
+        machineId:
+          type: integer
+          format: int32

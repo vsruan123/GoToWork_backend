@@ -9,7 +9,7 @@ public class UpdateProductDTO
     public string ProductNumber { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
     public int StorekeeperId { get; set; }
-    //public List<UpdateMachineProductDTO> Machines { get; set; } = [];
+    public List<UpdateProductMachineDTO> Machines { get; set; } = [];
 
     public Product ConvertToProduct()
     {
@@ -19,7 +19,8 @@ public class UpdateProductDTO
             Name = Name,
             ProductNumber = ProductNumber,
             Description = Description,
-            StorekeeperId = StorekeeperId
+            StorekeeperId = StorekeeperId,
+            Machines = [.. Machines.Select(x => x.ConvertToProductMachine())]
         };
     }
 }

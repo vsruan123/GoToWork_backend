@@ -7,7 +7,7 @@ public class ResponseProductDTO
     public string ProductNumber { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
     public int StorekeeperId { get; set; }
-    //public List<ResponseMachineProductDTO> Machines { get; set; } = [];
+    public List<ResponseProductMachineDTO> Machines { get; set; } = [];
 
     public ResponseProductDTO(RepositoryProductDTO product)
     {
@@ -16,5 +16,7 @@ public class ResponseProductDTO
         ProductNumber = product.ProductNumber;
         Description = product.Description;
         StorekeeperId = product.StorekeeperId;
+        Machines = [.. product.Machines.Select(x => new ResponseProductMachineDTO(x))];
+
     }
 }

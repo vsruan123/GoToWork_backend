@@ -12,7 +12,7 @@ public class ProductRepository(ApplicationDbContext context, IMapper mapper) : B
     {
         try
         {
-            return [.. _GetAllAsync((el) => (storekeeperId.HasValue && storekeeperId == el.StorekeeperId || !storekeeperId.HasValue))
+            return [.. _GetAllAsync(el => (storekeeperId.HasValue && storekeeperId == el.StorekeeperId || !storekeeperId.HasValue))
                     .Select(_mapper.Map<RepositoryProductDTO>)];
         }
         catch
@@ -26,7 +26,7 @@ public class ProductRepository(ApplicationDbContext context, IMapper mapper) : B
     {
         try
         {
-            var el = _GetAsync((el) => (id.HasValue && id == el.Id || !id.HasValue) &&
+            var el = _GetAsync(el => (id.HasValue && id == el.Id || !id.HasValue) &&
             (!string.IsNullOrEmpty(name) && name == el.Name || string.IsNullOrEmpty(name)) &&
             (!string.IsNullOrEmpty(productNumber) && productNumber == el.ProductNumber || string.IsNullOrEmpty(productNumber))
             );

@@ -1,0 +1,90 @@
+﻿using BusinessLogic.Contarct;
+using BusinessLogic.DTO.StorekeeperDTO;
+using Microsoft.Extensions.Logging;
+using Model.Validators.Storekeeper;
+using Repository.Repositories.Storekeeper;
+
+namespace BusinessLogic.ContractImplementations;
+
+public class ProductContract(IProductRepository repository, ILogger<ProductContract> logger) : IProductContract
+{
+    private readonly IProductRepository _repository = repository;
+    private readonly ILogger<ProductContract> _logger = logger;
+
+    public async Task<List<ResponseProductDTO>> GetALLAsync(int? storekeeperId = null)
+    {
+        _logger.LogInformation("Call Method GetALLAsync");
+        return [.. (await _repository.GetALLAsync(storekeeperId)).Select(x => new ResponseProductDTO(x))];
+    }
+
+    public async Task<ResponseProductDTO> GetAsync(int? id = null, string? name = null, string? productNumber = null)
+    {
+        _logger.LogInformation("Call Method GetAsync");
+        if (id.HasValue || !string.IsNullOrEmpty(name) || !string.IsNullOrEmpty(productNumber))
+        {
+            var el = await _repository.GetAsync(id, name, productNumber) ?? throw new NotImplementedException(); // ?? ENF ;
+            return new ResponseProductDTO(el);
+        }
+        throw new NotImplementedException(); //throw NNP;
+    }
+
+    public async Task CreateAsync(CreateProductDTO dto)
+    {
+        _logger.LogInformation("Call Method CreateAsync");
+        if (dto is null) throw new NotImplementedException(); //throw EN;
+
+        var validation = dto.ConvertToProduct();
+        ProductValidator validator = new ProductValidator();
+        var result = validator.Validate(validation);
+        if (!result.IsValid)
+            throw new NotImplementedException(); //throw ENV;
+        //проверку правильности изделий доделать
+        var checkName = await _repository.GetAsync(name: dto.Name);
+        if (checkName is not null)
+            throw new NotImplementedException(); //throw EAE;
+
+        var checkProductNumber = await _repository.GetAsync(productNumber: dto.ProductNumber);
+        if (checkProductNumber is not null)
+            throw new NotImplementedException(); //throw EAE;
+
+        await _repository.CreateAsync(new RepositoryProductDTO(validation));
+    }
+
+    public async Task UpdateAsync(UpdateProductDTO dto)
+    {
+        _logger.LogInformation("Call Method UpdateAsync");
+        if (dto is null)
+            throw new NotImplementedException(); //throw EN;
+
+        var validation = dto.ConvertToProduct();
+        ProductValidator validator = new ProductValidator();
+        var result = validator.Validate(validation);
+        if (!result.IsValid)
+            throw new NotImplementedException(); //throw ENV;
+        //проверку правильности изделий доделать
+        var checkId = await _repository.GetAsync(id: dto.Id);
+        if (checkId is null)
+            throw new NotImplementedException(); //throw ENF;
+
+        var checkName = await _repository.GetAsync(name: dto.Name);
+        if (checkName is not null && checkName.Id != dto.Id)
+            throw new NotImplementedException(); //throw EAE;
+
+        var checkProductNumber = await _repository.GetAsync(productNumber: dto.ProductNumber);
+        if (checkProductNumber is not null && checkProductNumber.Id != dto.Id)
+            throw new NotImplementedException(); //throw EAE;
+
+        await _repository.UpdateAsync(new RepositoryProductDTO(validation));
+    }
+
+    public async Task DeleteAsync(int id)
+    {
+        _logger.LogInformation("Call Method DeleteAsync");
+
+        var checkId = await _repository.GetAsync(id: id);
+        if (checkId is null)
+            throw new NotImplementedException(); //throw ENF;
+
+        await _repository.DeleteAsync(id);
+    }
+}

@@ -1,5 +1,5 @@
 ﻿using BusinessLogic.Contarct;
-using BusinessLogic.DTO.StorekeeperDTO;
+using BusinessLogic.DTO.RequirementDTO;
 using Microsoft.Extensions.Logging;
 using Model.Enum;
 using Model.Validators.Storekeeper;

@@ -1,9 +1,4 @@
-﻿using BusinessLogic.DTO.StorekeeperDTO;
-using Model.Enum;
-using Model.Models.Storekeeper;
-using Model.Models.Worker;
-
-namespace BusinessLogic.DTO.StorekeeperDTO;
+﻿namespace BusinessLogic.DTO.ProductMachineDTO;
 
 public class ResponseProductMachineDTO
 {

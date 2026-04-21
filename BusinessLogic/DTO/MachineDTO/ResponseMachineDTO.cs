@@ -1,6 +1,6 @@
 ﻿using Model.Enum;
 
-namespace BusinessLogic.DTO.StorekeeperDTO;
+namespace BusinessLogic.DTO.MachineDTO;
 
 public class ResponseMachineDTO
 {

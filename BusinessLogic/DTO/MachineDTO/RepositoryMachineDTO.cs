@@ -1,6 +1,6 @@
 ﻿using Model.Models.Storekeeper;
 
-namespace BusinessLogic.DTO.StorekeeperDTO;
+namespace BusinessLogic.DTO.MachineDTO;
 
 public class RepositoryMachineDTO
 {

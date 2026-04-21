@@ -8,4 +8,5 @@ public class Production
     public DateTime DateStart { get; set; }
     public DateTime? DateEnd { get; set; }
     public int WorkerId { get; set; }
+    public List<ProductionWorkpiece> Workpieces { get; set; } = [];
 }

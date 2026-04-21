@@ -3,7 +3,7 @@ using API.RequestModels;
 using API.ResponseModels;
 using AutoMapper;
 using BusinessLogic.Contarct;
-using BusinessLogic.DTO.StorekeeperDTO;
+using BusinessLogic.DTO.ProductDTO;
 
 namespace API.AdapterImplementations;
 

@@ -1,4 +1,4 @@
-﻿using BusinessLogic.DTO.StorekeeperDTO;
+﻿using BusinessLogic.DTO.MachineDTO;
 
 namespace Repository.Repositories.Storekeeper;
 

@@ -1,5 +1,5 @@
 ﻿
-using BusinessLogic.DTO.StorekeeperDTO;
+using BusinessLogic.DTO.RequirementDTO;
 
 namespace BusinessLogic.Contarct;
 

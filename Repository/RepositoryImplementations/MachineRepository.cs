@@ -1,5 +1,5 @@
 ﻿using AutoMapper;
-using BusinessLogic.DTO.StorekeeperDTO;
+using BusinessLogic.DTO.MachineDTO;
 using Repository.Domain.Storekeeper;
 using Repository.Repositories.Storekeeper;
 

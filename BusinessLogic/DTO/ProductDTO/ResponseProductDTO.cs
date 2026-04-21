@@ -1,4 +1,6 @@
-﻿namespace BusinessLogic.DTO.StorekeeperDTO;
+﻿using BusinessLogic.DTO.ProductMachineDTO;
+
+namespace BusinessLogic.DTO.ProductDTO;
 
 public class ResponseProductDTO
 {

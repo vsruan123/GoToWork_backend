@@ -1,6 +1,7 @@
-﻿using Model.Models.Storekeeper;
+﻿using BusinessLogic.DTO.ProductMachineDTO;
+using Model.Models.Storekeeper;
 
-namespace BusinessLogic.DTO.StorekeeperDTO;
+namespace BusinessLogic.DTO.ProductDTO;
 
 public class UpdateProductDTO
 {

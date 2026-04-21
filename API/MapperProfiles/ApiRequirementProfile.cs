@@ -1,7 +1,7 @@
 ﻿using API.RequestModels;
 using API.ResponseModels;
 using AutoMapper;
-using BusinessLogic.DTO.StorekeeperDTO;
+using BusinessLogic.DTO.RequirementDTO;
 
 namespace API.MapperProfiles;
 

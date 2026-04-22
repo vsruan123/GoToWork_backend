@@ -42,4 +42,21 @@ public class ReportController(IReportService reportService, ILogger<ReportContro
             return OperationResponse.InternalServerError(ex.Message).GetResponse(Request, Response);
         }
     }
+
+    [HttpPost]
+    public async Task<IActionResult> GetMachineReportReport(List<int> ids)
+    {
+        try
+        {
+            _logger.LogInformation("Call Method GetMachineReportReport");
+            var result = _reportService.CreateMachineReport(ids);
+            return File(result.Content, result.ContentType, result.FileName);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, ex.Message);
+            return OperationResponse.InternalServerError(ex.Message).GetResponse(Request, Response);
+        }
+    }
+    
 }

@@ -13,6 +13,7 @@ using BusinessLogic.RepositoryImplementations.StorekeeperRepo;
 using BusinessLogic.RepositoryImplementations.WorkerRepo;
 using DotNetEnv;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -86,6 +87,20 @@ builder.Services.AddAuthorization(options =>
     });
 });
 
+const string CorsPolicyName = "test";
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(name: CorsPolicyName,
+        policy =>
+        {
+            policy
+            .AllowAnyOrigin()
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+        });
+});
+
 var connectionString = builder.Configuration.GetConnectionString("ManualConnection");
 Console.WriteLine(connectionString);
 
@@ -148,6 +163,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseCors(CorsPolicyName);
 
 app.UseAuthentication();
 app.UseAuthorization();

@@ -1,5 +1,6 @@
 ﻿using BusinessLogic.Repositories.Storekeeper;
 using BusinessLogic.Repositories.Worker;
+using Furniture.Reports.PDF;
 using Microsoft.EntityFrameworkCore;
 using Report.Entity;
 using Report.ReportBuilders;
@@ -37,9 +38,9 @@ public class ReportService(ApplicationDbContext dbcontext) : IReportService
         switch (format)
         {
             case FormatFile.Docx:
-                return BuildDocx($"production-{DateTime.UtcNow}.docx", "Список планов производства по выбранныи изделиям", listReport);
+                return BuildDocx($"production-{DateTime.UtcNow}.docx", "Список планов производства по выбранным изделиям", listReport);
             case FormatFile.Excel:
-                return BuildExcel($"production-{DateTime.UtcNow}.xlsx", "Список планов производства по выбранныи изделиям", listReport);
+                return BuildExcel($"production-{DateTime.UtcNow}.xlsx", "Список планов производства по выбранным изделиям", listReport);
             default:
                 throw new NotImplementedException();
         }
@@ -65,12 +66,39 @@ public class ReportService(ApplicationDbContext dbcontext) : IReportService
         switch (format)
         {
             case FormatFile.Docx:
-                return BuildDocx($"product-{DateTime.UtcNow}.docx", "Список планов производства по выбранныи изделиям", listReport);
+                return BuildDocx($"product-{DateTime.UtcNow}.docx", "Список изделиям по выбранным планам производства", listReport);
             case FormatFile.Excel:
-                return BuildExcel($"product-{DateTime.UtcNow}.xlsx", "Список планов производства по выбранныи изделиям", listReport);
+                return BuildExcel($"product-{DateTime.UtcNow}.xlsx", "Список изделиям по выбранным планов производства", listReport);
             default:
                 throw new NotImplementedException();
         }
+    }
+
+    public ReportResult CreateMachineReport(List<int> MachineIds)
+    {
+        var list = _dbcontext.Machines
+            .Include(x => x.ProductMachines)
+            .ThenInclude(x => x.Product)
+            .ThenInclude(x => x.Requirements)
+            .Where(x => MachineIds.Contains(x.Id));
+
+        var listReport = new ReportEntity();
+        listReport.TableHeaders = ["id", "серийный номер", "название продукта", "код продукта", "требование"];
+        foreach (var m in list)
+        {
+            if (m.ProductMachines.Count != 0)
+                foreach (var p in m.ProductMachines)
+                {
+                    if (p.Product.ProductMachines.Count != 0)
+                        foreach (var r in p.Product.Requirements)
+                            listReport.TableData.Add([m.Id.ToString(), m.SerialNumber, p.Product.Name, p.Product.ProductNumber, r.Title]);
+                    else
+                        listReport.TableData.Add([m.Id.ToString(), m.SerialNumber, p.Product.Name, p.Product.ProductNumber, "нет требований"]);
+                }
+            else
+                listReport.TableData.Add([m.Id.ToString(), m.SerialNumber, "нет продукта", "нет продукта", "нет требований"]);
+        }
+        return BuildPDF($"product-{DateTime.UtcNow}.pdf", "сводная таблица", listReport);
     }
 
     private ReportResult BuildDocx(string filename, string header, List<ReportEntity> tableInfo)
@@ -80,7 +108,7 @@ public class ReportService(ApplicationDbContext dbcontext) : IReportService
         wordBuilder.AddHeader(header);
         foreach (var el in tableInfo)
         {
-            wordBuilder.AddParagraph(el.HeaderBeforeTable).AddTable(el.TableHeaders, el.TableData);
+            wordBuilder/*.AddParagraph(el.HeaderBeforeTable)*/.AddTable(el.TableHeaders, el.TableData);
         }
 
         return new ReportResult
@@ -93,7 +121,6 @@ public class ReportService(ApplicationDbContext dbcontext) : IReportService
 
     private ReportResult BuildExcel(string filename, string header, List<ReportEntity> tableInfo)
     {
-        //WordBuilder wordBuilder = new WordBuilder();
         ExcelBuilder wordBuilder = new ExcelBuilder();
 
         wordBuilder.AddHeader(header,0,3);
@@ -109,6 +136,23 @@ public class ReportService(ApplicationDbContext dbcontext) : IReportService
             Content = wordBuilder.Build(),
             FileName = filename,
             ContentType = "application/xlsx"
+        };
+    }
+
+    private ReportResult BuildPDF(string filename, string header, ReportEntity tableInfo)
+    {
+        PdfBuilder wordBuilder = new PdfBuilder();
+
+        wordBuilder.AddHeader(header);
+        wordBuilder
+            .AddParagraph(tableInfo.HeaderBeforeTable)
+            .AddTable(tableInfo.TableHeaders, tableInfo.TableData);
+
+        return new ReportResult
+        {
+            Content = wordBuilder.Build(),
+            FileName = filename,
+            ContentType = "application/pdf"
         };
     }
 }

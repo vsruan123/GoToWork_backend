@@ -2,7 +2,7 @@
 
 public class ReportEntity
 {
-    public string HeaderBeforeTable { get; set; }
-    public List<string> TableHeaders { get; set; }
-    public List<List<string>> TableData { get; set; }
+    public string HeaderBeforeTable { get; set; } = string.Empty;
+    public List<string> TableHeaders { get; set; } = [];
+    public List<List<string>> TableData { get; set; } = [];
 }

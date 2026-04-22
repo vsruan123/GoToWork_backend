@@ -1,4 +1,5 @@
-﻿using Model.Enum;
+﻿using BusinessLogic.DTO.MachineProductionDTO;
+using Model.Enum;
 using Model.Models.Storekeeper;
 
 namespace BusinessLogic.DTO.MachineDTO;
@@ -11,6 +12,7 @@ public class UpdateMachineDTO
     public string Material { get; set; } = string.Empty;
     public int StorekeeperId { get; set; }
 
+
     public Machine ConvertToMachine()
     {
         return new Machine
@@ -19,7 +21,7 @@ public class UpdateMachineDTO
             SerialNumber = SerialNumber,
             Status = Enum.Parse<MachineStatus>(Status),
             Material = Enum.Parse<MaterialType>(Material),
-            StorekeeperId = StorekeeperId
+            StorekeeperId = StorekeeperId,
         };
     }
 }

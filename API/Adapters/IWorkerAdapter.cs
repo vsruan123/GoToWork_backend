@@ -11,8 +11,6 @@ public interface IWorkerAdapter
 
 	Task<OperationResponse> UpdateWorkerAsync(UpdateWorkerRequest? updateWorkerRequest);
 
-	Task<OperationResponse> LoginWorkerAsync(LoginWorkerRequest? loginWorkerRequest);
-
 	Task<OperationResponse> GetWorkerByIdAsync(int id);
 
 	Task<OperationResponse> DeleteWorkerAsync(int id);

@@ -1,7 +1,8 @@
 ﻿using AutoMapper;
 using BusinessLogic.DTO.ProductDTO;
-using BusinessLogic.Domain.Storekeeper;
 using BusinessLogic.Repositories.Storekeeper;
+using Repository;
+using Repository.Domain.Storekeeper;
 
 namespace BusinessLogic.RepositoryImplementations.StorekeeperRepo;
 

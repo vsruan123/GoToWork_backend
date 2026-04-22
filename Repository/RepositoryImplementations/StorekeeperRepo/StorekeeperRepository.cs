@@ -1,7 +1,8 @@
 ﻿using AutoMapper;
 using BusinessLogic.DTO.StorekeeperDTO;
-using BusinessLogic.Domain.Storekeeper;
 using BusinessLogic.Repositories.Storekeeper;
+using Repository;
+using Repository.Domain.Storekeeper;
 
 namespace BusinessLogic.RepositoryImplementations.StorekeeperRepo;
 
@@ -36,12 +37,6 @@ public class StorekeeperRepository(ApplicationDbContext context, IMapper mapper)
             _dbContext.ChangeTracker.Clear();
             throw;
         }
-    }
-
-    public async Task<bool> LoginAsync(string login, string pass)
-    {
-        throw new NotImplementedException();
-        //доделать
     }
 
     public async Task CreateAsync(RepositoryStorekeeperDTO dto)

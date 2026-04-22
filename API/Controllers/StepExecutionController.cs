@@ -7,7 +7,7 @@ namespace API.Controllers;
 
 [Route("api/[controller]/[action]")]
 [ApiController]
-//[Authorize]
+[Authorize("worker")]
 public class StepExecutionController(IStepExecutionAdapter adapter, ILogger<StepExecutionController> logger) : ControllerBase
 {
 	private readonly IStepExecutionAdapter _adapter = adapter ?? throw new ArgumentNullException(nameof(adapter));

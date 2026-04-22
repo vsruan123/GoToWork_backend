@@ -7,7 +7,7 @@ namespace API.Controllers;
 
 [Route("api/[controller]/[action]")]
 [ApiController]
-//[Authorize]
+[Authorize("storekeeper")]
 public class RequirementController(IRequirementAdapter adapter, ILogger<RequirementController> logger) : ControllerBase
 {
 	private readonly IRequirementAdapter _adapter = adapter ?? throw new ArgumentNullException(nameof(adapter));

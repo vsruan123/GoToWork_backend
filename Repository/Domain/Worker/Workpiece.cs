@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace BusinessLogic.Domain.Worker;
+namespace Repository.Domain.Worker;
 
 public class Workpiece
 {

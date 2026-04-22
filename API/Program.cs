@@ -1,18 +1,24 @@
 using API.AdapterImplementations;
 using API.Adapters;
-using API.MapperProfiles;
+using API.Auth;
+using API.MapperProfiles.StorekeeperProfile;
 using BusinessLogic.Contarct;
 using BusinessLogic.ContractImplementations.StorekeeperLogic;
 using BusinessLogic.ContractImplementations.WorkerLogic;
-using DotNetEnv;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.OpenApi.Models;
-using BusinessLogic;
-using BusinessLogic.MapperProfiles;
+using BusinessLogic.DTO.StorekeeperDTO;
+using BusinessLogic.DTO.WorkerDTO;
 using BusinessLogic.Repositories.Storekeeper;
 using BusinessLogic.Repositories.Worker;
 using BusinessLogic.RepositoryImplementations.StorekeeperRepo;
 using BusinessLogic.RepositoryImplementations.WorkerRepo;
+using DotNetEnv;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
+using Repository;
+using Repository.MapperProfiles.StorekeeperProfile;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -38,6 +44,46 @@ builder.Services.AddAutoMapper(cfg => {
     });
 });
 
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidIssuer = AuthOption.ISSUER,
+            ValidateAudience = true,
+            ValidAudience = AuthOption.AUDIENCE,
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = AuthOption.GetSymmetricSecurityKey(),
+            ValidateLifetime = true,
+        };
+
+        options.Events = new JwtBearerEvents
+        {
+            OnMessageReceived = context =>
+            {
+                var token = context.Request.Cookies["access_token"];
+
+                if (!string.IsNullOrEmpty(token))
+                    context.Token = token;
+                return Task.CompletedTask;
+            }
+        };
+    });
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("storekeeper", policy =>
+    {
+        policy.RequireAuthenticatedUser();
+        policy.RequireRole("storekeeper");
+
+    });
+    options.AddPolicy("worker", policy =>
+    {
+        policy.RequireAuthenticatedUser();
+        policy.RequireRole("worker");
+    });
+});
 
 var connectionString = builder.Configuration.GetConnectionString("ManualConnection");
 Console.WriteLine(connectionString);
@@ -59,6 +105,7 @@ builder.Services.AddTransient<IMachineRepository, MachineRepository>();
 builder.Services.AddTransient<IStorekeeperAdapter, StorekeeperAdapter>();
 builder.Services.AddTransient<IStorekeeperContract, StorekeeperContract>();
 builder.Services.AddTransient<IStorekeeperRepository, StorekeeperRepository>();
+builder.Services.AddTransient<IPasswordHasher<RepositoryStorekeeperDTO>, PasswordHasher<RepositoryStorekeeperDTO>>();
 
 
 
@@ -77,6 +124,7 @@ builder.Services.AddTransient<IStepExecutionRepository, StepExecutionRepository>
 builder.Services.AddTransient<IWorkerAdapter, WorkerAdapter>();
 builder.Services.AddTransient<IWorkerContract, WorkerContract>();
 builder.Services.AddTransient<IWorkerRepository, WorkerRepository>();
+builder.Services.AddTransient<IPasswordHasher<RepositoryWorkerDTO>, PasswordHasher<RepositoryWorkerDTO>>();
 
 
 var app = builder.Build();
@@ -97,6 +145,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

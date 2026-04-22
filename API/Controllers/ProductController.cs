@@ -2,12 +2,13 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using API.Adapters;
 using API.RequestModels;
+using System.Security.Claims;
 
 namespace API.Controllers;
 
 [Route("api/[controller]/[action]")]
 [ApiController]
-//[Authorize]
+[Authorize("storekeeper")]
 public class ProductController(IProductAdapter adapter, ILogger<ProductController> logger) : ControllerBase
 {
 	private readonly IProductAdapter _adapter = adapter ?? throw new ArgumentNullException(nameof(adapter));

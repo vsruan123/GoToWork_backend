@@ -7,7 +7,7 @@ namespace API.Controllers;
 
 [Route("api/[controller]/[action]")]
 [ApiController]
-//[Authorize]
+[Authorize("worker")]
 public class ProductionController(IProductionAdapter adapter, ILogger<ProductionController> logger) : ControllerBase
 {
 	private readonly IProductionAdapter _adapter = adapter ?? throw new ArgumentNullException(nameof(adapter));

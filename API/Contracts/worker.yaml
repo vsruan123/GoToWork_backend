@@ -68,28 +68,6 @@ paths:
         '500':
           description: Internal server error
 
-  /api/worker/login:
-    post:
-      summary: Authenticate worker
-      operationId: LoginWorker
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/LoginWorkerRequest'
-      responses:
-        '200':
-          description: Login successful
-          content:
-            application/json:
-              schema:
-                type: boolean
-        '404':
-          description: Worker not found
-        '500':
-          description: Internal server error
-
   /api/worker/{id}:
     get:
       summary: Get worker by ID
@@ -182,10 +160,13 @@ components:
     CreateWorkerRequest:
       type: object
       required:
+        - fio
         - login
         - email
         - password
       properties:
+        fio:
+          type: string
         login:
           type: string
         email:
@@ -196,34 +177,30 @@ components:
       type: object
       required:
         - id
+        - fio
         - login
         - email
+        - password 
       properties:
         id:
           type: integer
           format: int32
+        fio:
+          type: string
         login:
           type: string
         email:
           type: string
         password:
           type: string
-    LoginWorkerRequest:
-      type: object
-      required:
-      - login
-      - password
-      properties:
-        login:
-            type: string
-        password:
-            type: string
     WorkerResponse:
       type: object
       properties:
         id:
           type: integer
           format: int32
+        fio:
+          type: string
         login:
           type: string
         email:

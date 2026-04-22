@@ -1,15 +1,22 @@
 ﻿using BusinessLogic.Contarct;
+using BusinessLogic.DTO.StorekeeperDTO;
 using BusinessLogic.DTO.WorkerDTO;
+using BusinessLogic.Repositories.Worker;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
 using Model.Validators.Worker;
-using BusinessLogic.Repositories.Worker;
 
 namespace BusinessLogic.ContractImplementations.WorkerLogic;
 
-public class WorkerContract(IWorkerRepository repository, ILogger<WorkerContract> logger) : IWorkerContract
+public class WorkerContract(
+    IWorkerRepository repository,
+    ILogger<WorkerContract> logger,
+    IPasswordHasher<RepositoryWorkerDTO> passwordHasher
+    ) : IWorkerContract
 {
     private readonly IWorkerRepository _repository = repository;
     private readonly ILogger<WorkerContract> _logger = logger;
+    private readonly IPasswordHasher<RepositoryWorkerDTO> _passwordHasher = passwordHasher;
 
 
     public async Task<List<ResponseWorkerDTO>> GetALLAsync(bool isDelete = false)
@@ -49,17 +56,22 @@ public class WorkerContract(IWorkerRepository repository, ILogger<WorkerContract
         if (checkEmail is not null)
             throw new NotImplementedException(); //throw EAE;
 
-        await _repository.CreateAsync(new RepositoryWorkerDTO(validation));
+        var element = new RepositoryWorkerDTO(validation);
+        element.Password = _passwordHasher.HashPassword(element, element.Password);
+
+        await _repository.CreateAsync(element);
     }
 
-    public async Task<bool> LoginAsync(string login, string pass)
+    public async Task<ResponseWorkerDTO> LoginAsync(string login, string pass)
     {
         _logger.LogInformation("Call Method LoginAsync");
         var loginCheck = await _repository.GetAsync(login: login);
         if (loginCheck is null)
             throw new NotImplementedException(); // throw ENF;
-        return await _repository.LoginAsync(login, pass);
-        //throw new NotImplementedException();
+        var result = _passwordHasher.VerifyHashedPassword(loginCheck, loginCheck.Password, pass);
+        if (result == PasswordVerificationResult.Success)
+            return new ResponseWorkerDTO(loginCheck);
+        throw new NotImplementedException(); // throw WP;
     }
 
     public async Task UpdateAsync(UpdateWorkerDTO dto)
@@ -84,9 +96,12 @@ public class WorkerContract(IWorkerRepository repository, ILogger<WorkerContract
 
         var checkEmail = await _repository.GetAsync(email: dto.Email);
         if (checkEmail is not null && checkEmail.Id != dto.Id)
-            throw new NotImplementedException(); //throw EAE; 
+            throw new NotImplementedException(); //throw EAE;
 
-        await _repository.UpdateAsync(new RepositoryWorkerDTO(validation));
+        var element = new RepositoryWorkerDTO(validation);
+        element.Password = _passwordHasher.HashPassword(element, element.Password);
+
+        await _repository.UpdateAsync(element);
     }
 
     public async Task DeleteAsync(int id)

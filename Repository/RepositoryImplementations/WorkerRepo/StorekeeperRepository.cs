@@ -1,7 +1,8 @@
 ﻿using AutoMapper;
 using BusinessLogic.DTO.WorkerDTO;
-using BusinessLogic.Domain.Worker;
 using BusinessLogic.Repositories.Worker;
+using Repository;
+using Repository.Domain.Worker;
 
 namespace BusinessLogic.RepositoryImplementations.WorkerRepo;
 

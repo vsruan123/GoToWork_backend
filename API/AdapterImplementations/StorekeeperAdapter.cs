@@ -24,6 +24,7 @@ public class StorekeeperAdapter(IStorekeeperContract contract, ILogger<Storekeep
         }
         catch (Exception ex)
         {
+            _logger.LogError(ex, ex.Message);
             return OperationResponse.BadRequest(ex.Message);
         }
     }
@@ -38,6 +39,7 @@ public class StorekeeperAdapter(IStorekeeperContract contract, ILogger<Storekeep
         }
         catch (Exception ex)
         {
+            _logger.LogError(ex, ex.Message);
             return OperationResponse.BadRequest(ex.Message);
         }
     }
@@ -52,6 +54,7 @@ public class StorekeeperAdapter(IStorekeeperContract contract, ILogger<Storekeep
         }
         catch (Exception ex)
         {
+            _logger.LogError(ex, ex.Message);
             return OperationResponse.BadRequest(ex.Message);
         }
     }
@@ -66,23 +69,7 @@ public class StorekeeperAdapter(IStorekeeperContract contract, ILogger<Storekeep
         }
         catch (Exception ex)
         {
-            return OperationResponse.BadRequest(ex.Message);
-        }
-    }
-
-    public async Task<OperationResponse> LoginStorekeeperAsync(LoginStorekeeperRequest? loginStorekeeperRequest)
-    {
-        if (loginStorekeeperRequest is null)
-            return OperationResponse.BadRequest("Request cannot be null");
-
-        try
-        {
-            _logger.LogInformation("LoginAsync");
-            var result = await _contract.LoginAsync(loginStorekeeperRequest.Login, loginStorekeeperRequest.Password);
-            return OperationResponse.OK(result);
-        }
-        catch (Exception ex)
-        {
+            _logger.LogError(ex, ex.Message);
             return OperationResponse.BadRequest(ex.Message);
         }
     }
@@ -100,6 +87,7 @@ public class StorekeeperAdapter(IStorekeeperContract contract, ILogger<Storekeep
         }
         catch (Exception ex)
         {
+            _logger.LogError(ex, ex.Message);
             return OperationResponse.BadRequest(ex.Message);
         }
     }
@@ -116,6 +104,7 @@ public class StorekeeperAdapter(IStorekeeperContract contract, ILogger<Storekeep
         }
         catch (Exception ex)
         {
+            _logger.LogError(ex, ex.Message);
             return OperationResponse.BadRequest(ex.Message);
         }
     }
@@ -130,6 +119,7 @@ public class StorekeeperAdapter(IStorekeeperContract contract, ILogger<Storekeep
         }
         catch (Exception ex)
         {
+            _logger.LogError(ex, ex.Message);
             return OperationResponse.BadRequest(ex.Message);
         }
     }

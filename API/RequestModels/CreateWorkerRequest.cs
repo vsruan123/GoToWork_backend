@@ -2,6 +2,8 @@ namespace API.RequestModels;
 
 public class CreateWorkerRequest
 {
+	public string? Fio { get; set; }
+
 	public string? Login { get; set; }
 
 	public string? Email { get; set; }

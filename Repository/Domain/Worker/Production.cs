@@ -1,8 +1,8 @@
-﻿using BusinessLogic.Domain.Storekeeper;
+﻿using Repository.Domain.Storekeeper;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace BusinessLogic.Domain.Worker;
+namespace Repository.Domain.Worker;
 
 public class Production
 {
@@ -12,8 +12,6 @@ public class Production
 
     [Required]
     public string ProductionNumber { get; set; } = string.Empty;
-
-    public TimeSpan PlannedDuration { get; set; }
 
     public DateTime DateStart { get; set; }
 

@@ -7,17 +7,10 @@ public class ProductionValidator : AbstractValidator<Production>
 {
     public ProductionValidator()
     {
-        RuleFor(x => x.Id)
-            .GreaterThan(0);
-
         RuleFor(x => x.ProductionNumber)
             .NotEmpty().WithMessage("Production number is required")
             .MaximumLength(10).WithMessage("Production number must not exceed 10 characters")
             .Matches(@"^[A-Z0-9-]+$").WithMessage("Production number can only contain uppercase letters, numbers and hyphens");
-
-        RuleFor(x => x.PlannedDuration)
-            .NotNull().WithMessage("Planned duration is required")
-            .GreaterThan(TimeSpan.Zero).WithMessage("Planned duration must be greater than zero");
 
         RuleFor(x => x.DateStart)
             .NotEmpty().WithMessage("Start date is required");

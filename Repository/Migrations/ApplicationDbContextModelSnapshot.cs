@@ -4,11 +4,11 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-using BusinessLogic;
+using Repository;
 
 #nullable disable
 
-namespace BusinessLogic.Migrations
+namespace Repository.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
     partial class ApplicationDbContextModelSnapshot : ModelSnapshot
@@ -211,9 +211,6 @@ namespace BusinessLogic.Migrations
                     b.Property<DateTime>("DateStart")
                         .HasColumnType("timestamp without time zone");
 
-                    b.Property<TimeSpan>("PlannedDuration")
-                        .HasColumnType("interval");
-
                     b.Property<string>("ProductionNumber")
                         .IsRequired()
                         .HasColumnType("text");
@@ -285,9 +282,6 @@ namespace BusinessLogic.Migrations
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
-
-                    b.Property<TimeSpan>("PlannedDuraion")
-                        .HasColumnType("interval");
 
                     b.Property<int>("ProductionId")
                         .HasColumnType("integer");

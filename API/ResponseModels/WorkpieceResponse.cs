@@ -9,4 +9,6 @@ public class WorkpieceResponse
 	public string? Description { get; set; }
 
 	public string? Material { get; set; }
+
+	public int WorkerId { get; set; }
 }

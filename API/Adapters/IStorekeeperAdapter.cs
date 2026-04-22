@@ -19,5 +19,4 @@ public interface IStorekeeperAdapter
 
 	Task<OperationResponse> GetStorekeeperByEmailAsync(string email);
 
-	Task<OperationResponse> LoginStorekeeperAsync(LoginStorekeeperRequest? loginStorekeeperRequest);
 }

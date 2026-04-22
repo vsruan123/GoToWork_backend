@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace BusinessLogic.Domain.Storekeeper;
+namespace Repository.Domain.Storekeeper;
 
 public class Storekeeper
 {

@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace BusinessLogic.Domain.Worker;
+namespace Repository.Domain.Worker;
 
 public class StepExecution
 {
@@ -13,8 +13,6 @@ public class StepExecution
     public string Name { get; set; } = string.Empty;
 
     public string Description { get; set; } = string.Empty;
-
-    public TimeSpan PlannedDuraion { get; set; }
 
     public DateTime DateStart { get; set; }
 

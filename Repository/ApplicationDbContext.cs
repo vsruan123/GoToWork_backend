@@ -1,8 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using BusinessLogic.Domain.Storekeeper;
-using BusinessLogic.Domain.Worker;
+using Repository.Domain.Storekeeper;
+using Repository.Domain.Worker;
 
-namespace BusinessLogic;
+
+namespace Repository;
 
 public class ApplicationDbContext : DbContext
 {
@@ -51,8 +52,55 @@ public class ApplicationDbContext : DbContext
             .AutoInclude();
 
         modelBuilder.Entity<Product>()
+            .Navigation(p => p.Storekeeper)
+            .AutoInclude();
+
+        modelBuilder.Entity<Product>()
             .Navigation(p => p.ProductMachines)
             .AutoInclude();
+
+        modelBuilder.Entity<ProductMachine>()
+            .Navigation(p => p.Machine)
+            .AutoInclude();
+
+        modelBuilder.Entity<Machine>()
+            .Navigation(p => p.Storekeeper)
+            .AutoInclude();
+
+        modelBuilder.Entity<Machine>()
+            .Navigation(p => p.MachineProductions)
+            .AutoInclude();
+
+        modelBuilder.Entity<MachineProduction>()
+            .Navigation(p => p.Production)
+            .AutoInclude();
+
+
+
+        modelBuilder.Entity<StepExecution>()
+            .Navigation(p => p.Worker)
+            .AutoInclude();
+
+        modelBuilder.Entity<StepExecution>()
+            .Navigation(p => p.Production)
+            .AutoInclude();
+
+        modelBuilder.Entity<Production>()
+            .Navigation(p => p.Worker)
+            .AutoInclude();
+
+        modelBuilder.Entity<Production>()
+            .Navigation(p => p.ProductionWorkpieces)
+            .AutoInclude();
+
+        modelBuilder.Entity<ProductionWorkpiece>()
+            .Navigation(p => p.Workpiece)
+            .AutoInclude();
+
+        modelBuilder.Entity<Workpiece>()
+            .Navigation(p => p.Worker)
+            .AutoInclude();
+
 
         modelBuilder.Entity<ProductionProduct>()
             .HasKey(pp => new { pp.ProductionId, pp.ProductId });

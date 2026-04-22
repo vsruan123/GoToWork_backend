@@ -144,6 +144,7 @@ components:
       type: object
       required:
         - name
+        - workerId
       properties:
         name:
           type: string
@@ -152,11 +153,15 @@ components:
         material:
           type: string
           enum: [Metal, Plastic, Wood, Composite]
+        workerId:
+          type: integer
+          format: int32
     UpdateWorkpieceRequest:
       type: object
       required:
         - id
         - name
+        - workerId
       properties:
         id:
           type: integer
@@ -168,6 +173,9 @@ components:
         material:
           type: string
           enum: [Metal, Plastic, Wood, Composite]
+        workerId:
+          type: integer
+          format: int32
     WorkpieceResponse:
       type: object
       properties:
@@ -180,3 +188,6 @@ components:
           type: string
         material:
           type: string
+        workerId:
+          type: integer
+          format: int32

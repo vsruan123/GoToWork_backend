@@ -7,7 +7,7 @@ namespace API.Controllers;
 
 [Route("api/[controller]/[action]")]
 [ApiController]
-//[Authorize]
+[Authorize]
 public class StorekeeperController(IStorekeeperAdapter adapter, ILogger<StorekeeperController> logger) : ControllerBase
 {
 	private readonly IStorekeeperAdapter _adapter = adapter ?? throw new ArgumentNullException(nameof(adapter));
@@ -22,6 +22,7 @@ public class StorekeeperController(IStorekeeperAdapter adapter, ILogger<Storekee
 	}
 
 	[HttpPost]
+	[AllowAnonymous]
 	public async Task<IActionResult> CreateStorekeeper(CreateStorekeeperRequest? createStorekeeperRequest)
 	{
 		_logger.LogInformation("Call method CreateStorekeeper. Parameters: {createStorekeeperRequest}", createStorekeeperRequest);
@@ -61,12 +62,5 @@ public class StorekeeperController(IStorekeeperAdapter adapter, ILogger<Storekee
 	{
 		_logger.LogInformation("Call method GetStorekeeperByEmail. Parameters: {email}", email);
 		return (await _adapter.GetStorekeeperByEmailAsync(email)).GetResponse(Request, Response);
-	}
-
-	[HttpPost]
-	public async Task<IActionResult> LoginStorekeeper(LoginStorekeeperRequest? loginStorekeeperRequest)
-	{
-		_logger.LogInformation("Call method LoginStorekeeper. Parameters: {loginStorekeeperRequest}", loginStorekeeperRequest);
-		return (await _adapter.LoginStorekeeperAsync(loginStorekeeperRequest)).GetResponse(Request, Response);
 	}
 }

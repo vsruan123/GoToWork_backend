@@ -7,7 +7,7 @@ namespace API.Controllers;
 
 [Route("api/[controller]/[action]")]
 [ApiController]
-//[Authorize]
+[Authorize]
 public class WorkerController(IWorkerAdapter adapter, ILogger<WorkerController> logger) : ControllerBase
 {
 	private readonly IWorkerAdapter _adapter = adapter ?? throw new ArgumentNullException(nameof(adapter));
@@ -22,7 +22,8 @@ public class WorkerController(IWorkerAdapter adapter, ILogger<WorkerController> 
 	}
 
 	[HttpPost]
-	public async Task<IActionResult> CreateWorker(CreateWorkerRequest? createWorkerRequest)
+    [AllowAnonymous]
+    public async Task<IActionResult> CreateWorker(CreateWorkerRequest? createWorkerRequest)
 	{
 		_logger.LogInformation("Call method CreateWorker. Parameters: {createWorkerRequest}", createWorkerRequest);
 		return (await _adapter.CreateWorkerAsync(createWorkerRequest)).GetResponse(Request, Response);
@@ -33,13 +34,6 @@ public class WorkerController(IWorkerAdapter adapter, ILogger<WorkerController> 
 	{
 		_logger.LogInformation("Call method UpdateWorker. Parameters: {updateWorkerRequest}", updateWorkerRequest);
 		return (await _adapter.UpdateWorkerAsync(updateWorkerRequest)).GetResponse(Request, Response);
-	}
-
-	[HttpPost]
-	public async Task<IActionResult> LoginWorker(LoginWorkerRequest? loginWorkerRequest)
-	{
-		_logger.LogInformation("Call method LoginWorker. Parameters: {loginWorkerRequest}", loginWorkerRequest);
-		return (await _adapter.LoginWorkerAsync(loginWorkerRequest)).GetResponse(Request, Response);
 	}
 
 	[HttpGet("{id}")]

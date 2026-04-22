@@ -3,13 +3,19 @@ using BusinessLogic.DTO.StorekeeperDTO;
 using Microsoft.Extensions.Logging;
 using Model.Validators.Storekeeper;
 using BusinessLogic.Repositories.Storekeeper;
+using Microsoft.AspNetCore.Identity;
 
 namespace BusinessLogic.ContractImplementations.StorekeeperLogic;
 
-public class StorekeeperContract(IStorekeeperRepository repository, ILogger<StorekeeperContract> logger) : IStorekeeperContract
+public class StorekeeperContract(
+    IStorekeeperRepository repository,
+    ILogger<StorekeeperContract> logger,
+    IPasswordHasher<RepositoryStorekeeperDTO> passwordHasher
+    ) : IStorekeeperContract
 {
     private readonly IStorekeeperRepository _repository = repository;
     private readonly ILogger<StorekeeperContract> _logger = logger;
+    private readonly IPasswordHasher<RepositoryStorekeeperDTO> _passwordHasher = passwordHasher;
 
     public async Task<List<ResponseStorekeeperDTO>> GetALLAsync(bool isDelete = false)
     {
@@ -48,17 +54,22 @@ public class StorekeeperContract(IStorekeeperRepository repository, ILogger<Stor
         if (checkEmail is not null)
             throw new NotImplementedException(); //throw EAE;
 
-        await _repository.CreateAsync(new RepositoryStorekeeperDTO(validation));
+        var element = new RepositoryStorekeeperDTO(validation);
+        element.Password = _passwordHasher.HashPassword(element, element.Password);
+
+        await _repository.CreateAsync(element);
     }
 
-    public async Task<bool> LoginAsync(string login, string pass)
+    public async Task<ResponseStorekeeperDTO> LoginAsync(string login, string pass)
     {
         _logger.LogInformation("Call Method LoginAsync");
         var loginCheck = await _repository.GetAsync(login: login);
         if (loginCheck is null)
             throw new NotImplementedException(); // throw ENF;
-        return await _repository.LoginAsync(login, pass);
-        //throw new NotImplementedException();
+        var result = _passwordHasher.VerifyHashedPassword(loginCheck, loginCheck.Password, pass);
+        if (result == PasswordVerificationResult.Success)
+            return new ResponseStorekeeperDTO(loginCheck);
+        throw new NotImplementedException(); // throw WP;
     }
 
     public async Task UpdateAsync(UpdateStorekeeperDTO dto)
@@ -83,9 +94,12 @@ public class StorekeeperContract(IStorekeeperRepository repository, ILogger<Stor
 
         var checkEmail = await _repository.GetAsync(email: dto.Email);
         if (checkEmail is not null && checkEmail.Id != dto.Id)
-            throw new NotImplementedException(); //throw EAE; 
+            throw new NotImplementedException(); //throw EAE;
 
-        await _repository.UpdateAsync(new RepositoryStorekeeperDTO(validation));
+        var element = new RepositoryStorekeeperDTO(validation);
+        element.Password = _passwordHasher.HashPassword(element, element.Password);
+
+        await _repository.UpdateAsync(element);
     }
 
     public async Task DeleteAsync(int id)

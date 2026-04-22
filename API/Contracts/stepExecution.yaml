@@ -138,16 +138,21 @@ components:
       type: object
       required:
         - name
+        - workerId
       properties:
         name:
           type: string
         description:
           type: string
+        workerId:
+          type: integer
+          format: int32
     UpdateStepExecutionRequest:
       type: object
       required:
         - id
         - name
+        - workerId
       properties:
         id:
           type: integer
@@ -156,6 +161,9 @@ components:
           type: string
         description:
           type: string
+        workerId:
+          type: integer
+          format: int32
     StepExecutionResponse:
       type: object
       properties:
@@ -166,3 +174,6 @@ components:
           type: string
         description:
           type: string
+        workerId:
+          type: integer
+          format: int32

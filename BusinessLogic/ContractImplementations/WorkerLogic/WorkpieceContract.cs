@@ -1,12 +1,9 @@
 ﻿using BusinessLogic.Contarct;
 using BusinessLogic.ContractImplementations.StorekeeperLogic;
-using BusinessLogic.DTO.MachineDTO;
-using BusinessLogic.DTO.WorkerDTO;
 using BusinessLogic.DTO.WorkpieceDTO;
 using Microsoft.Extensions.Logging;
 using Model.Enum;
 using Model.Validators.Worker;
-using BusinessLogic.Repositories.Storekeeper;
 using BusinessLogic.Repositories.Worker;
 
 namespace BusinessLogic.ContractImplementations.WorkerLogic;

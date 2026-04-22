@@ -1,4 +1,5 @@
-﻿using BusinessLogic.DTO.ProductionWorkpieceDTO;
+﻿using BusinessLogic.DTO.ProductionProductDTO;
+using BusinessLogic.DTO.ProductionWorkpieceDTO;
 using Model.Enum;
 using Model.Models.Worker;
 
@@ -8,11 +9,11 @@ public class RepositoryProductionDTO
 {
     public int Id { get; set; }
     public string ProductionNumber { get; set; } = string.Empty;
-    public TimeSpan PlannedDuration { get; set; }
     public DateTime DateStart { get; set; }
     public DateTime? DateEnd { get; set; }
     public int WorkerId { get; set; }
     public List<RepositoryProductionWorkpieceDTO> Workpieces { get; set; } = [];
+    public List<RepositoryProductionProductDTO> Products { get; set; } = [];
 
     public RepositoryProductionDTO() {
     
@@ -22,11 +23,9 @@ public class RepositoryProductionDTO
     {
         Id = production.Id;
         ProductionNumber = production.ProductionNumber;
-        PlannedDuration = production.PlannedDuration;
         DateStart = production.DateStart;
         DateEnd = production.DateEnd;
         WorkerId = production.WorkerId;
         Workpieces = [.. production.Workpieces.Select(x => new RepositoryProductionWorkpieceDTO(x))];
-
     }
 }

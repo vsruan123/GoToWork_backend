@@ -7,16 +7,8 @@ public class StepExecutionValidator : AbstractValidator<StepExecution>
 {
     public StepExecutionValidator()
     {
-        RuleFor(x => x.Id)
-            .GreaterThan(0);
-
         RuleFor(x => x.Name)
             .NotEmpty().WithMessage("Name is required");
-
-
-        RuleFor(x => x.PlannedDuraion)
-            .NotNull().WithMessage("Planned duration is required")
-            .GreaterThan(TimeSpan.Zero).WithMessage("Planned duration must be greater than zero");
 
         RuleFor(x => x.DateStart)
             .NotEmpty().WithMessage("Start date is required");

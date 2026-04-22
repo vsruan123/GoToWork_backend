@@ -163,16 +163,21 @@ components:
       type: object
       required:
         - productionNumber
+        - workerId
       properties:
         productionNumber:
           type: string
         description:
           type: string
+        workerId:
+          type: integer
+          format: int32
     UpdateProductionRequest:
       type: object
       required:
         - id
         - productionNumber
+        - workerId
       properties:
         id:
           type: integer
@@ -181,6 +186,9 @@ components:
           type: string
         description:
           type: string
+        workerId:
+          type: integer
+          format: int32
     ProductionResponse:
       type: object
       properties:
@@ -191,3 +199,6 @@ components:
           type: string
         description:
           type: string
+        workerId:
+          type: integer
+          format: int32

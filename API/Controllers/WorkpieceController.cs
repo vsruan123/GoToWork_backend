@@ -7,7 +7,7 @@ namespace API.Controllers;
 
 [Route("api/[controller]/[action]")]
 [ApiController]
-//[Authorize]
+[Authorize("worker")]
 public class WorkpieceController(IWorkpieceAdapter adapter, ILogger<WorkpieceController> logger) : ControllerBase
 {
 	private readonly IWorkpieceAdapter _adapter = adapter ?? throw new ArgumentNullException(nameof(adapter));

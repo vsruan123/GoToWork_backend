@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.EntityFrameworkCore;
+using Repository;
 
 namespace BusinessLogic.RepositoryImplementations;
 

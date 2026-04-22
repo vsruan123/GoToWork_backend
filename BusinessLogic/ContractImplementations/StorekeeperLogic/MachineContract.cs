@@ -4,16 +4,13 @@ using Microsoft.Extensions.Logging;
 using Model.Enum;
 using Model.Validators.Storekeeper;
 using BusinessLogic.Repositories.Storekeeper;
-using BusinessLogic.DTO.MachineProductionDTO;
 using BusinessLogic.Exceprions;
-using BusinessLogic.DTO.ProductionDTO;
 
 namespace BusinessLogic.ContractImplementations.StorekeeperLogic;
 
 public class MachineContract(IMachineRepository repository, IProductionContract productionContract, ILogger<MachineContract> logger) : IMachineContract
 {
     private readonly IMachineRepository _repository = repository;
-    private readonly IProductionContract _productionContract = productionContract;
     private readonly ILogger<MachineContract> _logger = logger;
 
     public async Task<List<ResponseMachineDTO>> GetALLAsync(int? storekeeperId = null, string? status = null, string? typeMaterial = null)
@@ -34,24 +31,6 @@ public class MachineContract(IMachineRepository repository, IProductionContract 
             return new ResponseMachineDTO(el);
         }
         throw new NoNessesaryParameterException();
-    }
-
-    public async Task LinkToProduction(int machineId, int productionId)
-    {
-        _logger.LogInformation("Call Method LinkToProductions");
-        var checkMachine = await _repository.GetAsync(machineId);
-        if (checkMachine is null)
-            throw new ElementNotFoundException<RepositoryMachineDTO>();
-        var checkProduction = await _productionContract.GetAsync(productionId);
-        if (checkProduction is null)
-            throw new ElementNotFoundException<RepositoryProductionDTO>();
-
-        checkMachine.Productions.Add(new RepositoryMachineProductionDTO() {
-            MachineId = machineId,
-            ProductionId = productionId,
-        });
-
-        await _repository.UpdateAsync(checkMachine);
     }
 
     public async Task CreateAsync(CreateMachineDTO dto)

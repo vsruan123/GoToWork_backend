@@ -17,5 +17,4 @@ public interface IMachineAdapter
 
 	Task<OperationResponse> GetMachineBySerialNumberAsync(string serialNumber);
 
-	Task<OperationResponse> LinkMachineToProductionAsync(int machineId, int productionId);
 }

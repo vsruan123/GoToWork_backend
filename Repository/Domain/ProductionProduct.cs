@@ -1,7 +1,8 @@
 ﻿using Repository.Domain.Storekeeper;
+using Repository.Domain.Worker;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Repository.Domain.Worker;
+namespace Repository.Domain;
 
 public class ProductionProduct
 {

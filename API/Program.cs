@@ -17,6 +17,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using Report.ReportService;
 using Repository;
 using Repository.MapperProfiles.StorekeeperProfile;
 using Serilog;
@@ -125,6 +126,9 @@ builder.Services.AddTransient<IWorkerAdapter, WorkerAdapter>();
 builder.Services.AddTransient<IWorkerContract, WorkerContract>();
 builder.Services.AddTransient<IWorkerRepository, WorkerRepository>();
 builder.Services.AddTransient<IPasswordHasher<RepositoryWorkerDTO>, PasswordHasher<RepositoryWorkerDTO>>();
+
+builder.Services.AddTransient<IReportService, ReportService>();
+
 
 
 var app = builder.Build();

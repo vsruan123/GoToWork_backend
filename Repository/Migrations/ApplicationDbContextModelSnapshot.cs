@@ -22,6 +22,21 @@ namespace Repository.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Repository.Domain.ProductionProduct", b =>
+                {
+                    b.Property<int>("ProductionId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("ProductionId", "ProductId");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("ProductionProducts");
+                });
+
             modelBuilder.Entity("Repository.Domain.Storekeeper.Machine", b =>
                 {
                     b.Property<int>("Id")
@@ -51,21 +66,6 @@ namespace Repository.Migrations
                     b.HasIndex("StorekeeperId");
 
                     b.ToTable("Machines");
-                });
-
-            modelBuilder.Entity("Repository.Domain.Storekeeper.MachineProduction", b =>
-                {
-                    b.Property<int>("MachineId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("ProductionId")
-                        .HasColumnType("integer");
-
-                    b.HasKey("MachineId", "ProductionId");
-
-                    b.HasIndex("ProductionId");
-
-                    b.ToTable("MachineProductions");
                 });
 
             modelBuilder.Entity("Repository.Domain.Storekeeper.Product", b =>
@@ -228,21 +228,6 @@ namespace Repository.Migrations
                     b.ToTable("Productions");
                 });
 
-            modelBuilder.Entity("Repository.Domain.Worker.ProductionProduct", b =>
-                {
-                    b.Property<int>("ProductionId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("ProductId")
-                        .HasColumnType("integer");
-
-                    b.HasKey("ProductionId", "ProductId");
-
-                    b.HasIndex("ProductId");
-
-                    b.ToTable("ProductionProducts");
-                });
-
             modelBuilder.Entity("Repository.Domain.Worker.ProductionWorkpiece", b =>
                 {
                     b.Property<int>("ProductionId")
@@ -367,6 +352,25 @@ namespace Repository.Migrations
                     b.ToTable("Workpieces");
                 });
 
+            modelBuilder.Entity("Repository.Domain.ProductionProduct", b =>
+                {
+                    b.HasOne("Repository.Domain.Storekeeper.Product", "Product")
+                        .WithMany("ProductionProducts")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Repository.Domain.Worker.Production", "Production")
+                        .WithMany("ProductionProducts")
+                        .HasForeignKey("ProductionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+
+                    b.Navigation("Production");
+                });
+
             modelBuilder.Entity("Repository.Domain.Storekeeper.Machine", b =>
                 {
                     b.HasOne("Repository.Domain.Storekeeper.Storekeeper", "Storekeeper")
@@ -376,25 +380,6 @@ namespace Repository.Migrations
                         .IsRequired();
 
                     b.Navigation("Storekeeper");
-                });
-
-            modelBuilder.Entity("Repository.Domain.Storekeeper.MachineProduction", b =>
-                {
-                    b.HasOne("Repository.Domain.Storekeeper.Machine", "Machine")
-                        .WithMany("MachineProductions")
-                        .HasForeignKey("MachineId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Repository.Domain.Worker.Production", "Production")
-                        .WithMany("MachineProductions")
-                        .HasForeignKey("ProductionId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Machine");
-
-                    b.Navigation("Production");
                 });
 
             modelBuilder.Entity("Repository.Domain.Storekeeper.Product", b =>
@@ -457,25 +442,6 @@ namespace Repository.Migrations
                     b.Navigation("Worker");
                 });
 
-            modelBuilder.Entity("Repository.Domain.Worker.ProductionProduct", b =>
-                {
-                    b.HasOne("Repository.Domain.Storekeeper.Product", "Product")
-                        .WithMany("ProductionProducts")
-                        .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Repository.Domain.Worker.Production", "Production")
-                        .WithMany("ProductionProducts")
-                        .HasForeignKey("ProductionId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Product");
-
-                    b.Navigation("Production");
-                });
-
             modelBuilder.Entity("Repository.Domain.Worker.ProductionWorkpiece", b =>
                 {
                     b.HasOne("Repository.Domain.Worker.Production", "Production")
@@ -527,8 +493,6 @@ namespace Repository.Migrations
 
             modelBuilder.Entity("Repository.Domain.Storekeeper.Machine", b =>
                 {
-                    b.Navigation("MachineProductions");
-
                     b.Navigation("ProductMachines");
                 });
 
@@ -552,8 +516,6 @@ namespace Repository.Migrations
 
             modelBuilder.Entity("Repository.Domain.Worker.Production", b =>
                 {
-                    b.Navigation("MachineProductions");
-
                     b.Navigation("ProductionProducts");
 
                     b.Navigation("ProductionWorkpieces");

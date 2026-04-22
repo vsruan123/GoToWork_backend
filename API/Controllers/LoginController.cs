@@ -2,8 +2,6 @@
 using API.RequestModels;
 using API.ResponseModels;
 using BusinessLogic.Contarct;
-using BusinessLogic.DTO.StorekeeperDTO;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers;
@@ -62,18 +60,18 @@ public class AuthController(IWorkerContract worker, IStorekeeperContract storeke
         }
     }
 
-    [Route("/login/[action]")]
+    [Route("/[action]")]
     [HttpPost]
-    public async Task Logout()
+    public async Task<IActionResult> Logout()
     {
         try
         {
             Response.Cookies.Delete("access_token");
-            Response.StatusCode = 200;
+            return OperationResponse.NoContent().GetResponse(Request, Response);
         }
         catch (Exception ex)
         {
-            Response.StatusCode = 500;
+            return OperationResponse.InternalServerError().GetResponse(Request, Response);
         }
     }
 }

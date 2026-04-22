@@ -1,7 +1,8 @@
 ﻿using AutoMapper;
 using Microsoft.EntityFrameworkCore;
+using Repository;
 
-namespace Repository.RepositoryImplementations;
+namespace BusinessLogic.RepositoryImplementations;
 
 public class BaseRepository<T>(ApplicationDbContext dbContext, IMapper mapper)
     where T : class

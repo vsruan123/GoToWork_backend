@@ -1,6 +1,6 @@
 ﻿using Model.Models.Storekeeper;
 
-namespace BusinessLogic.DTO.StorekeeperDTO;
+namespace BusinessLogic.DTO.RequirementDTO;
 
 public class RepositoryRequirementDTO
 {

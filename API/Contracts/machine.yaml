@@ -16,6 +16,7 @@ paths:
             type: integer
             format: int32
           required: false
+          example: 1
           description: Filter machines by storekeeper ID
         - name: status
           in: query
@@ -249,4 +250,4 @@ components:
         storekeeperId:
           type: integer
           format: int32
-          example: 1
+          example: 2

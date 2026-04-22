@@ -155,33 +155,13 @@ paths:
           description: Storekeeper not found
         '500':
           description: Internal server error
-  /api/storekeepers/login:
-    post:
-      summary: Authenticate storekeeper
-      operationId: LoginStorekeeper
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/LoginStorekeeperRequest'
-      responses:
-        '200':
-          description: Authentication result
-          content:
-            application/json:
-              schema:
-                type: boolean
-        '404':
-          description: Storekeeper not found
-        '500':
-          description: Internal server error
 components:
   schemas:
     CreateStorekeeperRequest:
       type: object
       required:
         - login
+        - fio
         - email
         - password
       properties:
@@ -203,6 +183,7 @@ components:
       type: object
       required:
         - id
+        - fio
         - login
         - email
         - password
@@ -222,18 +203,6 @@ components:
           format: email
           minLength: 1
           maxLength: 200
-        password:
-          type: string
-          minLength: 1
-    LoginStorekeeperRequest:
-      type: object
-      required:
-        - login
-        - password
-      properties:
-        login:
-          type: string
-          minLength: 1
         password:
           type: string
           minLength: 1

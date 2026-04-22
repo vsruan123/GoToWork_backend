@@ -1,6 +1,6 @@
-﻿using BusinessLogic.DTO.StorekeeperDTO;
+﻿using BusinessLogic.DTO.MachineDTO;
 
-namespace Repository.Repositories.Storekeeper;
+namespace BusinessLogic.Repositories.Storekeeper;
 
 public interface IMachineRepository
 {

@@ -7,9 +7,6 @@ public class WorkpieceValidator : AbstractValidator<Workpiece>
 {
     public WorkpieceValidator()
     {
-        RuleFor(x => x.Id)
-            .GreaterThan(0);
-
         RuleFor(x => x.Name)
             .NotEmpty().WithMessage("Name is required");
 

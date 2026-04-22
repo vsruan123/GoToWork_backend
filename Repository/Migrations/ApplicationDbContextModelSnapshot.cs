@@ -211,9 +211,6 @@ namespace Repository.Migrations
                     b.Property<DateTime>("DateStart")
                         .HasColumnType("timestamp without time zone");
 
-                    b.Property<TimeSpan>("PlannedDuration")
-                        .HasColumnType("interval");
-
                     b.Property<string>("ProductionNumber")
                         .IsRequired()
                         .HasColumnType("text");
@@ -285,9 +282,6 @@ namespace Repository.Migrations
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
-
-                    b.Property<TimeSpan>("PlannedDuraion")
-                        .HasColumnType("interval");
 
                     b.Property<int>("ProductionId")
                         .HasColumnType("integer");

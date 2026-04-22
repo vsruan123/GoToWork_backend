@@ -20,8 +20,5 @@ public class MachineValidator : AbstractValidator<Machine>
 
         RuleFor(x => x.StorekeeperId)
             .GreaterThan(0).WithMessage("Storekeeper ID must be greater than 0");
-
-        RuleFor(x => x.Productions)
-            .Must(x => x.All(y => new MachineProductionValidator().Validate(y).IsValid)).WithMessage("MachineProduction is not valid");
     }
 }

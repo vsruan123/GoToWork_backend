@@ -1,0 +1,193 @@
+﻿openapi: 3.0.0
+info:
+  title: Workpiece
+  description: API for managing workpieces (raw materials) in storekeeper system
+  version: 1.0.0
+
+paths:
+  /api/workpieces:
+    get:
+      summary: Get all workpieces with optional filters
+      operationId: GetWorkpieces
+      parameters:
+        - name: workerId
+          in: query
+          schema:
+            type: integer
+            format: int32
+          required: false
+        - name: material
+          in: query
+          schema:
+            type: string
+            enum: [Metal, Plastic, Wood, Composite]
+          required: false
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/WorkpieceResponse'
+        '500':
+          description: Internal server error
+
+  /api/workpiece:
+    post:
+      summary: Create new workpiece
+      operationId: CreateWorkpiece
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateWorkpieceRequest'
+      responses:
+        '200':
+          description: Created successfully
+        '400':
+          description: Validation error
+        '409':
+          description: Name already exists
+        '500':
+          description: Internal server error
+
+    put:
+      summary: Update workpiece
+      operationId: UpdateWorkpiece
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateWorkpieceRequest'
+      responses:
+        '200':
+          description: Updated successfully
+        '400':
+          description: Validation error
+        '404':
+          description: Workpiece not found
+        '409':
+          description: Name already exists
+        '500':
+          description: Internal server error
+
+  /api/workpiece/{id}:
+    get:
+      summary: Get workpiece by ID
+      operationId: GetWorkpieceById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int32
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkpieceResponse'
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+
+    delete:
+      summary: Delete workpiece
+      operationId: DeleteWorkpiece
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int32
+      responses:
+        '200':
+          description: Deleted successfully
+        '404':
+          description: Workpiece not found
+        '500':
+          description: Internal server error
+
+  /api/workpiece/by-name/{name}:
+    get:
+      summary: Get workpiece by name
+      operationId: GetWorkpieceByName
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkpieceResponse'
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+
+components:
+  schemas:
+    CreateWorkpieceRequest:
+      type: object
+      required:
+        - name
+        - workerId
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        material:
+          type: string
+          enum: [Metal, Plastic, Wood, Composite]
+        workerId:
+          type: integer
+          format: int32
+    UpdateWorkpieceRequest:
+      type: object
+      required:
+        - id
+        - name
+        - workerId
+      properties:
+        id:
+          type: integer
+          format: int32
+        name:
+          type: string
+        description:
+          type: string
+        material:
+          type: string
+          enum: [Metal, Plastic, Wood, Composite]
+        workerId:
+          type: integer
+          format: int32
+    WorkpieceResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        name:
+          type: string
+        description:
+          type: string
+        material:
+          type: string
+        workerId:
+          type: integer
+          format: int32

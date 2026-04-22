@@ -1,14 +1,12 @@
-﻿using BusinessLogic.DTO.StorekeeperDTO;
-using Model.Enum;
-using Model.Models.Storekeeper;
-using Model.Models.Worker;
+﻿using BusinessLogic.DTO.MachineDTO;
 
-namespace BusinessLogic.DTO.StorekeeperDTO;
+namespace BusinessLogic.DTO.ProductMachineDTO;
 
 public class ResponseProductMachineDTO
 {
     public int ProductId { get; set; }
     public int MachineId { get; set; }
+    public ResponseMachineDTO Machine { get; set; }
     //public RepositoryProductDTO Product { get; set; }
     //public RepositoryMachineDTO Machine { get; set; }
 
@@ -16,6 +14,7 @@ public class ResponseProductMachineDTO
     {
         ProductId = productMachine.ProductId;
         MachineId = productMachine.MachineId;
+        Machine = new ResponseMachineDTO(productMachine.Machine);
     }
 
 }

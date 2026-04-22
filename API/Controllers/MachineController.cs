@@ -7,7 +7,7 @@ namespace API.Controllers;
 
 [Route("api/[controller]/[action]")]
 [ApiController]
-//[Authorize]
+[Authorize("storekeeper")]
 public class MachineController(IMachineAdapter adapter, ILogger<MachineController> logger) : ControllerBase
 {
 	private readonly IMachineAdapter _adapter = adapter ?? throw new ArgumentNullException(nameof(adapter));

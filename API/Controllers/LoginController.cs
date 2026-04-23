@@ -101,14 +101,14 @@ public class AuthController(IWorkerContract worker, IStorekeeperContract storeke
     }
 
     [Route("checkAuth")]
-    [HttpPost]
+    [HttpGet]
     [Authorize]
     public async Task<IActionResult> CheckAuth()
     {
         try
         {
             string tokenString = string.Empty;
-            if (Request.Cookies.TryGetValue("access_token", out tokenString) && User is not null)
+            if (Request.Cookies.TryGetValue("access_token", out tokenString))
             {
                 var response = new LoginResponse
                 {

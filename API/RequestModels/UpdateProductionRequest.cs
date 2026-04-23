@@ -6,8 +6,6 @@ public class UpdateProductionRequest
 
 	public string? ProductionNumber { get; set; }
 
-	public string? Description { get; set; }
-
 	public int WorkerId { get; set; }
 
     public DateTime DateStart { get; set; }

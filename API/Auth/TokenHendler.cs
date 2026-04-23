@@ -35,7 +35,7 @@ public static class TokenHendler
         {
             HttpOnly = true,
             Secure = true,
-            SameSite = SameSiteMode.Strict,
+            SameSite = SameSiteMode.None,
             Expires = DateTime.UtcNow.AddHours(1)
         };
         response.Cookies.Append("access_token", token, cookieOptions);

@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Report.Entity;
 using Report.ReportBuilders;
 using Repository;
+using static System.Runtime.InteropServices.Marshalling.IIUnknownCacheStrategy;
 
 namespace Report.ReportService;
 
@@ -111,23 +112,23 @@ public class ReportService(ApplicationDbContext dbcontext) : IReportService
                 .ThenInclude(x => x.Product)
             .Where(x => productionIds.Contains(x.Id));
 
+
         var listReport = new ReportEntity();
-        listReport.TableHeaders = ["id", "серийный номер", "название продукта", "код продукта", "требование"];
-        //foreach (var m in list)
+        //listReport.TableHeaders = ["id", "серийный номер", "название продукта", "код продукта", "требование"];
+
+        //PdfBuilder pdfBuilder = new PdfBuilder();
+
+        //pdfBuilder.AddHeader("Производства");
+        //pdfBuilder.AddParagraph()
+        //    .AddTable(tableInfo.TableHeaders, tableInfo.TableData);
+
+        //return new ReportResult
         //{
-        //    if (m.ProductMachines.Count != 0)
-        //        foreach (var p in m.ProductMachines)
-        //        {
-        //            if (p.Product.ProductMachines.Count != 0)
-        //                foreach (var r in p.Product.Requirements)
-        //                    listReport.TableData.Add([m.Id.ToString(), m.SerialNumber, p.Product.Name, p.Product.ProductNumber, r.Title]);
-        //            else
-        //                listReport.TableData.Add([m.Id.ToString(), m.SerialNumber, p.Product.Name, p.Product.ProductNumber, "нет требований"]);
-        //        }
-        //    else
-        //        listReport.TableData.Add([m.Id.ToString(), m.SerialNumber, "нет продукта", "нет продукта", "нет требований"]);
-        //}
-        return BuildPDF($"product-{DateTime.UtcNow}.pdf", "сводная таблица", listReport);
+        //    Content = pdfBuilder.Build(),
+        //    FileName = $"production-{DateTime.UtcNow}.pdf",
+        //    ContentType = "application/pdf"
+        //};
+        return BuildPDF($"machine-{DateTime.UtcNow}.pdf", "сводная таблица", listReport);
     }
 
     private ReportResult BuildDocx(string filename, string header, List<ReportEntity> tableInfo)

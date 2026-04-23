@@ -66,8 +66,8 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         {
             OnMessageReceived = context =>
             {
-                var token = context.Request.Cookies["access_token"];
-
+                string token = string.Empty;
+                context.Request.Cookies.TryGetValue("access_token", out token);
                 if (!string.IsNullOrEmpty(token))
                     context.Token = token;
                 return Task.CompletedTask;
@@ -98,9 +98,10 @@ builder.Services.AddCors(options =>
         policy =>
         {
             policy
-            .AllowAnyOrigin()
+            .WithOrigins("http://localhost:5173")
             .AllowAnyHeader()
-            .AllowAnyMethod();
+            .AllowAnyMethod()
+            .AllowCredentials();
         });
 });
 

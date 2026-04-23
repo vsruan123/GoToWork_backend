@@ -1,4 +1,5 @@
-﻿using BusinessLogic.DTO.ProductMachineDTO;
+﻿using BusinessLogic.DTO.ProductionProductDTO;
+using BusinessLogic.DTO.ProductMachineDTO;
 using Model.Models.Storekeeper;
 
 namespace BusinessLogic.DTO.ProductDTO;
@@ -12,6 +13,7 @@ public class RepositoryProductDTO
     public int StorekeeperId { get; set; }
     public string StorekeeperName { get; set; } = string.Empty;
     public List<RepositoryProductMachineDTO> Machines { get; set; } = [];
+    public List<RepositoryProductionProductDTO> Productions { get; set; } = [];
 
     public RepositoryProductDTO() { }
 

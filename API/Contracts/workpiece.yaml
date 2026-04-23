@@ -148,8 +148,6 @@ components:
       properties:
         name:
           type: string
-        description:
-          type: string
         material:
           type: string
           enum: [Metal, Plastic, Wood, Composite]
@@ -168,8 +166,6 @@ components:
           format: int32
         name:
           type: string
-        description:
-          type: string
         material:
           type: string
           enum: [Metal, Plastic, Wood, Composite]
@@ -183,8 +179,6 @@ components:
           type: integer
           format: int32
         name:
-          type: string
-        description:
           type: string
         material:
           type: string

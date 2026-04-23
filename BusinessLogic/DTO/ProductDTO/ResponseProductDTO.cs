@@ -1,4 +1,5 @@
-﻿using BusinessLogic.DTO.ProductMachineDTO;
+﻿using BusinessLogic.DTO.ProductionProductDTO;
+using BusinessLogic.DTO.ProductMachineDTO;
 
 namespace BusinessLogic.DTO.ProductDTO;
 
@@ -10,6 +11,8 @@ public class ResponseProductDTO
     public string Description { get; set; } = string.Empty;
     public int StorekeeperId { get; set; }
     public List<ResponseProductMachineDTO> Machines { get; set; } = [];
+    public List<ResponseProductionProductDTO> Productions { get; set; } = [];
+
 
     public ResponseProductDTO(RepositoryProductDTO product)
     {
@@ -19,6 +22,6 @@ public class ResponseProductDTO
         Description = product.Description;
         StorekeeperId = product.StorekeeperId;
         Machines = [.. product.Machines.Select(x => new ResponseProductMachineDTO(x))];
-
+        Productions = [.. product.Productions.Select(x => new ResponseProductionProductDTO(x))];
     }
 }

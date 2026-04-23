@@ -1,4 +1,5 @@
 ﻿using BusinessLogic.DTO.ProductDTO;
+using BusinessLogic.DTO.ProductionDTO;
 using Model.Enum;
 using Model.Models;
 using Model.Models.Storekeeper;
@@ -10,8 +11,7 @@ public class RepositoryProductionProductDTO
     public int ProductionId { get; set; }
     public int ProductId { get; set; }
     public RepositoryProductDTO Product { get; set; }
-    //public RepositoryProductDTO Product { get; set; }
-    //public RepositoryMachineDTO Machine { get; set; }
+    public RepositoryProductionDTO Production { get; set; }
 
     public RepositoryProductionProductDTO() { }
 

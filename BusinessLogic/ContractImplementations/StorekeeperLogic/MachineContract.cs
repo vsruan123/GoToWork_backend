@@ -4,7 +4,7 @@ using Microsoft.Extensions.Logging;
 using Model.Enum;
 using Model.Validators.Storekeeper;
 using BusinessLogic.Repositories.Storekeeper;
-using BusinessLogic.Exceprions;
+using BusinessLogic.Exceptions;
 
 namespace BusinessLogic.ContractImplementations.StorekeeperLogic;
 

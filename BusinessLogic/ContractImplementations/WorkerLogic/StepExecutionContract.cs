@@ -3,6 +3,7 @@ using BusinessLogic.DTO.StepExecutionDTO;
 using Microsoft.Extensions.Logging;
 using Model.Validators.Worker;
 using BusinessLogic.Repositories.Worker;
+using BusinessLogic.Exceptions;
 
 namespace BusinessLogic.ContractImplementations.WorkerLogic;
 
@@ -24,26 +25,26 @@ public class StepExecutionContract(IStepExecutionRepository repository, ILogger<
         _logger.LogInformation("Call Method GetAsync");
         if (id.HasValue || !string.IsNullOrEmpty(name))
         {
-            var el = await _repository.GetAsync(id, name) ?? throw new NotImplementedException(); // ?? ENF ;
+            var el = await _repository.GetAsync(id, name) ?? throw new ElementNotFoundException<RepositoryStepExecutionDTO>();
             return new ResponseStepExecutionDTO(el);
         }
-        throw new NotImplementedException(); //throw NNP; 
+        throw new NoNessesaryParameterException(); 
     }
 
     public async Task CreateAsync(CreateStepExecutionDTO dto)
     {
         _logger.LogInformation("Call Method CreateAsync");
-        if (dto is null) throw new NotImplementedException(); //throw EN; 
+        if (dto is null) throw new NullEmenemtException<RepositoryStepExecutionDTO>();
 
         var validation = dto.ConvertToStepExecution();
         StepExecutionValidator validator = new StepExecutionValidator();
         var result = validator.Validate(validation);
         if (!result.IsValid)
-            throw new NotImplementedException(); //throw ENV; 
+            throw new ElementNotValidException<RepositoryStepExecutionDTO>(result.Errors[0].ToString());
 
         var checkName = await _repository.GetAsync(name: dto.Name);
         if (checkName is not null)
-            throw new NotImplementedException(); //throw EAE; 
+            throw new ElementAlreadyExistsException<RepositoryStepExecutionDTO>();
 
         await _repository.CreateAsync(new RepositoryStepExecutionDTO(validation));
     }
@@ -52,21 +53,21 @@ public class StepExecutionContract(IStepExecutionRepository repository, ILogger<
     {
         _logger.LogInformation("Call Method UpdateAsync");
         if (dto is null)
-            throw new NotImplementedException(); //throw EN; 
+            throw new NullEmenemtException<RepositoryStepExecutionDTO>();
 
         var validation = dto.ConvertToStepExecution();
         StepExecutionValidator validator = new StepExecutionValidator();
         var result = validator.Validate(validation);
         if (!result.IsValid)
-            throw new NotImplementedException(); //throw ENV; 
+            throw new ElementNotValidException<RepositoryStepExecutionDTO>(result.Errors[0].ToString());
 
         var checkId = await _repository.GetAsync(id: dto.Id);
         if (checkId is null)
-            throw new NotImplementedException(); //throw ENF; 
+            throw new ElementNotFoundException<RepositoryStepExecutionDTO>();
 
         var checkName = await _repository.GetAsync(name: dto.Name);
         if (checkName is not null && checkName.Id != dto.Id)
-            throw new NotImplementedException(); //throw EAE; 
+            throw new ElementAlreadyExistsException<RepositoryStepExecutionDTO>();
 
         await _repository.UpdateAsync(new RepositoryStepExecutionDTO(validation));
     }
@@ -77,7 +78,7 @@ public class StepExecutionContract(IStepExecutionRepository repository, ILogger<
 
         var checkId = await _repository.GetAsync(id: id);
         if (checkId is null)
-            throw new NotImplementedException(); //throw ENF; 
+            throw new ElementNotFoundException<RepositoryStepExecutionDTO>();
 
         await _repository.DeleteAsync(id);
     }

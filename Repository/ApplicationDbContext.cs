@@ -62,6 +62,10 @@ public class ApplicationDbContext : DbContext
             .Navigation(p => p.ProductMachines)
             .AutoInclude();
 
+        modelBuilder.Entity<Product>()
+            .Navigation(p => p.ProductionProducts)
+            .AutoInclude();
+
         modelBuilder.Entity<ProductMachine>()
             .Navigation(p => p.Machine)
             .AutoInclude();
@@ -86,6 +90,10 @@ public class ApplicationDbContext : DbContext
 
         modelBuilder.Entity<Production>()
             .Navigation(p => p.ProductionWorkpieces)
+            .AutoInclude();
+
+        modelBuilder.Entity<Production>()
+            .Navigation(p => p.ProductionProducts)
             .AutoInclude();
 
         modelBuilder.Entity<ProductionWorkpiece>()

@@ -51,9 +51,6 @@ public class ExcelBuilder
         if (data == null)
             throw new ArgumentNullException(nameof(data));
 
-        //if (data.Any(x => x.Count != data.Count))
-        //    throw new InvalidOperationException("widths.Length != data.Length");
-
         uint counter = 1;
         _columns.Append(data.Select(x => new Column
         {

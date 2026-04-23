@@ -74,13 +74,13 @@ public class ReportService(ApplicationDbContext dbcontext) : IReportService
         }
     }
 
-    public ReportResult CreateMachineReport(List<int> MachineIds)
+    public ReportResult CreateMachineReport(List<int> machineIds)
     {
         var list = _dbcontext.Machines
             .Include(x => x.ProductMachines)
             .ThenInclude(x => x.Product)
             .ThenInclude(x => x.Requirements)
-            .Where(x => MachineIds.Contains(x.Id));
+            .Where(x => machineIds.Contains(x.Id));
 
         var listReport = new ReportEntity();
         listReport.TableHeaders = ["id", "серийный номер", "название продукта", "код продукта", "требование"];
@@ -89,7 +89,7 @@ public class ReportService(ApplicationDbContext dbcontext) : IReportService
             if (m.ProductMachines.Count != 0)
                 foreach (var p in m.ProductMachines)
                 {
-                    if (p.Product.ProductMachines.Count != 0)
+                    if (p.Product.Requirements.Count != 0)
                         foreach (var r in p.Product.Requirements)
                             listReport.TableData.Add([m.Id.ToString(), m.SerialNumber, p.Product.Name, p.Product.ProductNumber, r.Title]);
                     else
@@ -98,6 +98,35 @@ public class ReportService(ApplicationDbContext dbcontext) : IReportService
             else
                 listReport.TableData.Add([m.Id.ToString(), m.SerialNumber, "нет продукта", "нет продукта", "нет требований"]);
         }
+        return BuildPDF($"machine-{DateTime.UtcNow}.pdf", "сводная таблица", listReport);
+    }
+
+    public ReportResult CreateProductionReport(List<int> productionIds)
+    {
+        var list = _dbcontext.Productions
+            .Include(x => x.ProductionWorkpieces)
+                .ThenInclude(x => x.Workpiece)
+            .Include(x => x.StepExecutions)
+            .Include(x => x.ProductionProducts)
+                .ThenInclude(x => x.Product)
+            .Where(x => productionIds.Contains(x.Id));
+
+        var listReport = new ReportEntity();
+        listReport.TableHeaders = ["id", "серийный номер", "название продукта", "код продукта", "требование"];
+        //foreach (var m in list)
+        //{
+        //    if (m.ProductMachines.Count != 0)
+        //        foreach (var p in m.ProductMachines)
+        //        {
+        //            if (p.Product.ProductMachines.Count != 0)
+        //                foreach (var r in p.Product.Requirements)
+        //                    listReport.TableData.Add([m.Id.ToString(), m.SerialNumber, p.Product.Name, p.Product.ProductNumber, r.Title]);
+        //            else
+        //                listReport.TableData.Add([m.Id.ToString(), m.SerialNumber, p.Product.Name, p.Product.ProductNumber, "нет требований"]);
+        //        }
+        //    else
+        //        listReport.TableData.Add([m.Id.ToString(), m.SerialNumber, "нет продукта", "нет продукта", "нет требований"]);
+        //}
         return BuildPDF($"product-{DateTime.UtcNow}.pdf", "сводная таблица", listReport);
     }
 
@@ -145,7 +174,6 @@ public class ReportService(ApplicationDbContext dbcontext) : IReportService
 
         wordBuilder.AddHeader(header);
         wordBuilder
-            .AddParagraph(tableInfo.HeaderBeforeTable)
             .AddTable(tableInfo.TableHeaders, tableInfo.TableData);
 
         return new ReportResult

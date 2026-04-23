@@ -23,12 +23,17 @@ public class AuthController(IWorkerContract worker, IStorekeeperContract storeke
             _logger.LogInformation("Call method Worker. Parameters: {loginRequest}", loginRequest);
 
             var user = await _worker.LoginAsync(loginRequest.Login, loginRequest.Password);
-
             var tokenString = TokenHendler.GenerateToken(user.Login, user.Id, "worker");
-
+            var response = new LoginResponse
+            {
+                Id = user.Id,
+                Login = user.Login,
+                Email = user.Email,
+                Token = tokenString,
+            };
             TokenHendler.SetCookie(Response, tokenString);
 
-            return OperationResponse.OK(tokenString).GetResponse(Request, Response);
+            return OperationResponse.OK(response).GetResponse(Request, Response);
         }
         catch (Exception ex)
         {
@@ -46,12 +51,17 @@ public class AuthController(IWorkerContract worker, IStorekeeperContract storeke
             _logger.LogInformation("Call method Storekeeper. Parameters: {loginRequest}", loginRequest);
 
             var user = await _storekeeper.LoginAsync(loginRequest.Login, loginRequest.Password);
-
             var tokenString = TokenHendler.GenerateToken(user.Login, user.Id, "storekeeper");
-
+            var response = new LoginResponse
+            {
+                Id = user.Id,
+                Login = user.Login,
+                Email = user.Email,
+                Token = tokenString,
+            };
             TokenHendler.SetCookie(Response, tokenString);
 
-            return OperationResponse.OK(tokenString).GetResponse(Request, Response);
+            return OperationResponse.OK(response).GetResponse(Request, Response);
         }
         catch (Exception ex)
         {

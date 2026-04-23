@@ -6,13 +6,15 @@ namespace API.Auth;
 
 public static class TokenHendler
 {
-    public static string GenerateToken(string login, int id, string role)
+    public static string GenerateToken(int id, string login, string email, string fio, string role)
     {
         var credentials = new SigningCredentials(AuthOption.GetSymmetricSecurityKey(), SecurityAlgorithms.HmacSha256);
         var claims = new[]
            {
-            new Claim(ClaimTypes.Name, login),
             new Claim(ClaimTypes.NameIdentifier, id.ToString()),
+            new Claim(ClaimTypes.Name, login),
+            new Claim(ClaimTypes.Email, email),
+            new Claim(ClaimTypes.GivenName, fio),
             new Claim(ClaimTypes.Role, role)
         };
         var token = new JwtSecurityToken(

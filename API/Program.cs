@@ -74,6 +74,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             }
         };
     });
+
 builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy("storekeeper", policy =>
@@ -89,7 +90,7 @@ builder.Services.AddAuthorization(options =>
     });
 });
 
-const string CorsPolicyName = "test";
+const string CorsPolicyName = "CorsPoliryAllOriginAllow";
 
 builder.Services.AddCors(options =>
 {
@@ -103,15 +104,16 @@ builder.Services.AddCors(options =>
         });
 });
 
-builder.Services.AddSingleton(provider => {
-    var connectionString = builder.Configuration.GetConnectionString("ManualConnection");
+var connectionString = builder.Configuration.GetConnectionString("ManualConnection");
+builder.Services.AddTransient(provider => {
     return new ApplicationDbContext(connectionString!);
 });
-builder.Services.AddSingleton<IMailService>(provider => {
-    var server = Env.GetString("mail_server");
-    var port = Env.GetInt("mail_port");
-    var address = Env.GetString("mail_address");
-    var pass = Env.GetString("mail_password");
+
+var server = Env.GetString("mail_server");
+var port = Env.GetInt("mail_port");
+var address = Env.GetString("mail_address");
+var pass = Env.GetString("mail_password");
+builder.Services.AddTransient<IMailService>(provider => {
     return new MailService(server, port, address, pass);
 });
 

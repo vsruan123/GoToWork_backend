@@ -1,10 +1,8 @@
 ﻿using API.Mail;
 using API.ResponseModels;
-using DocumentFormat.OpenXml.Spreadsheet;
 using Microsoft.AspNetCore.Mvc;
 using Report.Entity;
 using Report.ReportService;
-using System.Security.Claims;
 
 namespace API.Controllers;
 

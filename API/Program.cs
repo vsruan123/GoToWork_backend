@@ -1,6 +1,7 @@
 using API.AdapterImplementations;
 using API.Adapters;
 using API.Auth;
+using API.Mail;
 using API.MapperProfiles.StorekeeperProfile;
 using BusinessLogic.Contarct;
 using BusinessLogic.ContractImplementations.StorekeeperLogic;
@@ -12,14 +13,17 @@ using BusinessLogic.Repositories.Worker;
 using BusinessLogic.RepositoryImplementations.StorekeeperRepo;
 using BusinessLogic.RepositoryImplementations.WorkerRepo;
 using DotNetEnv;
+using MailKit.Net.Smtp;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using Report.ReportService;
 using Repository;
 using Repository.MapperProfiles.StorekeeperProfile;
 using Serilog;
+using System.Net;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -85,10 +89,31 @@ builder.Services.AddAuthorization(options =>
     });
 });
 
-var connectionString = builder.Configuration.GetConnectionString("ManualConnection");
-Console.WriteLine(connectionString);
+const string CorsPolicyName = "test";
 
-builder.Services.AddTransient(provider => new ApplicationDbContext(connectionString!));
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(name: CorsPolicyName,
+        policy =>
+        {
+            policy
+            .AllowAnyOrigin()
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+        });
+});
+
+builder.Services.AddSingleton(provider => {
+    var connectionString = builder.Configuration.GetConnectionString("ManualConnection");
+    return new ApplicationDbContext(connectionString!);
+});
+builder.Services.AddSingleton<IMailService>(provider => {
+    var server = Env.GetString("mail_server");
+    var port = Env.GetInt("mail_port");
+    var address = Env.GetString("mail_address");
+    var pass = Env.GetString("mail_password");
+    return new MailService(server, port, address, pass);
+});
 
 builder.Services.AddTransient<IRequirementAdapter, RequirementAdapter>();
 builder.Services.AddTransient<IRequirementContract, RequirementContract>();
@@ -126,6 +151,9 @@ builder.Services.AddTransient<IWorkerContract, WorkerContract>();
 builder.Services.AddTransient<IWorkerRepository, WorkerRepository>();
 builder.Services.AddTransient<IPasswordHasher<RepositoryWorkerDTO>, PasswordHasher<RepositoryWorkerDTO>>();
 
+builder.Services.AddTransient<IReportService, ReportService>();
+
+
 
 var app = builder.Build();
 
@@ -144,6 +172,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseCors(CorsPolicyName);
 
 app.UseAuthentication();
 app.UseAuthorization();

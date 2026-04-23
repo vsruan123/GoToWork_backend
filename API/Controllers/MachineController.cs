@@ -55,11 +55,4 @@ public class MachineController(IMachineAdapter adapter, ILogger<MachineControlle
 		_logger.LogInformation("Call method GetMachineBySerialNumber. Parameters: {serialNumber}", serialNumber);
 		return (await _adapter.GetMachineBySerialNumberAsync(serialNumber)).GetResponse(Request, Response);
 	}
-
-	[HttpPost("{machineId}")]
-	public async Task<IActionResult> LinkMachineToProduction(int machineId, int productionId)
-	{
-		_logger.LogInformation("Call method LinkMachineToProduction. Parameters: {machineId}, {productionId}", machineId, productionId);
-		return (await _adapter.LinkMachineToProductionAsync(machineId, productionId)).GetResponse(Request, Response);
-	}
 }

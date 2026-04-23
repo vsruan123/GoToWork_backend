@@ -1,4 +1,4 @@
-﻿using Model.Models.Worker;
+﻿using Model.Models;
 
 namespace BusinessLogic.DTO.ProductionProductDTO;
 

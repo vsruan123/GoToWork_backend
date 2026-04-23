@@ -153,33 +153,6 @@ paths:
         '500':
           description: Internal server error
 
-  /api/machines/{machineId}/link-to-production/{productionId}:
-    post:
-      summary: Link machine to production
-      operationId: LinkMachineToProduction
-      parameters:
-        - name: machineId
-          in: path
-          required: true
-          schema:
-            type: integer
-            format: int32
-          description: Machine ID
-        - name: productionId
-          in: path
-          required: true
-          schema:
-            type: integer
-            format: int32
-          description: Production ID
-      responses:
-        '200':
-          description: Linked successfully
-        '404':
-          description: Machine or production not found
-        '500':
-          description: Internal server error
-
 components:
   schemas:
     CreateMachineRequest:

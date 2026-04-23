@@ -24,5 +24,4 @@ public class Production
     public virtual List<StepExecution> StepExecutions { get; set; } = new List<StepExecution>();
     public virtual List<ProductionProduct> ProductionProducts { get; set; } = new List<ProductionProduct>();
     public virtual List<ProductionWorkpiece> ProductionWorkpieces { get; set; } = new List<ProductionWorkpiece>();
-    public virtual List<MachineProduction> MachineProductions { get; set; } = new List<MachineProduction>();
 }

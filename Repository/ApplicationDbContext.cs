@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Repository.Domain;
 using Repository.Domain.Storekeeper;
 using Repository.Domain.Worker;
 
@@ -22,16 +23,18 @@ public class ApplicationDbContext : DbContext
     public DbSet<StepExecution> StepExecutions { get; set; }
     public DbSet<Workpiece> Workpieces { get; set; }
     public DbSet<Production> Productions { get; set; }
-    public DbSet<ProductionProduct> ProductionProducts { get; set; }
     public DbSet<ProductionWorkpiece> ProductionWorkpieces { get; set; }
 
 
     public DbSet<Storekeeper> Storekeepers { get; set; }
     public DbSet<Machine> Machines { get; set; }
-    public DbSet<MachineProduction> MachineProductions { get; set; }
     public DbSet<Product> Products { get; set; }
     public DbSet<ProductMachine> ProductMachines { get; set; }
     public DbSet<Requirement> Requirements { get; set; }
+
+
+    public DbSet<ProductionProduct> ProductionProducts { get; set; }
+
 
 
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
@@ -67,14 +70,6 @@ public class ApplicationDbContext : DbContext
             .Navigation(p => p.Storekeeper)
             .AutoInclude();
 
-        modelBuilder.Entity<Machine>()
-            .Navigation(p => p.MachineProductions)
-            .AutoInclude();
-
-        modelBuilder.Entity<MachineProduction>()
-            .Navigation(p => p.Production)
-            .AutoInclude();
-
 
 
         modelBuilder.Entity<StepExecution>()
@@ -107,9 +102,6 @@ public class ApplicationDbContext : DbContext
 
         modelBuilder.Entity<ProductionWorkpiece>()
             .HasKey(pw => new { pw.ProductionId, pw.WorkpieceId });
-
-        modelBuilder.Entity<MachineProduction>()
-            .HasKey(mp => new { mp.MachineId, mp.ProductionId });
 
         modelBuilder.Entity<ProductMachine>()
             .HasKey(pm => new { pm.ProductId, pm.MachineId });

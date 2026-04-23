@@ -1,7 +1,7 @@
 ﻿using FluentValidation;
-using Model.Models.Worker;
+using Model.Models;
 
-namespace Model.Validators.Worker;
+namespace Model.Validators;
 
 public class ProductionProductValidator : AbstractValidator<ProductionProduct>
 {

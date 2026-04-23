@@ -58,9 +58,21 @@ public class ProductionAdapter(IProductionContract contract, ILogger<ProductionA
         }
     }
 
-    public Task<OperationResponse> LinkProductionToProductAsync(int productionId, int productId)
+    public async Task<OperationResponse> LinkProductionToProductAsync(CreateProductionProductRequest? createProductionProductRequest)
     {
-        throw new NotImplementedException();
+        if (createProductionProductRequest is null)
+            return OperationResponse.BadRequest("Request cannot be null");
+        try
+        {
+            _logger.LogInformation("LinkProductionToProductAsync");
+            await _contract.LinkToProduct(createProductionProductRequest.ProductionId, createProductionProductRequest.ProductId);
+            return OperationResponse.NoContent();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, ex.Message);
+            return OperationResponse.BadRequest(ex.Message);
+        }
     }
 
     public async Task<OperationResponse> CreateProductionAsync(CreateProductionRequest? createProductionRequest)

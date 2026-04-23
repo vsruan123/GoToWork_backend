@@ -10,8 +10,6 @@ public class ApiProductionProductProfile : Profile
     public ApiProductionProductProfile()
     {
         CreateMap<ResponseProductionProductDTO, ProductionProductResponse>();
-        //CreateMap<CreateProductionProductRequest, CreateProductionProductDTO>();
-        //CreateMap<UpdateProductionProductRequest, UpdateProductionProductDTO>();
+        CreateMap<CreateProductionProductRequest, CreateProductionProductDTO>();
     }
-    // TODO
 }

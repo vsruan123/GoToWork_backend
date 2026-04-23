@@ -7,11 +7,10 @@ namespace API.MapperProfiles.WorkerProfile;
 
 public class ApiProductionWorkpieceProfile : Profile
 {
-    //public ApiProductionWorkpieceProfile()
-    //{
-    //    CreateMap<ResponseProductionWorkpieceDTO, ProductionWorkpieceResponse>();
-    //    CreateMap<CreateProductionWorkpieceRequest, CreateProductionWorkpieceDTO>();
-    //    CreateMap<UpdateProductionWorkpieceRequest, UpdateProductionWorkpieceDTO>();
-    //}
-    // TODO
+    public ApiProductionWorkpieceProfile()
+    {
+        CreateMap<ResponseProductionWorkpieceDTO, ProductionWorkpieceResponse>();
+        CreateMap<CreateProductionWorkpieceRequest, CreateProductionWorkpieceDTO>();
+        CreateMap<UpdateProductionWorkpieceRequest, UpdateProductionWorkpieceDTO>();
+    }
 }

@@ -1,15 +1,18 @@
 ﻿using BusinessLogic.Contarct;
 using BusinessLogic.DTO.ProductDTO;
+using BusinessLogic.DTO.ProductionProductDTO;
+using BusinessLogic.Exceptions;
+using BusinessLogic.Repositories;
+using BusinessLogic.Repositories.Storekeeper;
 using Microsoft.Extensions.Logging;
 using Model.Validators.Storekeeper;
-using BusinessLogic.Repositories.Storekeeper;
-using BusinessLogic.Exceptions;
 
 namespace BusinessLogic.ContractImplementations.StorekeeperLogic;
 
-public class ProductContract(IProductRepository repository, ILogger<ProductContract> logger) : IProductContract
+public class ProductContract(IProductRepository repository, IProductionProductRepository productRepository, ILogger<ProductContract> logger) : IProductContract
 {
     private readonly IProductRepository _repository = repository;
+    private readonly IProductionProductRepository _productRepository = productRepository;
     private readonly ILogger<ProductContract> _logger = logger;
 
     public async Task<List<ResponseProductDTO>> GetALLAsync(int? storekeeperId = null)
@@ -29,6 +32,15 @@ public class ProductContract(IProductRepository repository, ILogger<ProductContr
         throw new NoNessesaryParameterException();
     }
 
+    public async Task LinkToProduction(int productionId, int productId)
+    {
+        _logger.LogInformation("Call Method LinkToProduct");
+        var checkProductId = _repository.GetAsync(productId);
+        if (checkProductId is null)
+            throw new ElementNotFoundException<RepositoryProductionProductDTO>();
+        await _productRepository.LinkProductionToProduct(productionId, productId);
+    }
+
     public async Task CreateAsync(CreateProductDTO dto)
     {
         _logger.LogInformation("Call Method CreateAsync");
@@ -39,7 +51,7 @@ public class ProductContract(IProductRepository repository, ILogger<ProductContr
         var result = validator.Validate(validation);
         if (!result.IsValid)
             throw new ElementNotValidException<RepositoryProductDTO>(result.Errors[0].ToString());
-        //проверку правильности изделий доделать
+
         var checkName = await _repository.GetAsync(name: dto.Name);
         if (checkName is not null)
             throw new ElementAlreadyExistsException<RepositoryProductDTO>();
@@ -62,7 +74,7 @@ public class ProductContract(IProductRepository repository, ILogger<ProductContr
         var result = validator.Validate(validation);
         if (!result.IsValid)
             throw new ElementNotValidException<RepositoryProductDTO>(result.Errors[0].ToString());
-        //проверку правильности изделий доделать
+
         var checkId = await _repository.GetAsync(id: dto.Id);
         if (checkId is null)
             throw new ElementNotFoundException<RepositoryProductDTO>();

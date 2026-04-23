@@ -73,6 +73,23 @@ public class ProductAdapter(IProductContract contract, ILogger<ProductAdapter> l
         }
     }
 
+    public async Task<OperationResponse> LinkProductionToProductAsync(CreateProductionProductRequest? createProductionProductRequest)
+    {
+        if (createProductionProductRequest is null)
+            return OperationResponse.BadRequest("Request cannot be null");
+        try
+        {
+            _logger.LogInformation("LinkProductionToProductAsync");
+            await _contract.LinkToProduction(createProductionProductRequest.ProductionId, createProductionProductRequest.ProductId);
+            return OperationResponse.NoContent();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, ex.Message);
+            return OperationResponse.BadRequest(ex.Message);
+        }
+    }
+
     public async Task<OperationResponse> CreateProductAsync(CreateProductRequest? createProductRequest)
     {
         if (createProductRequest is null)

@@ -1,15 +1,18 @@
 ﻿using BusinessLogic.Contarct;
 using BusinessLogic.DTO.ProductionDTO;
+using BusinessLogic.DTO.ProductionProductDTO;
+using BusinessLogic.Exceptions;
+using BusinessLogic.Repositories;
+using BusinessLogic.Repositories.Worker;
 using Microsoft.Extensions.Logging;
 using Model.Validators.Worker;
-using BusinessLogic.Repositories.Worker;
-using BusinessLogic.Exceptions;
 
 namespace BusinessLogic.ContractImplementations.WorkerLogic;
 
-public class ProductionContract(IProductionRepository repository, ILogger<ProductionContract> logger) : IProductionContract
+public class ProductionContract(IProductionRepository repository, IProductionProductRepository productRepository, ILogger<ProductionContract> logger) : IProductionContract
 {
     private readonly IProductionRepository _repository = repository;
+    private readonly IProductionProductRepository _productRepository = productRepository;
     private readonly ILogger<ProductionContract> _logger = logger;
 
 
@@ -31,10 +34,13 @@ public class ProductionContract(IProductionRepository repository, ILogger<Produc
         throw new NoNessesaryParameterException();
     }
 
-    public Task LinkToProduct(int productionId, int productId)
+    public async Task LinkToProduct(int productionId, int productId)
     {
-        //доделать
-        throw new NotImplementedException();
+        _logger.LogInformation("Call Method productionId");
+        var checkProductionId = _repository.GetAsync(productId);
+        if (checkProductionId is null)
+            throw new ElementNotFoundException<RepositoryProductionProductDTO>();
+        await _productRepository.LinkProductionToProduct(productionId, productId);
     }
 
     public async Task CreateAsync(CreateProductionDTO dto)

@@ -17,5 +17,5 @@ public interface IProductionAdapter
 
 	Task<OperationResponse> GetProductionByNumberAsync(string productionNumber);
 
-	Task<OperationResponse> LinkProductionToProductAsync(int productionId, int productId);
+	Task<OperationResponse> LinkProductionToProductAsync(CreateProductionProductRequest? createProductionProductRequest);
 }

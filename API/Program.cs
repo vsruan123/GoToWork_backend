@@ -8,12 +8,12 @@ using BusinessLogic.ContractImplementations.StorekeeperLogic;
 using BusinessLogic.ContractImplementations.WorkerLogic;
 using BusinessLogic.DTO.StorekeeperDTO;
 using BusinessLogic.DTO.WorkerDTO;
+using BusinessLogic.Repositories;
 using BusinessLogic.Repositories.Storekeeper;
 using BusinessLogic.Repositories.Worker;
 using BusinessLogic.RepositoryImplementations.StorekeeperRepo;
 using BusinessLogic.RepositoryImplementations.WorkerRepo;
 using DotNetEnv;
-using MailKit.Net.Smtp;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -22,8 +22,8 @@ using Microsoft.OpenApi.Models;
 using Report.ReportService;
 using Repository;
 using Repository.MapperProfiles.StorekeeperProfile;
+using Repository.RepositoryImplementations;
 using Serilog;
-using System.Net;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -135,6 +135,8 @@ builder.Services.AddTransient<IStorekeeperContract, StorekeeperContract>();
 builder.Services.AddTransient<IStorekeeperRepository, StorekeeperRepository>();
 builder.Services.AddTransient<IPasswordHasher<RepositoryStorekeeperDTO>, PasswordHasher<RepositoryStorekeeperDTO>>();
 
+
+builder.Services.AddTransient<IProductionProductRepository, ProductionProductRepositor>();
 
 
 builder.Services.AddTransient<IWorkpieceAdapter, WorkpieceAdapter>();

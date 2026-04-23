@@ -1,6 +1,8 @@
 ﻿using BusinessLogic.Contarct;
+using BusinessLogic.DTO.RequirementDTO;
 using BusinessLogic.DTO.StorekeeperDTO;
 using BusinessLogic.DTO.WorkerDTO;
+using BusinessLogic.Exceptions;
 using BusinessLogic.Repositories.Worker;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
@@ -31,30 +33,30 @@ public class WorkerContract(
         _logger.LogInformation("Call Method GetAsync");
         if (id.HasValue || !string.IsNullOrEmpty(login) || !string.IsNullOrEmpty(email))
         {
-            var el = await _repository.GetAsync(id, login, email) ?? throw new NotImplementedException(); // ?? ENF ;
+            var el = await _repository.GetAsync(id, login, email) ?? throw new ElementNotFoundException<RepositoryRequirementDTO>();
             return new ResponseWorkerDTO(el);
         }
-        throw new NotImplementedException(); //throw NNP; 
+        throw new NoNessesaryParameterException(); 
     }
 
     public async Task CreateAsync(CreateWorkerDTO dto)
     {
         _logger.LogInformation("Call Method CreateAsync");
-        if (dto is null) throw new NotImplementedException(); //throw EN; 
+        if (dto is null) throw new NullEmenemtException<RepositoryWorkerDTO>();
 
         var validation = dto.ConvertToWorker();
         WorkerValidator validator = new WorkerValidator();
         var result = validator.Validate(validation);
         if (!result.IsValid)
-            throw new NotImplementedException(); //throw ENV; 
+            throw new ElementNotValidException<RepositoryWorkerDTO>(result.Errors[0].ToString());
 
         var checkLogin = await _repository.GetAsync(login: dto.Login);
         if (checkLogin is not null)
-            throw new NotImplementedException(); //throw EAE; 
+            throw new ElementAlreadyExistsException<RepositoryWorkerDTO>();
 
         var checkEmail = await _repository.GetAsync(email: dto.Email);
         if (checkEmail is not null)
-            throw new NotImplementedException(); //throw EAE;
+            throw new ElementAlreadyExistsException<RepositoryWorkerDTO>();
 
         var element = new RepositoryWorkerDTO(validation);
         element.Password = _passwordHasher.HashPassword(element, element.Password);
@@ -67,36 +69,36 @@ public class WorkerContract(
         _logger.LogInformation("Call Method LoginAsync");
         var loginCheck = await _repository.GetAsync(login: login);
         if (loginCheck is null)
-            throw new NotImplementedException(); // throw ENF;
+            throw new ElementNotFoundException<RepositoryWorkerDTO>();
         var result = _passwordHasher.VerifyHashedPassword(loginCheck, loginCheck.Password, pass);
         if (result == PasswordVerificationResult.Success)
             return new ResponseWorkerDTO(loginCheck);
-        throw new NotImplementedException(); // throw WP;
+        throw new WrongPasswordException<RepositoryWorkerDTO>();
     }
 
     public async Task UpdateAsync(UpdateWorkerDTO dto)
     {
         _logger.LogInformation("Call Method UpdateAsync");
         if (dto is null)
-            throw new NotImplementedException(); //throw EN; 
+            throw new NullEmenemtException<RepositoryWorkerDTO>();
 
         var validation = dto.ConvertToWorker();
         WorkerValidator validator = new WorkerValidator();
         var result = validator.Validate(validation);
         if (!result.IsValid)
-            throw new NotImplementedException(); //throw ENV; 
+            throw new ElementNotValidException<RepositoryWorkerDTO>(result.Errors[0].ToString());
 
         var checkId = await _repository.GetAsync(id: dto.Id);
         if (checkId is null)
-            throw new NotImplementedException(); //throw ENF; 
+            throw new ElementNotFoundException<RepositoryWorkerDTO>();
 
         var checkLogin = await _repository.GetAsync(login: dto.Login);
         if (checkLogin is not null && checkLogin.Id != dto.Id)
-            throw new NotImplementedException(); //throw EAE; 
+            throw new ElementAlreadyExistsException<RepositoryWorkerDTO>();
 
         var checkEmail = await _repository.GetAsync(email: dto.Email);
         if (checkEmail is not null && checkEmail.Id != dto.Id)
-            throw new NotImplementedException(); //throw EAE;
+            throw new ElementAlreadyExistsException<RepositoryWorkerDTO>();
 
         var element = new RepositoryWorkerDTO(validation);
         element.Password = _passwordHasher.HashPassword(element, element.Password);
@@ -110,10 +112,10 @@ public class WorkerContract(
 
         var checkId = await _repository.GetAsync(id: id);
         if (checkId is null)
-            throw new NotImplementedException(); //throw ENF; 
+            throw new ElementNotFoundException<RepositoryWorkerDTO>();
         
         if (checkId.IsDelete)
-            throw new NotImplementedException(); //throw EAD;
+            throw new ElementAlreadyDeleteException<RepositoryWorkerDTO>();
 
         await _repository.DeleteAsync(id);
     }

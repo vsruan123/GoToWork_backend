@@ -1,4 +1,4 @@
-﻿namespace BusinessLogic.Exceprions;
+﻿namespace BusinessLogic.Exceptions;
 
 public class ElementAlreadyExistsException<T> : Exception
     where T : class

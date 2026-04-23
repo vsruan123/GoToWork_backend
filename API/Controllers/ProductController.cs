@@ -2,13 +2,12 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using API.Adapters;
 using API.RequestModels;
-using System.Security.Claims;
 
 namespace API.Controllers;
 
 [Route("api/[controller]/[action]")]
 [ApiController]
-[Authorize("storekeeper")]
+[Authorize]
 public class ProductController(IProductAdapter adapter, ILogger<ProductController> logger) : ControllerBase
 {
 	private readonly IProductAdapter _adapter = adapter ?? throw new ArgumentNullException(nameof(adapter));
@@ -63,4 +62,11 @@ public class ProductController(IProductAdapter adapter, ILogger<ProductControlle
 		_logger.LogInformation("Call method GetProductByNumber. Parameters: {productNumber}", productNumber);
 		return (await _adapter.GetProductByNumberAsync(productNumber)).GetResponse(Request, Response);
 	}
+
+    [HttpPost]
+    public async Task<IActionResult> LinkToProduction(CreateProductionProductRequest? createProductionProductRequest)
+    {
+        _logger.LogInformation("Call method LinkToProduction. Parameters: {productNumber}", createProductionProductRequest);
+        return (await _adapter.LinkProductionToProductAsync(createProductionProductRequest)).GetResponse(Request, Response);
+    }
 }

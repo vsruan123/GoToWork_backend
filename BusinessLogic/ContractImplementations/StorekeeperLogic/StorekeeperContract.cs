@@ -4,6 +4,7 @@ using Microsoft.Extensions.Logging;
 using Model.Validators.Storekeeper;
 using BusinessLogic.Repositories.Storekeeper;
 using Microsoft.AspNetCore.Identity;
+using BusinessLogic.Exceptions;
 
 namespace BusinessLogic.ContractImplementations.StorekeeperLogic;
 
@@ -29,30 +30,30 @@ public class StorekeeperContract(
         _logger.LogInformation("Call Method GetAsync");
         if (id.HasValue || !string.IsNullOrEmpty(login) || !string.IsNullOrEmpty(email))
         {
-            var el = await _repository.GetAsync(id, login, email) ?? throw new NotImplementedException(); // ?? ENF ;
+            var el = await _repository.GetAsync(id, login, email) ?? throw new ElementNotFoundException<RepositoryStorekeeperDTO>();
             return new ResponseStorekeeperDTO(el);
         }
-        throw new NotImplementedException(); //throw NNP; 
+        throw new NoNessesaryParameterException(); 
     }
 
     public async Task CreateAsync(CreateStorekeeperDTO dto)
     {
         _logger.LogInformation("Call Method CreateAsync");
-        if (dto is null) throw new NotImplementedException(); //throw EN; 
+        if (dto is null) throw new NullEmenemtException<RepositoryStorekeeperDTO>();
 
         var validation = dto.ConvertToStorekeeper();
         StorekeeperValidator validator = new StorekeeperValidator();
         var result = validator.Validate(validation);
         if (!result.IsValid)
-            throw new NotImplementedException(); //throw ENV; 
+            throw new ElementNotValidException<RepositoryStorekeeperDTO>(result.Errors[0].ToString());
 
         var checkLogin = await _repository.GetAsync(login: dto.Login);
         if (checkLogin is not null)
-            throw new NotImplementedException(); //throw EAE; 
+            throw new ElementAlreadyExistsException<RepositoryStorekeeperDTO>();
 
         var checkEmail = await _repository.GetAsync(email: dto.Email);
         if (checkEmail is not null)
-            throw new NotImplementedException(); //throw EAE;
+            throw new ElementAlreadyExistsException<RepositoryStorekeeperDTO>();
 
         var element = new RepositoryStorekeeperDTO(validation);
         element.Password = _passwordHasher.HashPassword(element, element.Password);
@@ -65,36 +66,36 @@ public class StorekeeperContract(
         _logger.LogInformation("Call Method LoginAsync");
         var loginCheck = await _repository.GetAsync(login: login);
         if (loginCheck is null)
-            throw new NotImplementedException(); // throw ENF;
+            throw new ElementNotFoundException<RepositoryStorekeeperDTO>();
         var result = _passwordHasher.VerifyHashedPassword(loginCheck, loginCheck.Password, pass);
         if (result == PasswordVerificationResult.Success)
             return new ResponseStorekeeperDTO(loginCheck);
-        throw new NotImplementedException(); // throw WP;
+        throw new WrongPasswordException<RepositoryStorekeeperDTO>();
     }
 
     public async Task UpdateAsync(UpdateStorekeeperDTO dto)
     {
         _logger.LogInformation("Call Method UpdateAsync");
         if (dto is null)
-            throw new NotImplementedException(); //throw EN; 
+            throw new NullEmenemtException<RepositoryStorekeeperDTO>();
 
         var validation = dto.ConvertToStorekeeper();
         StorekeeperValidator validator = new StorekeeperValidator();
         var result = validator.Validate(validation);
         if (!result.IsValid)
-            throw new NotImplementedException(); //throw ENV; 
+            throw new ElementNotValidException<RepositoryStorekeeperDTO>(result.Errors[0].ToString());
 
         var checkId = await _repository.GetAsync(id: dto.Id);
         if (checkId is null)
-            throw new NotImplementedException(); //throw ENF; 
+            throw new ElementNotFoundException<RepositoryStorekeeperDTO>();
 
         var checkLogin = await _repository.GetAsync(login: dto.Login);
         if (checkLogin is not null && checkLogin.Id != dto.Id)
-            throw new NotImplementedException(); //throw EAE; 
+            throw new ElementAlreadyExistsException<RepositoryStorekeeperDTO>();
 
         var checkEmail = await _repository.GetAsync(email: dto.Email);
         if (checkEmail is not null && checkEmail.Id != dto.Id)
-            throw new NotImplementedException(); //throw EAE;
+            throw new ElementAlreadyExistsException<RepositoryStorekeeperDTO>();
 
         var element = new RepositoryStorekeeperDTO(validation);
         element.Password = _passwordHasher.HashPassword(element, element.Password);
@@ -108,10 +109,10 @@ public class StorekeeperContract(
 
         var checkId = await _repository.GetAsync(id: id);
         if (checkId is null)
-            throw new NotImplementedException(); //throw ENF; 
+            throw new ElementNotFoundException<RepositoryStorekeeperDTO>();
         
         if (checkId.IsDelete)
-            throw new NotImplementedException(); //throw EAD;
+            throw new ElementAlreadyDeleteException<RepositoryStorekeeperDTO>();
 
         await _repository.DeleteAsync(id);
     }

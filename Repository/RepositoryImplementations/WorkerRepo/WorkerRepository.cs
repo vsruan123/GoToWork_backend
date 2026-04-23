@@ -39,12 +39,6 @@ public class WorkerRepository(ApplicationDbContext context, IMapper mapper) : Ba
         }
     }
 
-    public async Task<bool> LoginAsync(string login, string pass)
-    {
-        throw new NotImplementedException();
-        //доделать
-    }
-
     public async Task CreateAsync(RepositoryWorkerDTO dto)
     {
         try

@@ -13,4 +13,6 @@ public class ProductResponse
 	public int StorekeeperId { get; set; }
 
 	public ProductMachineResponse[]? Machines { get; set; } 
+
+	public ProductionProductResponse[]? Productions { get; set; }
 }

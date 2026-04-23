@@ -1,4 +1,4 @@
-﻿namespace BusinessLogic.Exceprions;
+﻿namespace BusinessLogic.Exceptions;
 
 public class ElementNotValidException<T> : Exception
     where T : class

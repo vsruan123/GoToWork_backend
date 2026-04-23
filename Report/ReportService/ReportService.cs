@@ -1,8 +1,7 @@
-﻿using BusinessLogic.Repositories.Storekeeper;
-using BusinessLogic.Repositories.Worker;
-using Furniture.Reports.PDF;
+﻿using Furniture.Reports.PDF;
 using Microsoft.EntityFrameworkCore;
 using Report.Entity;
+using Report.Exceptions;
 using Report.ReportBuilders;
 using Repository;
 
@@ -42,7 +41,7 @@ public class ReportService(ApplicationDbContext dbcontext) : IReportService
             case FormatFile.Excel:
                 return BuildExcel($"production-{DateTime.UtcNow}.xlsx", "Список планов производства по выбранным изделиям", listReport);
             default:
-                throw new NotImplementedException();
+                throw new WrongFormatFileException();
         }
     }
 
@@ -70,7 +69,7 @@ public class ReportService(ApplicationDbContext dbcontext) : IReportService
             case FormatFile.Excel:
                 return BuildExcel($"product-{DateTime.UtcNow}.xlsx", "Список изделиям по выбранным планов производства", listReport);
             default:
-                throw new NotImplementedException();
+                throw new WrongFormatFileException();
         }
     }
 
@@ -103,31 +102,33 @@ public class ReportService(ApplicationDbContext dbcontext) : IReportService
 
     public ReportResult CreateProductionReport(List<int> productionIds)
     {
-        var list = _dbcontext.Productions
-            .Include(x => x.ProductionWorkpieces)
-                .ThenInclude(x => x.Workpiece)
-            .Include(x => x.StepExecutions)
-            .Include(x => x.ProductionProducts)
-                .ThenInclude(x => x.Product)
-            .Where(x => productionIds.Contains(x.Id));
+        var productions = _dbcontext.Productions.Where(x => productionIds.Contains(x.Id)).Select(x => new List<string> { x.Id.ToString(), x.ProductionNumber, x.DateStart.ToString(), x.DateEnd.ToString() ?? "не установлена" });
+        var stepExecution = _dbcontext.StepExecutions.Where(x => productionIds.Contains(x.ProductionId)).Select(x => new List<string> { x.Id.ToString(), x.Name, x.Description, x.DateStart.ToString(), x.DateEnd.ToString() ?? "не установлена" });
+        var workpiecesId = _dbcontext.ProductionWorkpieces.Where(x => productionIds.Contains(x.ProductionId)).Select(x => x.WorkpieceId);
+        var workpieces = _dbcontext.Workpieces.Where(x => workpiecesId.Contains(x.Id)).Select(x => new List<string> { x.Id.ToString(), x.Name, x.Material.ToString() });
 
-        var listReport = new ReportEntity();
-        listReport.TableHeaders = ["id", "серийный номер", "название продукта", "код продукта", "требование"];
-        //foreach (var m in list)
-        //{
-        //    if (m.ProductMachines.Count != 0)
-        //        foreach (var p in m.ProductMachines)
-        //        {
-        //            if (p.Product.ProductMachines.Count != 0)
-        //                foreach (var r in p.Product.Requirements)
-        //                    listReport.TableData.Add([m.Id.ToString(), m.SerialNumber, p.Product.Name, p.Product.ProductNumber, r.Title]);
-        //            else
-        //                listReport.TableData.Add([m.Id.ToString(), m.SerialNumber, p.Product.Name, p.Product.ProductNumber, "нет требований"]);
-        //        }
-        //    else
-        //        listReport.TableData.Add([m.Id.ToString(), m.SerialNumber, "нет продукта", "нет продукта", "нет требований"]);
-        //}
-        return BuildPDF($"product-{DateTime.UtcNow}.pdf", "сводная таблица", listReport);
+        string filename = $"machine-{DateTime.UtcNow}.pdf";
+
+        List<string> ProductionHeaders = ["id", "номер производства", "дата начала", "дата конца"];
+        List<string> stepExecutionHeaders = ["id", "название этапа производства", "описание", "дата начала", "дата конца"];
+        List<string> WorkpieceHeaders = ["id", "название зааготовки", "материал"];
+
+
+        PdfBuilder pdfBuilder = new PdfBuilder();
+
+        pdfBuilder.AddHeader("Производства");
+        pdfBuilder.AddTable(ProductionHeaders, productions.ToList());
+        pdfBuilder.AddHeader("этапы выполнения");
+        pdfBuilder.AddTable(stepExecutionHeaders, stepExecution.ToList());
+        pdfBuilder.AddHeader("заготовки");
+        pdfBuilder.AddTable(WorkpieceHeaders, workpieces.ToList());
+
+        return new ReportResult
+        {
+            Content = pdfBuilder.Build(),
+            FileName = $"production-{DateTime.UtcNow}.pdf",
+            ContentType = "application/pdf"
+        };
     }
 
     private ReportResult BuildDocx(string filename, string header, List<ReportEntity> tableInfo)
@@ -137,7 +138,10 @@ public class ReportService(ApplicationDbContext dbcontext) : IReportService
         wordBuilder.AddHeader(header);
         foreach (var el in tableInfo)
         {
-            wordBuilder/*.AddParagraph(el.HeaderBeforeTable)*/.AddTable(el.TableHeaders, el.TableData);
+            wordBuilder.AddParagraph(el.HeaderBeforeTable);
+            if (el.TableData.Count != 0) wordBuilder.AddTable(el.TableHeaders, el.TableData);
+            else wordBuilder.AddParagraph("нет необходимых сущностей");
+            wordBuilder.AddParagraph("");
         }
 
         return new ReportResult
@@ -152,12 +156,13 @@ public class ReportService(ApplicationDbContext dbcontext) : IReportService
     {
         ExcelBuilder wordBuilder = new ExcelBuilder();
 
-        wordBuilder.AddHeader(header,0,3);
+        wordBuilder.AddHeader(header,0,5);
         foreach (var el in tableInfo)
         {
-            wordBuilder
-                .AddParagraph(el.HeaderBeforeTable, 0)
-                .AddTable(el.TableHeaders, el.TableData);
+            wordBuilder.AddParagraph(header, 0);
+            if (el.TableData.Count != 0) wordBuilder.AddTable(el.TableHeaders, el.TableData);
+            else wordBuilder.AddParagraph("нет необходимых сущностей",0);
+            wordBuilder.AddParagraph("", 0);
         }
 
         return new ReportResult

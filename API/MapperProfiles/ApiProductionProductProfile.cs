@@ -7,11 +7,9 @@ namespace API.MapperProfiles;
 
 public class ApiProductionProductProfile : Profile
 {
-    //public ApiProductionProductProfile()
-    //{
-    //    CreateMap<ResponseProductionProductDTO, ProductionProductResponse>();
-    //    CreateMap<CreateProductionProductRequest, CreateProductionProductDTO>();
-    //    CreateMap<UpdateProductionProductRequest, UpdateProductionProductDTO>();
-    //}
-    // TODO
+    public ApiProductionProductProfile()
+    {
+        CreateMap<ResponseProductionProductDTO, ProductionProductResponse>();
+        CreateMap<CreateProductionProductRequest, CreateProductionProductDTO>();
+    }
 }

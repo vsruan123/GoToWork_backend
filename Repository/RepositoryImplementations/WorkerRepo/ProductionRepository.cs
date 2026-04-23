@@ -40,11 +40,6 @@ public class ProductionRepository(ApplicationDbContext context, IMapper mapper) 
         }
     }
 
-    public Task LinkToProduct(int productionId, int productId)
-    {
-        throw new NotImplementedException();
-    }
-
     public async Task CreateAsync(RepositoryProductionDTO dto)
     {
         try

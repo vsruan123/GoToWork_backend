@@ -4,6 +4,7 @@ using Microsoft.Extensions.Logging;
 using Model.Enum;
 using Model.Validators.Storekeeper;
 using BusinessLogic.Repositories.Storekeeper;
+using BusinessLogic.Exceptions;
 
 namespace BusinessLogic.ContractImplementations.StorekeeperLogic;
 
@@ -33,26 +34,26 @@ public class RequirementContract(IRequirementRepository repository, ILogger<Requ
         _logger.LogInformation("Call Method GetAsync");
         if (id.HasValue || !string.IsNullOrEmpty(title))
         {
-            var el = await _repository.GetAsync(id, title) ?? throw new NotImplementedException(); // ?? ENF ;
+            var el = await _repository.GetAsync(id, title) ?? throw new ElementNotFoundException<RepositoryRequirementDTO>();
             return new ResponseRequirementDTO(el);
         }
-        throw new NotImplementedException(); //throw NNP; 
+        throw new NoNessesaryParameterException(); 
     }
 
     public async Task CreateAsync(CreateRequirementDTO dto)
     {
         _logger.LogInformation("Call Method CreateAsync");
-        if (dto is null) throw new NotImplementedException(); //throw EN; 
+        if (dto is null) throw new NullEmenemtException<RepositoryRequirementDTO>();
 
         var validation = dto.ConvertToRequirement();
         RequirementValidator validator = new RequirementValidator();
         var result = validator.Validate(validation);
         if (!result.IsValid)
-            throw new NotImplementedException(); //throw ENV; 
+            throw new ElementNotValidException<RepositoryRequirementDTO>(result.Errors[0].ToString());
 
         var checkTitle = await _repository.GetAsync(title: dto.Title);
         if (checkTitle is not null)
-            throw new NotImplementedException(); //throw EAE; 
+            throw new ElementAlreadyExistsException<RepositoryRequirementDTO>();
 
         await _repository.CreateAsync(new RepositoryRequirementDTO(validation));
     }
@@ -61,21 +62,21 @@ public class RequirementContract(IRequirementRepository repository, ILogger<Requ
     {
         _logger.LogInformation("Call Method UpdateAsync");
         if (dto is null)
-            throw new NotImplementedException(); //throw EN; 
+            throw new NullEmenemtException<RepositoryRequirementDTO>();
 
         var validation = dto.ConvertToRequirement();
         RequirementValidator validator = new RequirementValidator();
         var result = validator.Validate(validation);
         if (!result.IsValid)
-            throw new NotImplementedException(); //throw ENV; 
+            throw new ElementNotValidException<RepositoryRequirementDTO>(result.Errors[0].ToString());
 
         var checkId = await _repository.GetAsync(id: dto.Id);
         if (checkId is null)
-            throw new NotImplementedException(); //throw ENF; 
+            throw new ElementNotFoundException<RepositoryRequirementDTO>();
 
         var checkTitle = await _repository.GetAsync(title: dto.Title);
         if (checkTitle is not null && checkTitle.Id != dto.Id)
-            throw new NotImplementedException(); //throw EAE; 
+            throw new ElementAlreadyExistsException<RepositoryRequirementDTO>();
 
         await _repository.UpdateAsync(new RepositoryRequirementDTO(validation));
     }
@@ -86,7 +87,7 @@ public class RequirementContract(IRequirementRepository repository, ILogger<Requ
 
         var checkId = await _repository.GetAsync(id: id);
         if (checkId is null)
-            throw new NotImplementedException(); //throw ENF; 
+            throw new ElementNotFoundException<RepositoryRequirementDTO>();
 
         await _repository.DeleteAsync(id);
     }

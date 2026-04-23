@@ -167,8 +167,6 @@ components:
       properties:
         productionNumber:
           type: string
-        description:
-          type: string
         workerId:
           type: integer
           format: int32
@@ -184,8 +182,6 @@ components:
           format: int32
         productionNumber:
           type: string
-        description:
-          type: string
         workerId:
           type: integer
           format: int32
@@ -196,8 +192,6 @@ components:
           type: integer
           format: int32
         productionNumber:
-          type: string
-        description:
           type: string
         workerId:
           type: integer

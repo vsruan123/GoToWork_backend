@@ -56,10 +56,10 @@ public class ProductionController(IProductionAdapter adapter, ILogger<Production
 		return (await _adapter.GetProductionByNumberAsync(productionNumber)).GetResponse(Request, Response);
 	}
 
-	[HttpPost("{productionId}")]
-	public async Task<IActionResult> LinkProductionToProduct(int productionId, int productId)
+	[HttpPost]
+	public async Task<IActionResult> LinkProductionToProduct(CreateProductionProductRequest? createProductionProductRequest)
 	{
-		_logger.LogInformation("Call method LinkProductionToProduct. Parameters: {productionId}, {productId}", productionId, productId);
-		return (await _adapter.LinkProductionToProductAsync(productionId, productId)).GetResponse(Request, Response);
+		_logger.LogInformation("Call method LinkProductionToProduct. Parameters: {createProductionProductRequest}", createProductionProductRequest);
+		return (await _adapter.LinkProductionToProductAsync(createProductionProductRequest)).GetResponse(Request, Response);
 	}
 }

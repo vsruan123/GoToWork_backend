@@ -1,5 +1,6 @@
 ﻿using Furniture.Reports.PDF;
 using Microsoft.EntityFrameworkCore;
+using Model.Enum;
 using Report.Entity;
 using Report.Exceptions;
 using Report.ReportBuilders;
@@ -65,47 +66,67 @@ public class ReportService(ApplicationDbContext dbcontext) : IReportService
         switch (format)
         {
             case FormatFile.Docx:
-                return BuildDocx($"product-{DateTime.UtcNow}.docx", "Список изделиям по выбранным планам производства", listReport);
+                return BuildDocx($"product-{DateTime.UtcNow}.docx", "Список изделий по выбранным планам производства", listReport);
             case FormatFile.Excel:
-                return BuildExcel($"product-{DateTime.UtcNow}.xlsx", "Список изделиям по выбранным планов производства", listReport);
+                return BuildExcel($"product-{DateTime.UtcNow}.xlsx", "Список изделий по выбранным планов производства", listReport);
             default:
                 throw new WrongFormatFileException();
         }
     }
 
-    public ReportResult CreateMachineReport(List<int> machineIds)
+    public ReportResult CreateMachineReport(int storekeeperId, DateTime dateFrom, DateTime dateTo)
     {
-        var list = _dbcontext.Machines
-            .Include(x => x.ProductMachines)
-            .ThenInclude(x => x.Product)
-            .ThenInclude(x => x.Requirements)
-            .Where(x => machineIds.Contains(x.Id));
+        var machines = _dbcontext.Machines.Where(x =>
+                (x.DateCreation >= dateFrom) && (x.DateCreation <= dateTo) && (x.StorekeeperId == storekeeperId)
+            );
+        var machinesTable = machines.Select(x =>
+                new List<string> { x.Id.ToString(), x.SerialNumber, ((MachineStatus)x.Status).ToString(), ((MaterialType)x.Material).ToString() }
+            );
+        var machinesIds = machines.Select(x => x.Id);
+        var productIds = _dbcontext.ProductMachines.Where(x => machinesIds.Contains(x.MachineId)).Select(x => x.ProductId);
+        var products = _dbcontext.Products.Where(x => productIds.Contains(x.Id));
+        var productTable = products.Select(x => new List<string> { x.Id.ToString(), x.Name, x.ProductNumber, x.Description });
+        var requirementsId = _dbcontext.Requirements.Where(x => productIds.Contains(x.ProductId)).Select(x => x.Id);
+        var requirementsTable = _dbcontext.Requirements.Where(x => requirementsId.Contains(x.Id))
+            .Select(x => new List<string> { x.Id.ToString(), x.Title, x.Description, ((TypeExecution)x.TypeExecution).ToString(), x.DateAccepted.ToString() });
 
-        var listReport = new ReportEntity();
-        listReport.TableHeaders = ["id", "серийный номер", "название продукта", "код продукта", "требование"];
-        foreach (var m in list)
+        string filename = $"machine-{DateTime.UtcNow}.pdf";
+
+        List<string> MachineHeaders = ["id", "серийный номер", "статус станка", "материал"];
+        List<string> productHeaders = ["id", "название", "номер продукта", "описание"];
+        List<string> requirementHeaders = ["id", "название", "описание", "вид исполнения", "дата принятия"];
+
+
+        PdfBuilder pdfBuilder = new PdfBuilder();
+
+        pdfBuilder.AddHeader("Станки");
+        pdfBuilder.AddTable(MachineHeaders, machinesTable.ToList());
+        pdfBuilder.AddHeader("Изделия");
+        pdfBuilder.AddTable(productHeaders, productTable.ToList());
+        pdfBuilder.AddHeader("Требования");
+        pdfBuilder.AddTable(requirementHeaders, requirementsTable.ToList());
+
+        return new ReportResult
         {
-            if (m.ProductMachines.Count != 0)
-                foreach (var p in m.ProductMachines)
-                {
-                    if (p.Product.Requirements.Count != 0)
-                        foreach (var r in p.Product.Requirements)
-                            listReport.TableData.Add([m.Id.ToString(), m.SerialNumber, p.Product.Name, p.Product.ProductNumber, r.Title]);
-                    else
-                        listReport.TableData.Add([m.Id.ToString(), m.SerialNumber, p.Product.Name, p.Product.ProductNumber, "нет требований"]);
-                }
-            else
-                listReport.TableData.Add([m.Id.ToString(), m.SerialNumber, "нет продукта", "нет продукта", "нет требований"]);
-        }
-        return BuildPDF($"machine-{DateTime.UtcNow}.pdf", "сводная таблица", listReport);
+            Content = pdfBuilder.Build(),
+            FileName = $"machine-{DateTime.UtcNow}.pdf",
+            ContentType = "application/pdf"
+        };
     }
 
-    public ReportResult CreateProductionReport(List<int> productionIds)
+    public ReportResult CreateProductionReport(int workerId, DateTime dateFrom, DateTime dateTo)
     {
-        var productions = _dbcontext.Productions.Where(x => productionIds.Contains(x.Id)).Select(x => new List<string> { x.Id.ToString(), x.ProductionNumber, x.DateStart.ToString(), x.DateEnd.ToString() ?? "не установлена" });
-        var stepExecution = _dbcontext.StepExecutions.Where(x => productionIds.Contains(x.ProductionId)).Select(x => new List<string> { x.Id.ToString(), x.Name, x.Description, x.DateStart.ToString(), x.DateEnd.ToString() ?? "не установлена" });
+        var productions = _dbcontext.Productions.Where(x =>
+                (x.DateCreation >= dateFrom) && (x.DateCreation <= dateTo) && (x.WorkerId == workerId)
+            )
+            ;
+        var productionsTable = productions.Select(x =>
+                new List<string> { x.Id.ToString(), x.ProductionNumber, x.DateStart.ToString(), x.DateEnd.ToString() ?? "не установлена" }
+            );
+        var productionIds = productions.Select(x => x.Id);
+        var stepExecutionTable = _dbcontext.StepExecutions.Where(x => productionIds.Contains(x.ProductionId)).Select(x => new List<string> { x.Id.ToString(), x.Name, x.Description, x.DateStart.ToString(), x.DateEnd.ToString() ?? "не установлена" });
         var workpiecesId = _dbcontext.ProductionWorkpieces.Where(x => productionIds.Contains(x.ProductionId)).Select(x => x.WorkpieceId);
-        var workpieces = _dbcontext.Workpieces.Where(x => workpiecesId.Contains(x.Id)).Select(x => new List<string> { x.Id.ToString(), x.Name, x.Material.ToString() });
+        var workpiecesTable = _dbcontext.Workpieces.Where(x => workpiecesId.Contains(x.Id)).Select(x => new List<string> { x.Id.ToString(), x.Name, x.Material.ToString() });
 
         string filename = $"machine-{DateTime.UtcNow}.pdf";
 
@@ -117,11 +138,11 @@ public class ReportService(ApplicationDbContext dbcontext) : IReportService
         PdfBuilder pdfBuilder = new PdfBuilder();
 
         pdfBuilder.AddHeader("Производства");
-        pdfBuilder.AddTable(ProductionHeaders, productions.ToList());
+        pdfBuilder.AddTable(ProductionHeaders, productionsTable.ToList());
         pdfBuilder.AddHeader("этапы выполнения");
-        pdfBuilder.AddTable(stepExecutionHeaders, stepExecution.ToList());
+        pdfBuilder.AddTable(stepExecutionHeaders, stepExecutionTable.ToList());
         pdfBuilder.AddHeader("заготовки");
-        pdfBuilder.AddTable(WorkpieceHeaders, workpieces.ToList());
+        pdfBuilder.AddTable(WorkpieceHeaders, workpiecesTable.ToList());
 
         return new ReportResult
         {

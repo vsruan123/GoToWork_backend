@@ -1,8 +1,8 @@
 ﻿using AutoMapper;
 using BusinessLogic.DTO.ProductionProductDTO;
-using Repository.Domain;
+using Repository.Domain.Worker;
 
-namespace Repository.MapperProfiles;
+namespace Repository.MapperProfiles.WorkerProfile;
 
 public class RepoProductionProductProfile : Profile
 {

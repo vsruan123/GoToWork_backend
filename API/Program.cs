@@ -22,7 +22,7 @@ using Microsoft.OpenApi.Models;
 using Report.ReportService;
 using Repository;
 using Repository.MapperProfiles.StorekeeperProfile;
-using Repository.RepositoryImplementations;
+using Repository.RepositoryImplementations.WorkerRepo;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);

@@ -12,6 +12,9 @@ public class Machine
     [Required]
     public string SerialNumber { get; set; } = string.Empty;
 
+    [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
+    public DateTime DateCreation { get; set; }
+
     public int Status { get; set; }
 
     public int Material { get; set; }

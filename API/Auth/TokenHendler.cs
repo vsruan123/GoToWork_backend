@@ -40,4 +40,16 @@ public static class TokenHendler
         };
         response.Cookies.Append("access_token", token, cookieOptions);
     }
+
+    public static void ClearCookie(HttpResponse response)
+    {
+        var cookieOptions = new CookieOptions
+        {
+            HttpOnly = true,
+            Secure = true,
+            SameSite = SameSiteMode.None,
+            Expires = DateTime.UtcNow.AddHours(1)
+        };
+        response.Cookies.Append("access_token", "", cookieOptions);
+    }
 }

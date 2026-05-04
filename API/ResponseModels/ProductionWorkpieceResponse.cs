@@ -3,5 +3,5 @@
 public class ProductionWorkpieceResponse
 {
     public int ProductionId { get; set; }
-    public int WorkpirceId { get; set; }
+    public int WorkpieceId { get; set; }
 }

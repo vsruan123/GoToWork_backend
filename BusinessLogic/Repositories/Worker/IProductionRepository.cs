@@ -4,7 +4,7 @@ namespace BusinessLogic.Repositories.Worker;
 
 public interface IProductionRepository
 {
-    Task<List<RepositoryProductionDTO>> GetALLAsync(int? workerId = null/*еще дописать про время*/);
+    Task<List<RepositoryProductionDTO>> GetALLAsync(int? workerId = null);
     Task<RepositoryProductionDTO> GetAsync(int? id = null, string? productionNumber = null);
     Task CreateAsync(RepositoryProductionDTO dto);
     Task UpdateAsync(RepositoryProductionDTO dto);

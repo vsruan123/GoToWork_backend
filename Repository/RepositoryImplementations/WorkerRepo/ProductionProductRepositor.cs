@@ -2,9 +2,9 @@
 using BusinessLogic.DTO.ProductionProductDTO;
 using BusinessLogic.Repositories;
 using BusinessLogic.RepositoryImplementations;
-using Repository.Domain;
+using Repository.Domain.Worker;
 
-namespace Repository.RepositoryImplementations;
+namespace Repository.RepositoryImplementations.WorkerRepo;
 
 public class ProductionProductRepositor(ApplicationDbContext context, IMapper mapper) : BaseRepository<ProductionProduct>(context, mapper), IProductionProductRepository
 {

@@ -1,4 +1,4 @@
-﻿namespace Model.Models;
+﻿namespace Model.Models.Worker;
 
 public class ProductionProduct
 {

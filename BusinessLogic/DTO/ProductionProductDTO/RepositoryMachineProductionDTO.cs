@@ -1,8 +1,8 @@
 ﻿using BusinessLogic.DTO.ProductDTO;
 using BusinessLogic.DTO.ProductionDTO;
 using Model.Enum;
-using Model.Models;
 using Model.Models.Storekeeper;
+using Model.Models.Worker;
 
 namespace BusinessLogic.DTO.ProductionProductDTO;
 

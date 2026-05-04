@@ -1,5 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Repository.Domain;
 using Repository.Domain.Storekeeper;
 using Repository.Domain.Worker;
 
@@ -45,6 +44,16 @@ public class ApplicationDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+
+        modelBuilder.Entity<Production>()
+            .Property(e => e.DateCreation)
+            .HasDefaultValueSql("NOW()");
+        modelBuilder.Entity<Machine>()
+            .Property(e => e.DateCreation)
+            .HasDefaultValueSql("NOW()");
+
+
 
         modelBuilder.Entity<Requirement>()
             .Navigation(p => p.Storekeeper)

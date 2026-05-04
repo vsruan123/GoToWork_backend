@@ -2,11 +2,8 @@
 using API.RequestModels;
 using API.ResponseModels;
 using BusinessLogic.Contarct;
-using DocumentFormat.OpenXml.Spreadsheet;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.IdentityModel.Tokens.Jwt;
-using System.Linq;
 using System.Security.Claims;
 
 namespace API.Controllers;
@@ -91,8 +88,8 @@ public class AuthController(IWorkerContract worker, IStorekeeperContract storeke
     {
         try
         {
-            Response.Cookies.Delete("access_token");
-            return OperationResponse.NoContent().GetResponse(Request, Response);
+            TokenHendler.ClearCookie(Response);
+            return NoContent();
         }
         catch (Exception ex)
         {

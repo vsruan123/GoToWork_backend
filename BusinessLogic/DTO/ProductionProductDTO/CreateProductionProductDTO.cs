@@ -1,5 +1,4 @@
-﻿using Model.Models.Storekeeper;
-using Model.Models.Worker;
+﻿using Model.Models.Worker;
 
 namespace BusinessLogic.DTO.ProductionProductDTO;
 

@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using API.Adapters;
 using API.RequestModels;
+using BusinessLogic.DTO.MachineProductionDTO;
 
 namespace API.Controllers;
 
@@ -55,4 +56,11 @@ public class MachineController(IMachineAdapter adapter, ILogger<MachineControlle
 		_logger.LogInformation("Call method GetMachineBySerialNumber. Parameters: {serialNumber}", serialNumber);
 		return (await _adapter.GetMachineBySerialNumberAsync(serialNumber)).GetResponse(Request, Response);
 	}
+
+    [HttpPost]
+    public async Task<IActionResult> LinkMachineToProduction(CreateMachineProductionRequest? createMachineProductionRequest)
+    {
+        _logger.LogInformation("Call method LinkProductionToProduct. Parameters: {createProductionProductRequest}", createMachineProductionRequest);
+        return (await _adapter.LinkMachineToProductionAsync(createMachineProductionRequest)).GetResponse(Request, Response);
+    }
 }

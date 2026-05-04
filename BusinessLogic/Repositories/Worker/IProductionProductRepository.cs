@@ -1,6 +1,6 @@
 ﻿using BusinessLogic.DTO.ProductionProductDTO;
 
-namespace BusinessLogic.Repositories;
+namespace BusinessLogic.Repositories.Worker;
 
 public interface IProductionProductRepository
 {

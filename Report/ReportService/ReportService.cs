@@ -12,7 +12,7 @@ public class ReportService(ApplicationDbContext dbcontext) : IReportService
 {
     private readonly ApplicationDbContext _dbcontext = dbcontext;
 
-    public ReportResult CreateProductProductionReport(List<int> productIds, FormatFile format)
+    public ReportResult CreateProductionProductReport(List<int> productIds, FormatFile format)
     {
         var listRepo = _dbcontext.Products
             .Include(x => x.ProductionProducts)
@@ -46,29 +46,29 @@ public class ReportService(ApplicationDbContext dbcontext) : IReportService
         }
     }
 
-    public ReportResult CreateProductionProductReport(List<int> productionIds, FormatFile format)
+    public ReportResult CreateMachineProductionReport(List<int> machineIds, FormatFile format)
     {
-        var listRepo = _dbcontext.Productions
-            .Include(x => x.ProductionProducts)
-            .ThenInclude(x => x.Product)
-            .Where(x => productionIds.Contains(x.Id));
+        var listRepo = _dbcontext.Machines
+            .Include(x => x.MachineProduction)
+            .ThenInclude(x => x.Production)
+            .Where(x => machineIds.Contains(x.Id));
 
         var listReport = listRepo.Select(el => new ReportEntity()
         {
-            HeaderBeforeTable = $"Номер производства {el.ProductionNumber}",
-            TableHeaders = new List<string>() { "id", "название", "код продукта", "описание" },
-            TableData = el.ProductionProducts
-                .Select(x => x.Product)
-                .Select(x => new List<string> { x.Id.ToString(), x.Name, x.ProductNumber, x.Description })
+            HeaderBeforeTable = $"Серийный номер {el.SerialNumber}",
+            TableHeaders = new List<string>() { "id", "номер производства", "дата начала", "дата конца" },
+            TableData = el.MachineProduction
+                .Select(x => x.Production)
+                .Select(x => new List<string> { x.Id.ToString(), x.ProductionNumber, x.DateStart.ToString(), x.DateEnd.ToString() ?? "не установлена" })
                 .ToList()
         }).ToList();
 
         switch (format)
         {
             case FormatFile.Docx:
-                return BuildDocx($"product-{DateTime.UtcNow}.docx", "Список изделий по выбранным планам производства", listReport);
+                return BuildDocx($"machine-{DateTime.UtcNow}.docx", "Список планов производств по выбранным станкам", listReport);
             case FormatFile.Excel:
-                return BuildExcel($"product-{DateTime.UtcNow}.xlsx", "Список изделий по выбранным планов производства", listReport);
+                return BuildExcel($"machine-{DateTime.UtcNow}.xlsx", "Список планов производств по выбранным станкам", listReport);
             default:
                 throw new WrongFormatFileException();
         }
@@ -177,12 +177,12 @@ public class ReportService(ApplicationDbContext dbcontext) : IReportService
     {
         ExcelBuilder wordBuilder = new ExcelBuilder();
 
-        wordBuilder.AddHeader(header,0,5);
+        wordBuilder.AddHeader(header, 0, 5);
         foreach (var el in tableInfo)
         {
-            wordBuilder.AddParagraph(header, 0);
+            wordBuilder.AddParagraph(el.HeaderBeforeTable, 0);
             if (el.TableData.Count != 0) wordBuilder.AddTable(el.TableHeaders, el.TableData);
-            else wordBuilder.AddParagraph("нет необходимых сущностей",0);
+            else wordBuilder.AddParagraph("нет необходимых сущностей", 0);
             wordBuilder.AddParagraph("", 0);
         }
 
@@ -191,22 +191,6 @@ public class ReportService(ApplicationDbContext dbcontext) : IReportService
             Content = wordBuilder.Build(),
             FileName = filename,
             ContentType = "application/xlsx"
-        };
-    }
-
-    private ReportResult BuildPDF(string filename, string header, ReportEntity tableInfo)
-    {
-        PdfBuilder wordBuilder = new PdfBuilder();
-
-        wordBuilder.AddHeader(header);
-        wordBuilder
-            .AddTable(tableInfo.TableHeaders, tableInfo.TableData);
-
-        return new ReportResult
-        {
-            Content = wordBuilder.Build(),
-            FileName = filename,
-            ContentType = "application/pdf"
         };
     }
 }

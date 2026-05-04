@@ -23,6 +23,7 @@ public class ApplicationDbContext : DbContext
     public DbSet<Workpiece> Workpieces { get; set; }
     public DbSet<Production> Productions { get; set; }
     public DbSet<ProductionWorkpiece> ProductionWorkpieces { get; set; }
+    public DbSet<ProductionProduct> ProductionProducts { get; set; }
 
 
     public DbSet<Storekeeper> Storekeepers { get; set; }
@@ -30,9 +31,8 @@ public class ApplicationDbContext : DbContext
     public DbSet<Product> Products { get; set; }
     public DbSet<ProductMachine> ProductMachines { get; set; }
     public DbSet<Requirement> Requirements { get; set; }
+    public DbSet<MachineProduction> MachineProductions { get; set; }
 
-
-    public DbSet<ProductionProduct> ProductionProducts { get; set; }
 
 
 
@@ -71,16 +71,16 @@ public class ApplicationDbContext : DbContext
             .Navigation(p => p.ProductMachines)
             .AutoInclude();
 
-        modelBuilder.Entity<Product>()
-            .Navigation(p => p.ProductionProducts)
-            .AutoInclude();
-
         modelBuilder.Entity<ProductMachine>()
             .Navigation(p => p.Machine)
             .AutoInclude();
 
         modelBuilder.Entity<Machine>()
             .Navigation(p => p.Storekeeper)
+            .AutoInclude();
+
+        modelBuilder.Entity<Machine>()
+            .Navigation(p => p.MachineProduction)
             .AutoInclude();
 
 
@@ -116,6 +116,9 @@ public class ApplicationDbContext : DbContext
 
         modelBuilder.Entity<ProductionProduct>()
             .HasKey(pp => new { pp.ProductionId, pp.ProductId });
+
+        modelBuilder.Entity<MachineProduction>()
+            .HasKey(pp => new { pp.ProductionId, pp.MachineId });
 
         modelBuilder.Entity<ProductionWorkpiece>()
             .HasKey(pw => new { pw.ProductionId, pw.WorkpieceId });

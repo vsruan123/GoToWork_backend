@@ -58,6 +58,23 @@ public class MachineAdapter(IMachineContract contract, ILogger<MachineAdapter> l
         }
     }
 
+    public async Task<OperationResponse> LinkMachineToProductionAsync(CreateMachineProductionRequest? createMachineProductionRequest)
+    {
+        if (createMachineProductionRequest is null)
+            return OperationResponse.BadRequest("Request cannot be null");
+        try
+        {
+            _logger.LogInformation("LinkProductionToProductAsync");
+            await _contract.LinkToProduction(createMachineProductionRequest.MachineId, createMachineProductionRequest.ProductionId);
+            return OperationResponse.NoContent();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, ex.Message);
+            return OperationResponse.BadRequest(ex.Message);
+        }
+    }
+
     public async Task<OperationResponse> CreateMachineAsync(CreateMachineRequest? createMachineRequest)
     {
         if (createMachineRequest is null)

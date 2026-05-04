@@ -24,4 +24,5 @@ public class Machine
 
     public virtual Storekeeper? Storekeeper { get; set; }
     public virtual List<ProductMachine> ProductMachines { get; set; } = new List<ProductMachine>();
+    public virtual List<MachineProduction> MachineProduction { get; set; } = new List<MachineProduction>();
 }

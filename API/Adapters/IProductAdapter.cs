@@ -18,6 +18,4 @@ public interface IProductAdapter
 	Task<OperationResponse> GetProductByNameAsync(string name);
 
 	Task<OperationResponse> GetProductByNumberAsync(string productNumber);
-    Task<OperationResponse> LinkProductionToProductAsync(CreateProductionProductRequest? createProductionProductRequest);
-
 }

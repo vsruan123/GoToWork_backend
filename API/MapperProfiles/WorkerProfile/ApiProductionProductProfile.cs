@@ -3,7 +3,7 @@ using API.ResponseModels;
 using AutoMapper;
 using BusinessLogic.DTO.ProductionProductDTO;
 
-namespace API.MapperProfiles;
+namespace API.MapperProfiles.WorkerProfile;
 
 public class ApiProductionProductProfile : Profile
 {

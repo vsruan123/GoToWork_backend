@@ -1,16 +1,19 @@
 ﻿using BusinessLogic.Contarct;
 using BusinessLogic.DTO.MachineDTO;
+using BusinessLogic.DTO.ProductionProductDTO;
+using BusinessLogic.Exceptions;
+using BusinessLogic.Repositories.Storekeeper;
+using BusinessLogic.Repositories.Worker;
 using Microsoft.Extensions.Logging;
 using Model.Enum;
 using Model.Validators.Storekeeper;
-using BusinessLogic.Repositories.Storekeeper;
-using BusinessLogic.Exceptions;
 
 namespace BusinessLogic.ContractImplementations.StorekeeperLogic;
 
-public class MachineContract(IMachineRepository repository, IProductionContract productionContract, ILogger<MachineContract> logger) : IMachineContract
+public class MachineContract(IMachineRepository repository, IMachineProductionRepository productionRepository, ILogger<MachineContract> logger) : IMachineContract
 {
     private readonly IMachineRepository _repository = repository;
+    private readonly IMachineProductionRepository _productionRepository = productionRepository;
     private readonly ILogger<MachineContract> _logger = logger;
 
     public async Task<List<ResponseMachineDTO>> GetALLAsync(int? storekeeperId = null, string? status = null, string? typeMaterial = null)
@@ -49,6 +52,15 @@ public class MachineContract(IMachineRepository repository, IProductionContract 
             throw new ElementAlreadyExistsException<RepositoryMachineDTO>();
 
         await _repository.CreateAsync(new RepositoryMachineDTO(validation));
+    }
+
+    public async Task LinkToProduction(int machineId, int productionId)
+    {
+        _logger.LogInformation("Call Method productionId");
+        var checkMachine = _repository.GetAsync(machineId);
+        if (checkMachine is null)
+            throw new ElementNotFoundException<RepositoryProductionProductDTO>();
+        await _productionRepository.LinkMachineToProduction(machineId, productionId);
     }
 
     public async Task UpdateAsync(UpdateMachineDTO dto)

@@ -1,12 +1,12 @@
 ﻿using AutoMapper;
 using BusinessLogic.DTO.ProductionProductDTO;
-using BusinessLogic.Repositories;
+using BusinessLogic.Repositories.Worker;
 using BusinessLogic.RepositoryImplementations;
 using Repository.Domain.Worker;
 
 namespace Repository.RepositoryImplementations.WorkerRepo;
 
-public class ProductionProductRepositor(ApplicationDbContext context, IMapper mapper) : BaseRepository<ProductionProduct>(context, mapper), IProductionProductRepository
+public class ProductionProductRepository(ApplicationDbContext context, IMapper mapper) : BaseRepository<ProductionProduct>(context, mapper), IProductionProductRepository
 {
     public async Task<RepositoryProductionProductDTO> GetProductionProduct(int productionId, int productId)
     {

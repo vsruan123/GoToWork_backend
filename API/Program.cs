@@ -8,7 +8,6 @@ using BusinessLogic.ContractImplementations.StorekeeperLogic;
 using BusinessLogic.ContractImplementations.WorkerLogic;
 using BusinessLogic.DTO.StorekeeperDTO;
 using BusinessLogic.DTO.WorkerDTO;
-using BusinessLogic.Repositories;
 using BusinessLogic.Repositories.Storekeeper;
 using BusinessLogic.Repositories.Worker;
 using BusinessLogic.RepositoryImplementations.StorekeeperRepo;
@@ -22,6 +21,7 @@ using Microsoft.OpenApi.Models;
 using Report.ReportService;
 using Repository;
 using Repository.MapperProfiles.StorekeeperProfile;
+using Repository.RepositoryImplementations.StorekeeperRepo;
 using Repository.RepositoryImplementations.WorkerRepo;
 using Serilog;
 
@@ -136,7 +136,8 @@ builder.Services.AddTransient<IStorekeeperRepository, StorekeeperRepository>();
 builder.Services.AddTransient<IPasswordHasher<RepositoryStorekeeperDTO>, PasswordHasher<RepositoryStorekeeperDTO>>();
 
 
-builder.Services.AddTransient<IProductionProductRepository, ProductionProductRepositor>();
+builder.Services.AddTransient<IProductionProductRepository, ProductionProductRepository>();
+builder.Services.AddTransient<IMachineProductionRepository, MachineProductionRepository>();
 
 
 builder.Services.AddTransient<IWorkpieceAdapter, WorkpieceAdapter>();

@@ -11,7 +11,7 @@ namespace Report.ReportService;
 public class ReportService(ApplicationDbContext dbcontext) : IReportService
 {
     private readonly ApplicationDbContext _dbcontext = dbcontext;
-
+    
     public ReportResult CreateProductionProductReport(List<int> productIds, FormatFile format)
     {
         var listRepo = _dbcontext.Products
@@ -46,18 +46,18 @@ public class ReportService(ApplicationDbContext dbcontext) : IReportService
         }
     }
 
-    public ReportResult CreateMachineProductionReport(List<int> machineIds, FormatFile format)
+    public ReportResult CreateProductProductionReport(List<int> productIds, FormatFile format)
     {
-        var listRepo = _dbcontext.Machines
-            .Include(x => x.MachineProduction)
+        var listRepo = _dbcontext.Products
+            .Include(x => x.ProductionProducts)
             .ThenInclude(x => x.Production)
-            .Where(x => machineIds.Contains(x.Id));
+            .Where(x => productIds.Contains(x.Id));
 
         var listReport = listRepo.Select(el => new ReportEntity()
         {
-            HeaderBeforeTable = $"Серийный номер {el.SerialNumber}",
+            HeaderBeforeTable = $"Код изделия {el.ProductNumber}",
             TableHeaders = new List<string>() { "id", "номер производства", "дата начала", "дата конца" },
-            TableData = el.MachineProduction
+            TableData = el.ProductionProducts
                 .Select(x => x.Production)
                 .Select(x => new List<string> { x.Id.ToString(), x.ProductionNumber, x.DateStart.ToString(), x.DateEnd.ToString() ?? "не установлена" })
                 .ToList()
@@ -66,9 +66,9 @@ public class ReportService(ApplicationDbContext dbcontext) : IReportService
         switch (format)
         {
             case FormatFile.Docx:
-                return BuildDocx($"machine-{DateTime.UtcNow}.docx", "Список планов производств по выбранным станкам", listReport);
+                return BuildDocx($"product-{DateTime.UtcNow}.docx", "Список планов производств по выбранным станкам", listReport);
             case FormatFile.Excel:
-                return BuildExcel($"machine-{DateTime.UtcNow}.xlsx", "Список планов производств по выбранным станкам", listReport);
+                return BuildExcel($"product-{DateTime.UtcNow}.xlsx", "Список планов производств по выбранным станкам", listReport);
             default:
                 throw new WrongFormatFileException();
         }
@@ -84,27 +84,28 @@ public class ReportService(ApplicationDbContext dbcontext) : IReportService
             );
         var machinesIds = machines.Select(x => x.Id);
         var productIds = _dbcontext.ProductMachines.Where(x => machinesIds.Contains(x.MachineId)).Select(x => x.ProductId);
-        var products = _dbcontext.Products.Where(x => productIds.Contains(x.Id));
-        var productTable = products.Select(x => new List<string> { x.Id.ToString(), x.Name, x.ProductNumber, x.Description });
         var requirementsId = _dbcontext.Requirements.Where(x => productIds.Contains(x.ProductId)).Select(x => x.Id);
         var requirementsTable = _dbcontext.Requirements.Where(x => requirementsId.Contains(x.Id))
             .Select(x => new List<string> { x.Id.ToString(), x.Title, x.Description, ((TypeExecution)x.TypeExecution).ToString(), x.DateAccepted.ToString() });
 
-        string filename = $"machine-{DateTime.UtcNow}.pdf";
+        var productionIds = _dbcontext.MachineProductions.Where(x => machinesIds.Contains(x.MachineId)).Select(x => x.ProductionId);
+        var workpieceIds = _dbcontext.ProductionWorkpieces.Where(x => productionIds.Contains(x.ProductionId)).Select(x => x.WorkpieceId);
+        var workpiecesTable = _dbcontext.Workpieces.Where(x => workpieceIds.Contains(x.Id))
+            .Select(x => new List<string> { x.Id.ToString(), x.Name, x.Material.ToString() });
 
         List<string> MachineHeaders = ["id", "серийный номер", "статус станка", "материал"];
-        List<string> productHeaders = ["id", "название", "номер продукта", "описание"];
         List<string> requirementHeaders = ["id", "название", "описание", "вид исполнения", "дата принятия"];
+        List<string> workpiecetHeaders = ["id", "название", "материал"];
 
 
         PdfBuilder pdfBuilder = new PdfBuilder();
 
         pdfBuilder.AddHeader("Станки");
         pdfBuilder.AddTable(MachineHeaders, machinesTable.ToList());
-        pdfBuilder.AddHeader("Изделия");
-        pdfBuilder.AddTable(productHeaders, productTable.ToList());
         pdfBuilder.AddHeader("Требования");
         pdfBuilder.AddTable(requirementHeaders, requirementsTable.ToList());
+        pdfBuilder.AddHeader("Заготовки");
+        pdfBuilder.AddTable(workpiecetHeaders, workpiecesTable.ToList());
 
         return new ReportResult
         {

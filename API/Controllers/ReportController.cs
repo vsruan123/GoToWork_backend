@@ -33,12 +33,12 @@ public class ReportController(IReportService reportService, ILogger<ReportContro
     }
 
     [HttpPost]
-    public async Task<IActionResult> GetMachineProductionReport(List<int> ids, string formatfile)
+    public async Task<IActionResult> GetProductProductionReport(List<int> ids, string formatfile)
     {
         try
         {
             _logger.LogInformation("Call Method GetMachineProductionReport");
-            var result = _reportService.CreateMachineProductionReport(ids, Enum.Parse<FormatFile>(formatfile));
+            var result = _reportService.CreateProductProductionReport(ids, Enum.Parse<FormatFile>(formatfile));
             return File(result.Content, result.ContentType, result.FileName);
         }
         catch (Exception ex)
